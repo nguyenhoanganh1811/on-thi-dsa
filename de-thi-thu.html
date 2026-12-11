@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<!-- File được sinh bởi tools/make-chapter.py từ content/de-thi-thu.html — sửa nội dung ở content/, rồi chạy lại script. -->
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Đề thi thử — DSA Ôn thi</title>
+  <meta name="description" content="Hai đề thi thử tự soạn môn Thực hành CTDL &amp; GT (C): 90 phút, 10 câu trắc nghiệm và chạy tay chấm tự động, 3 bài lập trình C có input/output mẫu, đáp án chi tiết, thang điểm tự chấm và giải đáp thắc mắc.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Ôn thi">
+  <meta property="og:title" content="Đề thi thử — DSA Ôn thi">
+  <meta property="og:description" content="Hai đề thi thử tự soạn môn Thực hành CTDL &amp; GT (C): 90 phút, 10 câu trắc nghiệm và chạy tay chấm tự động, 3 bài lập trình C có input/output mẫu, đáp án chi tiết, thang điểm tự chấm và giải đáp thắc mắc.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='9' r='3.5'/%3E%3Ccircle cx='9' cy='22' r='3.5'/%3E%3Ccircle cx='23' cy='22' r='3.5'/%3E%3C/g%3E%3Cpath d='M16 9 9 22M16 9l7 13' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/chapter.css">
+</head>
+<body class="">
+  <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="DSA Ôn thi — trang chủ">
+        <svg class="brand__mark" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M13 6.5 6.5 19M13 6.5 19.5 19" stroke="#fff" stroke-width="1.6" fill="none"/>
+          <circle cx="13" cy="6.5" r="3.6" fill="#fff"/><circle cx="6.5" cy="19" r="3.6" fill="#fff"/><circle cx="19.5" cy="19" r="3.6" fill="#fff"/>
+        </svg>
+        <span><span class="brand__name">DSA Ôn thi</span><span class="brand__sub">Cuối kì · 2026</span></span>
+      </a>
+      <div class="site-header__actions">
+        <a class="btn btn--primary" href="#de-1">Làm đề 1</a>
+        <button class="icon-btn" id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Mở menu"><span class="menu-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Danh mục và tìm kiếm">
+    <label class="sr-only" for="menu-search">Tìm chương</label>
+    <input class="menu__search" id="menu-search" type="search" placeholder="Tìm chương, thuật toán… (Ctrl K)" autocomplete="off">
+    <p class="menu__label">Các chương</p>
+    <ul class="menu__list">
+      <li data-keywords="array read search insert delete doc chen xoa"><a href="chuong/mang.html"><span class="num">01</span>Mảng</a></li>
+      <li data-keywords="binary search ordered array mang co thu tu linear"><a href="chuong/tim-kiem-nhi-phan.html"><span class="num">02</span>Tìm kiếm nhị phân</a></li>
+      <li data-keywords="big o do phuc tap complexity dem buoc"><a href="chuong/big-o.html"><span class="num">03</span>Big O</a></li>
+      <li data-keywords="bubble sort noi bot sap xep"><a href="chuong/bubble-sort.html"><span class="num">04</span>Bubble sort</a></li>
+      <li data-keywords="selection insertion sort sap xep chon chen"><a href="chuong/sap-xep.html"><span class="num">05</span>Thuật toán sắp xếp</a></li>
+      <li data-keywords="stack queue ngan xep hang doi lifo fifo push pop"><a href="chuong/stack-queue.html"><span class="num">06</span>Stack &amp; Queue</a></li>
+      <li data-keywords="recursion de quy base case call stack"><a href="chuong/de-quy.html"><span class="num">07</span>Đệ quy</a></li>
+      <li data-keywords="quick sort partition pivot phan hoach"><a href="chuong/quick-sort.html"><span class="num">08</span>Quick sort</a></li>
+      <li data-keywords="linked list node con tro danh sach lien ket"><a href="chuong/danh-sach-lien-ket.html"><span class="num">09</span>Danh sách liên kết</a></li>
+      <li data-keywords="binary tree bst cay nhi phan inorder preorder postorder"><a href="chuong/cay-nhi-phan.html"><span class="num">10</span>Cây nhị phân</a></li>
+      <li data-keywords="de thi thu exam bam gio"><a href="de-thi-thu.html"><span class="num">✎</span>Đề thi thử</a></li>
+      <li data-keywords="cheatsheet tom tat in"><a href="cheatsheet.html"><span class="num">≡</span>Cheatsheet</a></li>
+    </ul>
+    <p class="menu__empty">Không tìm thấy chương phù hợp.</p>
+    <p class="menu__label">Trên trang này</p>
+    <ul class="menu__list">
+      <li><a href="#huong-dan"><span class="num">→</span>Cách làm đề</a></li>
+      <li><a href="#de-1"><span class="num">→</span>Đề số 1</a></li>
+      <li><a href="#de-2"><span class="num">→</span>Đề số 2</a></li>
+      <li><a href="#sau-khi-lam"><span class="num">→</span>Sai câu nào, ôn chương nào</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero ch-hero" aria-labelledby="ch-title">
+      <canvas class="hero__canvas hero__canvas--back" aria-hidden="true"></canvas>
+      <canvas class="hero__canvas hero__canvas--front" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <ol class="crumbs" aria-label="Đường dẫn">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li aria-current="page">Đề thi thử</li>
+        </ol>
+        <h1 class="ch-title" id="ch-title">Đề thi <em>thử</em></h1>
+        <div class="ch-meta">
+          <span>Đề tự soạn · không phải đề thi thật</span>
+          <span>2 đề · mỗi đề 90 phút</span>
+          <span>10 câu trắc nghiệm + 3 bài lập trình C</span>
+          <span>Đáp án đã biên dịch và chạy đúng test</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="lesson" id="noi-dung">
+      <nav class="lesson__nav" aria-label="Các chương">
+        <div class="sticky">
+          <p class="side-label">Các chương</p>
+          <ol>
+            <li><a href="chuong/mang.html" data-slug="mang"><span class="num" data-num="01">01</span>Mảng</a></li>
+            <li><a href="chuong/tim-kiem-nhi-phan.html" data-slug="tim-kiem-nhi-phan"><span class="num" data-num="02">02</span>Tìm kiếm nhị phân</a></li>
+            <li><a href="chuong/big-o.html" data-slug="big-o"><span class="num" data-num="03">03</span>Big O</a></li>
+            <li><a href="chuong/bubble-sort.html" data-slug="bubble-sort"><span class="num" data-num="04">04</span>Bubble sort</a></li>
+            <li><a href="chuong/sap-xep.html" data-slug="sap-xep"><span class="num" data-num="05">05</span>Thuật toán sắp xếp</a></li>
+            <li><a href="chuong/stack-queue.html" data-slug="stack-queue"><span class="num" data-num="06">06</span>Stack &amp; Queue</a></li>
+            <li><a href="chuong/de-quy.html" data-slug="de-quy"><span class="num" data-num="07">07</span>Đệ quy</a></li>
+            <li><a href="chuong/quick-sort.html" data-slug="quick-sort"><span class="num" data-num="08">08</span>Quick sort</a></li>
+            <li><a href="chuong/danh-sach-lien-ket.html" data-slug="danh-sach-lien-ket"><span class="num" data-num="09">09</span>Danh sách liên kết</a></li>
+            <li><a href="chuong/cay-nhi-phan.html" data-slug="cay-nhi-phan"><span class="num" data-num="10">10</span>Cây nhị phân</a></li>
+          </ol>
+        </div>
+      </nav>
+
+      <article class="article">
+        <details class="toc-mobile"><summary>Mục lục trang</summary><ol></ol></details>
+
+        <!-- ========== Hướng dẫn ========== -->
+        <section id="huong-dan">
+          <h2 data-toc="Cách làm đề"><span class="sec">00</span>Cách làm đề</h2>
+          <div class="callout callout--info"><span class="callout__label">Đề tự soạn</span><p>Hai đề dưới đây do website tự soạn để luyện tập, bám theo nội dung 10 bài thực hành DSA01–DSA10. Đây <strong>không phải</strong> đề thi thật và không phản ánh cấu trúc, thời gian hay thang điểm chính thức. Quy chế thi (được mang tài liệu không, thi trên máy hay trên giấy, nộp bài thế nào) hãy hỏi giảng viên hoặc trợ giảng của lớp.</p></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Phần</th><th>Nội dung</th><th>Gợi ý thời gian</th><th>Điểm</th></tr></thead>
+              <tbody>
+                <tr><td><strong>A</strong></td><td>10 câu trắc nghiệm và chạy tay, phủ cả 10 chương. Chấm tự động khi bấm nộp.</td><td>25 phút</td><td>4 (0,4 mỗi câu)</td></tr>
+                <tr><td><strong>B</strong></td><td>3 bài lập trình C, đọc input từ bàn phím, in đúng định dạng output mẫu. Tự chấm theo thang điểm sau khi so với đáp án.</td><td>65 phút</td><td>6 (2 mỗi bài)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol>
+            <li>Bấm <strong>Bắt đầu làm bài</strong> ở thanh đồng hồ. Đồng hồ vẫn chạy khi bạn tải lại trang; bài làm được lưu trong trình duyệt.</li>
+            <li>Làm phần A <strong>không</strong> mở chạy tay hay code, chỉ dùng giấy nháp. Xong thì bấm <strong>Nộp phần trắc nghiệm</strong>.</li>
+            <li>Phần B: mở Visual Studio (hoặc gcc), viết code, chạy với input mẫu. Chỉ mở "Đáp án chi tiết" khi đã hết giờ hoặc đã làm xong.</li>
+            <li>So với đáp án, đánh dấu các tiêu chí trong <strong>thang điểm tự chấm</strong>. Tổng điểm hiện ở cuối mỗi đề.</li>
+          </ol>
+          <div class="callout callout--tip"><span class="callout__label">Mẹo thi</span><p>Phần lập trình: đọc kỹ định dạng output mẫu trước khi viết code. Viết hàm theo đúng quy định môn (thư viện → hàm con có chú thích → <code>main</code>). Làm phần dễ của cả ba bài trước (đọc input, in mảng) rồi mới quay lại phần khó: được điểm từng phần vẫn hơn kẹt cả buổi ở một bài.</p></div>
+        </section>
+
+        <!-- ========== ĐỀ 1 ========== -->
+        <section id="de-1">
+          <h2 data-toc="Đề số 1"><span class="sec">01</span>Đề số 1</h2>
+          <p>Trọng tâm: mảng, insertion sort, binary search, danh sách liên kết, BST.</p>
+          <div class="exam" data-exam="de1" data-minutes="90" data-points-a="4">
+            <div class="exam-bar">
+              <span class="exam-bar__label">Đề 1 · còn lại</span>
+              <span class="exam-bar__time">90:00</span>
+              <div class="exam-bar__btns"><button class="btn btn--primary" type="button" data-act="start">Bắt đầu làm bài</button><button class="btn btn--secondary" type="button" data-act="reset">Làm lại từ đầu</button></div>
+              <p class="exam-bar__msg" aria-live="polite"></p>
+            </div>
+
+            <h3 id="de1-a">Phần A · trắc nghiệm và chạy tay <span class="exam-part">4 điểm</span></h3>
+
+            <div class="xq" data-answer="1"><p class="xq__q"><span class="n">A1</span>Mảng <code>a = {3, 8, 12, 20, 25}</code>, n = 5. Xóa <code>a[1]</code> bằng cách dời các phần tử phía sau sang trái. Phải dời bao nhiêu phần tử?</p>
+              <div class="xq__opts"><button class="opt">A. 1</button><button class="opt">B. 3</button><button class="opt">C. 4</button><button class="opt">D. 5</button></div>
+              <p class="xq__ex">Ba phần tử 12, 20, 25 dời sang trái một ô, rồi n giảm còn 4. Xóa ở vị trí k của mảng n phần tử dời n − k − 1 phần tử (chương 01).</p></div>
+
+            <div class="xq" data-answer="1"><p class="xq__q"><span class="n">A2</span>Binary search trên mảng 15 phần tử đã sắp xếp cần <strong>tối đa</strong> bao nhiêu lượt lặp?</p>
+              <div class="xq__opts"><button class="opt">A. 3</button><button class="opt">B. 4</button><button class="opt">C. 8</button><button class="opt">D. 15</button></div>
+              <p class="xq__ex">Mỗi lượt bỏ một nửa: 15 → 7 → 3 → 1 → hết, tức ⌊log₂15⌋ + 1 = 4 lượt (chương 02). 15 là của linear search.</p></div>
+
+            <div class="xq" data-answer="2"><p class="xq__q"><span class="n">A3</span>Độ phức tạp của đoạn code: <code>for (i = 0; i &lt; n; i++) for (j = i; j &lt; n; j++) count++;</code></p>
+              <div class="xq__opts"><button class="opt">A. O(n)</button><button class="opt">B. O(n log n)</button><button class="opt">C. O(n²)</button><button class="opt">D. O(2ⁿ)</button></div>
+              <p class="xq__ex">count++ chạy n + (n−1) + … + 1 = n(n+1)/2 lần. Bỏ hằng số và số hạng nhỏ: O(n²) (chương 03).</p></div>
+
+            <div class="xq" data-answer="0"><p class="xq__q"><span class="n">A4</span>Bubble sort tăng dần trên <code>4 3 2 1</code>. Mảng sau <strong>lượt đầu tiên</strong> là?</p>
+              <div class="xq__opts"><button class="opt">A. 3 2 1 4</button><button class="opt">B. 1 2 3 4</button><button class="opt">C. 3 4 2 1</button><button class="opt">D. 1 3 2 4</button></div>
+              <p class="xq__ex">Lượt 1 so sánh từng cặp kề nhau và đổi chỗ: 4 "nổi" dần về cuối: 3 4 2 1 → 3 2 4 1 → 3 2 1 4 (chương 04). C chỉ là sau một lần đổi chỗ; D là kết quả sau lượt đầu của selection sort.</p></div>
+
+            <div class="xq" data-answer="3"><p class="xq__q"><span class="n">A5</span>Selection sort trên mảng n phần tử thực hiện <strong>tối đa</strong> bao nhiêu lần hoán đổi?</p>
+              <div class="xq__opts"><button class="opt">A. n²</button><button class="opt">B. n(n − 1)/2</button><button class="opt">C. n</button><button class="opt">D. n − 1</button></div>
+              <p class="xq__ex">Mỗi lượt chỉ đổi chỗ tối đa một lần (đưa min về đầu đoạn chưa sắp xếp), có n − 1 lượt (chương 05). n(n − 1)/2 là số phép so sánh.</p></div>
+
+            <div class="xq" data-answer="2"><p class="xq__q"><span class="n">A6</span>Stack rỗng, lần lượt: <code>push 1, push 2, pop, push 3, push 4, pop, pop</code>. Lần pop cuối cùng trả về?</p>
+              <div class="xq__opts"><button class="opt">A. 1</button><button class="opt">B. 2</button><button class="opt">C. 3</button><button class="opt">D. 4</button></div>
+              <p class="xq__ex">[1,2] → pop 2 → [1] → [1,3,4] → pop 4 → pop <strong>3</strong>, còn lại [1] (chương 06, LIFO).</p></div>
+
+            <div class="xq" data-answer="1"><p class="xq__q"><span class="n">A7</span>Cho <code>int f(int n) { if (n &lt;= 1) return 1; return f(n - 1) + f(n - 2); }</code>. <code>f(5)</code> bằng?</p>
+              <div class="xq__opts"><button class="opt">A. 5</button><button class="opt">B. 8</button><button class="opt">C. 13</button><button class="opt">D. 15</button></div>
+              <p class="xq__ex">f(0) = f(1) = 1, f(2) = 2, f(3) = 3, f(4) = 5, f(5) = 8. Để ý điểm dừng là n ≤ 1 trả 1, khác Fibonacci chuẩn F(0) = 0 (chương 07).</p></div>
+
+            <div class="xq" data-answer="0"><p class="xq__q"><span class="n">A8</span>Partition 5 bước của slide (pivot = phần tử cuối) trên <code>4 7 1 9 3</code>. Mảng sau một lần partition?</p>
+              <div class="xq__opts"><button class="opt">A. 1 3 4 9 7</button><button class="opt">B. 1 3 7 9 4</button><button class="opt">C. 3 1 4 9 7</button><button class="opt">D. 1 3 4 7 9</button></div>
+              <p class="xq__ex">pivot = 3. left dừng ở 4 (vị trí 0), right đi từ 9 về, dừng ở 1 (vị trí 2) → đổi: 1 7 4 9 3, left = 1. left dừng ở 7; right lùi tới gặp left → dừng. Đổi a[left] với pivot: <strong>1 3 4 9 7</strong> (chương 08).</p></div>
+
+            <div class="xq" data-answer="2"><p class="xq__q"><span class="n">A9</span>Đoạn xóa đầu danh sách liên kết <code>free(list-&gt;head); list-&gt;head = list-&gt;head-&gt;next;</code> sai ở đâu?</p>
+              <div class="xq__opts"><button class="opt">A. Không sai</button><button class="opt">B. Thiếu malloc</button><button class="opt">C. Đọc head-&gt;next sau khi head đã bị free</button><button class="opt">D. Phải dùng delete thay cho free</button></div>
+              <p class="xq__ex">Phải giữ con trỏ tạm: <code>Node* t = list-&gt;head; list-&gt;head = t-&gt;next; free(t);</code>. Đọc vùng nhớ đã free là hành vi không xác định (chương 09).</p></div>
+
+            <div class="xq" data-answer="3"><p class="xq__q"><span class="n">A10</span>Chèn lần lượt <code>50 30 70 20 40 60 80</code> vào BST rỗng. Duyệt <strong>LRN</strong> in ra?</p>
+              <div class="xq__opts"><button class="opt">A. 20 30 40 50 60 70 80</button><button class="opt">B. 50 30 20 40 70 60 80</button><button class="opt">C. 50 30 70 20 40 60 80</button><button class="opt">D. 20 40 30 60 80 70 50</button></div>
+              <p class="xq__ex">Hai con trước, gốc sau: cây trái 20 40 30, cây phải 60 80 70, cuối cùng 50 (chương 10). A là LNR, B là NLR, C là theo tầng.</p></div>
+
+            <div class="exam-submit"><button class="btn btn--primary" type="button" data-act="submit">Nộp phần trắc nghiệm</button><p class="exam-score" aria-live="polite">Chưa chọn câu nào.</p></div>
+
+            <div class="faq">
+              <p class="faq__head">Giải đáp thắc mắc — Phần A, Đề 1</p>
+              <details><summary>A2: sao không phải log₂15 ≈ 3,9?</summary><div class="ans"><p>Số lượt lặp là số nguyên. Trường hợp xấu nhất: 15 phần tử → còn 7 → còn 3 → còn 1 → so sánh phần tử cuối cùng. Đó là 4 lượt, bằng ⌊log₂ n⌋ + 1. Thử ngay ở máy tính số bước của chương 02.</p></div></details>
+              <details><summary>A8: tôi ra 1 3 7 9 4, sai ở đâu?</summary><div class="ans"><p>Bạn có thể đã quên <strong>left++</strong> sau khi đổi chỗ, hoặc cho right đi qua left. Sau lần đổi đầu tiên mảng là <code>1 7 4 9 3</code> với left = 1, right = 2. Bước 3: right lùi khi <code>right &gt; left</code> và <code>a[right] &gt; pivot</code>: a[2] = 4 &gt; 3 nên right = 1, rồi dừng vì right không còn lớn hơn left. Bước 5 đổi a[1] = 7 với pivot: 1 3 4 9 7. Mở khung chạy tay partition ở chương 08 với mảng này để xem từng bước.</p></div></details>
+              <details><summary>Sai nhiều câu chạy tay (A4, A6, A8, A10) thì nên làm gì?</summary><div class="ans"><p>Lỗi chạy tay thường do làm nhẩm. Khi thi, luôn viết trạng thái mảng/stack/cây ra giấy sau <strong>mỗi</strong> bước. Ôn lại bằng các khung chạy tay: nhập đúng dữ liệu của câu, tự dự đoán từng bước trước khi bấm "Bước tiếp".</p></div></details>
+            </div>
+
+            <h3 id="de1-b">Phần B · lập trình C <span class="exam-part">6 điểm</span></h3>
+            <p>Mỗi bài 2 điểm. Input mẫu ở khung trái, output mẫu ở khung phải: chương trình phải in giống hệt.</p>
+
+            <!-- B1 -->
+            <div class="exercise">
+              <div class="exercise__head"><span class="exercise__tag">Bài B1</span><h3 class="exercise__title" id="de1-b1" data-toc="Đề 1 · B1 sắp xếp và tìm kiếm">Sắp xếp rồi tìm kiếm có đếm bước</h3><span class="exercise__level">2 điểm</span></div>
+              <div class="exercise__body">
+                <p>Nhập số nguyên n (1 ≤ n ≤ 100) và n số nguyên. Nhập tiếp q và q giá trị cần tìm.</p>
+                <ol type="a">
+                  <li>Sắp xếp mảng tăng dần bằng <strong>Insertion sort</strong>. In mảng sau khi sắp xếp, số lần so sánh hai phần tử và số lần dời phần tử.</li>
+                  <li>Với mỗi giá trị cần tìm, dùng <strong>Binary search</strong> (tên biến theo slide DSA02) in ra vị trí (đánh số từ 0) hoặc <code>-1</code>, kèm số lượt lặp.</li>
+                </ol>
+                <div class="io">
+                  <div><div class="output output--in">8
+42 17 88 5 63 29 71 50
+3
+63 5 40</div></div>
+                  <div><div class="output">Mang sau khi sap xep: 5 17 29 42 50 63 71 88
+So sanh: 17, doi cho: 12
+Tim 63: vi tri 5, 2 buoc
+Tim 5: vi tri 0, 3 buoc
+Tim 40: khong co (-1), 3 buoc</div></div>
+                </div>
+                <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Đếm theo quy ước chương 05: mỗi lần so sánh <code>a[j]</code> với <code>key</code> là một phép so sánh, kể cả lần so sánh làm vòng lặp dừng; mỗi lệnh <code>a[j + 1] = a[j]</code> là một lần dời. Binary search: mỗi vòng <code>while</code> là một bước. Truyền bộ đếm bằng con trỏ <code>int *comps</code>.</p></div></details>
+                <details class="reveal-box"><summary>Đáp án chi tiết</summary><div class="box">
+                  <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">de1_b1.c</span></div>
+<pre data-lang="c" data-check="de1_b1.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+
+#define SIZE 100
+
+/* Insertion sort tăng dần.
+   *comps = số lần so sánh hai phần tử, *moves = số lần dời phần tử (quy ước chương 05) */
+void insertionSort(int a[], int n, int *comps, int *moves) {
+    *comps = 0;
+    *moves = 0;
+    for (int i = 1; i &lt; n; i++) {
+        int key = a[i];                 // phần tử cần chèn vào đoạn đã sắp xếp a[0..i-1]
+        int j = i - 1;
+        while (j &gt;= 0) {
+            (*comps)++;
+            if (a[j] &lt;= key) break;     // đã tới chỗ đúng
+            a[j + 1] = a[j];            // dời phần tử lớn hơn sang phải
+            (*moves)++;
+            j--;
+        }
+        a[j + 1] = key;
+    }
+}
+
+/* Binary search trên mảng tăng dần (tên biến theo slide DSA02).
+   Trả về chỉ số của value hoặc -1; *steps = số lượt lặp */
+int binarySearch(int array[], int n, int value, int *steps) {
+    int lowerBound = 0, upperBound = n - 1;
+    *steps = 0;
+    while (lowerBound &lt;= upperBound) {
+        (*steps)++;
+        int midPoint = lowerBound + (upperBound - lowerBound) / 2;
+        if (array[midPoint] == value) return midPoint;
+        if (array[midPoint] &lt; value) lowerBound = midPoint + 1;   // bỏ nửa trái
+        else upperBound = midPoint - 1;                          // bỏ nửa phải
+    }
+    return -1;
+}
+
+/* In mảng trên một dòng */
+void printArray(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) printf(i ? " %d" : "%d", a[i]);
+    printf("\n");
+}
+
+int main() {
+    int a[SIZE], n, q, comps, moves;
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) scanf("%d", &amp;a[i]);
+
+    insertionSort(a, n, &amp;comps, &amp;moves);                    // câu a
+    printf("Mang sau khi sap xep: ");
+    printArray(a, n);
+    printf("So sanh: %d, doi cho: %d\n", comps, moves);
+
+    scanf("%d", &amp;q);                                        // câu b
+    for (int k = 0; k &lt; q; k++) {
+        int value, steps;
+        scanf("%d", &amp;value);
+        int pos = binarySearch(a, n, value, &amp;steps);
+        if (pos &gt;= 0) printf("Tim %d: vi tri %d, %d buoc\n", value, pos, steps);
+        else printf("Tim %d: khong co (-1), %d buoc\n", value, steps);
+    }
+    return 0;
+}</code></pre></div>
+                  <p>Kiểm tra tay số đếm: chèn 5 phải dời 3 phần tử (88, 42, 17) với 3 phép so sánh; chèn 29 dời 3 (88, 63, 42) với 4 phép so sánh (lần thứ 4 gặp 17 ≤ 29 thì dừng). Cộng cả 7 lần chèn được 17 so sánh, 12 lần dời. Tìm 63: mid = 3 (42 &lt; 63) → mid = 5, gặp ngay, 2 bước.</p>
+                </div></details>
+                <div class="rubric"><p class="rubric__head">Thang điểm tự chấm <span class="rubric__sum"></span></p>
+                  <label><input type="checkbox" data-pts="0.25">Đọc đúng n, mảng, q và các giá trị cần tìm <b>0,25</b></label>
+                  <label><input type="checkbox" data-pts="0.75">Insertion sort sắp xếp đúng (kể cả n = 1, mảng có số trùng) <b>0,75</b></label>
+                  <label><input type="checkbox" data-pts="0.25">Số lần so sánh và số lần dời khớp output mẫu <b>0,25</b></label>
+                  <label><input type="checkbox" data-pts="0.5">Binary search đúng vị trí, đúng −1 khi không có, đúng số bước <b>0,5</b></label>
+                  <label><input type="checkbox" data-pts="0.25">Code có hàm con, chú thích, không cảnh báo khi biên dịch <b>0,25</b></label>
+                </div>
+              </div>
+            </div>
+            <div class="faq">
+              <p class="faq__head">Giải đáp thắc mắc — Bài B1</p>
+              <details><summary>Tôi đếm được 16 phép so sánh, thiếu một?</summary><div class="ans"><p>Bạn đang không đếm lần so sánh khi <code>j</code> dừng ở 0 mà vẫn còn so sánh, hoặc dùng điều kiện <code>while (j &gt;= 0 &amp;&amp; a[j] &gt; key)</code> rồi đếm bên trong thân vòng lặp: cách đó bỏ sót lần so sánh <strong>làm vòng lặp dừng</strong>. Đếm ngay trước khi so sánh như đáp án. Khi đề không nói quy ước, hãy ghi rõ cách đếm của bạn trong chú thích.</p></div></details>
+              <details><summary>Mảng có số trùng thì binary search trả về vị trí nào?</summary><div class="ans"><p>Một vị trí bất kỳ trong các số bằng nhau, tùy midPoint rơi vào đâu trước. Đề chỉ hỏi "vị trí" nên đúng. Nếu đề đòi vị trí <strong>đầu tiên</strong>, khi gặp phải ghi lại rồi tiếp tục tìm ở nửa trái.</p></div></details>
+              <details><summary>Vì sao tính <code>midPoint = lowerBound + (upperBound - lowerBound) / 2</code>?</summary><div class="ans"><p>Kết quả giống <code>(lowerBound + upperBound) / 2</code> nhưng không bị tràn số khi hai cận rất lớn. Với n ≤ 100 thì viết kiểu nào cũng được điểm.</p></div></details>
+            </div>
+
+            <!-- B2 -->
+            <div class="exercise">
+              <div class="exercise__head"><span class="exercise__tag">Bài B2</span><h3 class="exercise__title" id="de1-b2" data-toc="Đề 1 · B2 danh sách liên kết">Xử lý lệnh trên danh sách liên kết</h3><span class="exercise__level">2 điểm</span></div>
+              <div class="exercise__body">
+                <p>Cài đặt danh sách liên kết đơn (struct <code>Node</code>, cấp phát bằng <code>malloc</code>). Đọc các lệnh, mỗi lệnh một dòng, tới khi gặp <code>Q</code>:</p>
+                <ul>
+                  <li><code>A x</code>: thêm x vào <strong>cuối</strong> danh sách. <code>F x</code>: thêm x vào <strong>đầu</strong>.</li>
+                  <li><code>D x</code>: xóa node <strong>đầu tiên</strong> có giá trị x; nếu không có, in <code>Khong co x</code>.</li>
+                  <li><code>R</code>: đảo ngược danh sách (không tạo node mới).</li>
+                  <li><code>P</code>: in danh sách dạng <code>a -&gt; b -&gt; NULL (k node)</code>.</li>
+                </ul>
+                <p>Trước khi kết thúc phải giải phóng toàn bộ bộ nhớ.</p>
+                <div class="io">
+                  <div><div class="output output--in">A 3
+A 7
+F 1
+A 9
+P
+D 7
+D 4
+R
+P
+D 9
+D 1
+D 3
+P
+A 5
+P
+Q</div></div>
+                  <div><div class="output">1 -&gt; 3 -&gt; 7 -&gt; 9 -&gt; NULL (4 node)
+Khong co 4
+9 -&gt; 3 -&gt; 1 -&gt; NULL (3 node)
+NULL (0 node)
+5 -&gt; NULL (1 node)</div></div>
+                </div>
+                <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Đọc lệnh bằng <code>scanf(" %c", &amp;cmd)</code>: dấu cách trước <code>%c</code> bỏ qua ký tự xuống dòng còn sót. Xóa theo giá trị: đi với hai con trỏ <code>prev</code>, <code>cur</code>; nếu <code>prev == NULL</code> là xóa đầu. Đảo ngược: ba con trỏ <code>prev</code>, <code>cur</code>, <code>next</code> (bài Tự luyện chương 09).</p></div></details>
+                <details class="reveal-box"><summary>Đáp án chi tiết</summary><div class="box">
+                  <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">de1_b2.c</span></div>
+<pre data-lang="c" data-check="de1_b2.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+/* Một node của danh sách liên kết đơn */
+typedef struct NodeType {
+    int data;
+    struct NodeType* next;
+} Node;
+
+/* Danh sách được đại diện bởi con trỏ head */
+typedef struct LinkedListType {
+    Node* head;
+} LinkedList;
+
+/* Cấp phát node mới, kiểm tra NULL */
+Node* makeNode(int data) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    if (node == NULL) { printf("Khong du bo nho!\n"); exit(1); }
+    node-&gt;data = data;
+    node-&gt;next = NULL;
+    return node;
+}
+
+/* F x: thêm vào đầu — O(1) */
+void insertHead(LinkedList* list, int data) {
+    Node* node = makeNode(data);
+    node-&gt;next = list-&gt;head;
+    list-&gt;head = node;
+}
+
+/* A x: thêm vào cuối — duyệt tới TAIL, O(n) */
+void insertTail(LinkedList* list, int data) {
+    Node* node = makeNode(data);
+    if (list-&gt;head == NULL) { list-&gt;head = node; return; }   // danh sách rỗng
+    Node* cur = list-&gt;head;
+    while (cur-&gt;next != NULL) cur = cur-&gt;next;
+    cur-&gt;next = node;
+}
+
+/* D x: xóa node ĐẦU TIÊN có data == x. Trả về 1 nếu xóa được, 0 nếu không có */
+int deleteValue(LinkedList* list, int x) {
+    Node* prev = NULL;
+    Node* cur = list-&gt;head;
+    while (cur != NULL &amp;&amp; cur-&gt;data != x) {    // đi tìm, nhớ node đứng trước
+        prev = cur;
+        cur = cur-&gt;next;
+    }
+    if (cur == NULL) return 0;
+    if (prev == NULL) list-&gt;head = cur-&gt;next;  // xóa đầu
+    else prev-&gt;next = cur-&gt;next;               // nối node trước với node sau
+    free(cur);
+    return 1;
+}
+
+/* R: đảo ngược danh sách bằng 3 con trỏ prev / cur / next */
+void reverse(LinkedList* list) {
+    Node* prev = NULL;
+    Node* cur = list-&gt;head;
+    while (cur != NULL) {
+        Node* next = cur-&gt;next;   // giữ phần còn lại trước khi đổi chiều
+        cur-&gt;next = prev;
+        prev = cur;
+        cur = next;
+    }
+    list-&gt;head = prev;
+}
+
+/* P: in danh sách và số node */
+void printList(LinkedList* list) {
+    int count = 0;
+    for (Node* cur = list-&gt;head; cur != NULL; cur = cur-&gt;next) {
+        printf("%d -&gt; ", cur-&gt;data);
+        count++;
+    }
+    printf("NULL (%d node)\n", count);
+}
+
+/* Giải phóng toàn bộ danh sách */
+void freeList(LinkedList* list) {
+    while (list-&gt;head != NULL) {
+        Node* temp = list-&gt;head;
+        list-&gt;head = temp-&gt;next;
+        free(temp);
+    }
+}
+
+int main() {
+    LinkedList list;
+    list.head = NULL;
+    char cmd;
+    int x;
+    while (scanf(" %c", &amp;cmd) == 1 &amp;&amp; cmd != 'Q') {   // " %c" bỏ qua khoảng trắng, xuống dòng
+        if (cmd == 'A' &amp;&amp; scanf("%d", &amp;x) == 1) insertTail(&amp;list, x);
+        else if (cmd == 'F' &amp;&amp; scanf("%d", &amp;x) == 1) insertHead(&amp;list, x);
+        else if (cmd == 'D' &amp;&amp; scanf("%d", &amp;x) == 1) {
+            if (!deleteValue(&amp;list, x)) printf("Khong co %d\n", x);
+        }
+        else if (cmd == 'R') reverse(&amp;list);
+        else if (cmd == 'P') printList(&amp;list);
+    }
+    freeList(&amp;list);
+    return 0;
+}</code></pre></div>
+                  <p>Các trường hợp biên đề cài sẵn: <code>D 4</code> (không có), xóa đến khi danh sách rỗng rồi in (<code>NULL (0 node)</code>), thêm cuối vào danh sách rỗng (<code>A 5</code>).</p>
+                </div></details>
+                <div class="rubric"><p class="rubric__head">Thang điểm tự chấm <span class="rubric__sum"></span></p>
+                  <label><input type="checkbox" data-pts="0.25">Khai báo struct Node, makeNode có kiểm tra malloc trả về NULL <b>0,25</b></label>
+                  <label><input type="checkbox" data-pts="0.5">A và F đúng, kể cả thêm cuối vào danh sách rỗng <b>0,5</b></label>
+                  <label><input type="checkbox" data-pts="0.5">D đúng ở đầu, giữa, cuối; báo đúng khi không có; có free <b>0,5</b></label>
+                  <label><input type="checkbox" data-pts="0.5">R đảo đúng bằng con trỏ, không tạo node mới <b>0,5</b></label>
+                  <label><input type="checkbox" data-pts="0.25">P in đúng định dạng; giải phóng hết bộ nhớ trước khi thoát <b>0,25</b></label>
+                </div>
+              </div>
+            </div>
+            <div class="faq">
+              <p class="faq__head">Giải đáp thắc mắc — Bài B2</p>
+              <details><summary>Chương trình lặp vô hạn hoặc đọc sai lệnh sau dòng đầu?</summary><div class="ans"><p>Bạn dùng <code>scanf("%c", &amp;cmd)</code> không có dấu cách: lần đọc thứ hai nhận ký tự <code>'\n'</code> còn sót của dòng trước. Viết <code>scanf(" %c", &amp;cmd)</code>. Vòng lặp nên kiểm tra <code>scanf(...) == 1</code> để dừng cả khi input hết mà thiếu <code>Q</code>.</p></div></details>
+              <details><summary>Đảo ngược bằng cách tạo danh sách mới với insertHead có được điểm không?</summary><div class="ans"><p>Kết quả in ra đúng, nhưng đề yêu cầu "không tạo node mới". Theo thang điểm, tiêu chí R chỉ đạt khi đổi chiều các con trỏ <code>next</code> có sẵn. Cách tạo mới còn tốn gấp đôi bộ nhớ và phải nhớ free danh sách cũ.</p></div></details>
+              <details><summary>Có cần con trỏ tail để A x nhanh hơn không?</summary><div class="ans"><p>Không bắt buộc. Có <code>tail</code> thì A là O(1), nhưng phải cập nhật <code>tail</code> ở mọi lệnh D (xóa cuối) và R (đảo ngược làm head và tail đổi chỗ). Trong phòng thi, ít con trỏ thì ít lỗi.</p></div></details>
+            </div>
+
+            <!-- B3 -->
+            <div class="exercise">
+              <div class="exercise__head"><span class="exercise__tag">Bài B3</span><h3 class="exercise__title" id="de1-b3" data-toc="Đề 1 · B3 cây BST">Cây tìm kiếm nhị phân</h3><span class="exercise__level">2 điểm</span></div>
+              <div class="exercise__body">
+                <p>Nhập n và n số nguyên, chèn lần lượt vào một BST rỗng (bỏ qua số trùng). Nhập tiếp số k. In ra:</p>
+                <ol type="a">
+                  <li>Dãy duyệt LNR và dãy duyệt NLR.</li>
+                  <li>Chiều cao của cây (cây 1 nút cao 0) và số lá.</li>
+                  <li>Nếu k có trong cây: level của k (gốc level 0), sau đó xóa k (nút hai con thay bằng nút nhỏ nhất của cây con phải) và in dãy NLR mới. Nếu không có: in <code>k khong co trong cay</code>.</li>
+                </ol>
+                <div class="io">
+                  <div><div class="output output--in">10
+45 20 70 10 30 60 90 25 35 65
+20</div></div>
+                  <div><div class="output">LNR: 10 20 25 30 35 45 60 65 70 90
+NLR: 45 20 10 30 25 35 70 60 65 90
+Chieu cao: 3, so la: 5
+20 o level 1
+NLR sau khi xoa 20: 45 25 10 30 35 70 60 65 90</div></div>
+                </div>
+                <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Viết các hàm đệ quy dạng "trả về gốc mới": <code>root = insert(root, x)</code>, <code>root = deleteNode(root, k)</code>; khi đó xóa gốc không cần xử lý riêng. Level của k: đi từ gốc như tìm kiếm, mỗi lần rẽ thì tăng level.</p></div></details>
+                <details class="reveal-box"><summary>Đáp án chi tiết</summary><div class="box">
+                  <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">de1_b3.c</span></div>
+<pre data-lang="c" data-check="de1_b3.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+/* Một nút của cây nhị phân */
+typedef struct NodeType {
+    int data;
+    struct NodeType *left, *right;
+} TreeNode;
+
+/* Cấp phát nút mới */
+TreeNode* makeNode(int data) {
+    TreeNode* node = (TreeNode*)malloc(sizeof(TreeNode));
+    if (node == NULL) { printf("Khong du bo nho!\n"); exit(1); }
+    node-&gt;data = data;
+    node-&gt;left = node-&gt;right = NULL;
+    return node;
+}
+
+/* Chèn theo luật BST (đệ quy), bỏ qua số trùng; trả về gốc của cây con */
+TreeNode* insert(TreeNode* node, int data) {
+    if (node == NULL) return makeNode(data);
+    if (data &lt; node-&gt;data) node-&gt;left = insert(node-&gt;left, data);
+    else if (data &gt; node-&gt;data) node-&gt;right = insert(node-&gt;right, data);
+    return node;
+}
+
+/* Duyệt LNR và NLR */
+void printLNR(TreeNode* node) {
+    if (node == NULL) return;
+    printLNR(node-&gt;left);
+    printf("%d ", node-&gt;data);
+    printLNR(node-&gt;right);
+}
+void printNLR(TreeNode* node) {
+    if (node == NULL) return;
+    printf("%d ", node-&gt;data);
+    printNLR(node-&gt;left);
+    printNLR(node-&gt;right);
+}
+
+/* Chiều cao = level lớn nhất (cây 1 nút cao 0, cây rỗng -1) */
+int height(TreeNode* node) {
+    if (node == NULL) return -1;
+    int a = height(node-&gt;left), b = height(node-&gt;right);
+    return 1 + (a &gt; b ? a : b);
+}
+
+/* Số lá */
+int countLeaves(TreeNode* node) {
+    if (node == NULL) return 0;
+    if (node-&gt;left == NULL &amp;&amp; node-&gt;right == NULL) return 1;
+    return countLeaves(node-&gt;left) + countLeaves(node-&gt;right);
+}
+
+/* Level của giá trị k (gốc level 0), -1 nếu không có */
+int levelOf(TreeNode* node, int k) {
+    int level = 0;
+    while (node != NULL) {
+        if (k == node-&gt;data) return level;
+        node = (k &lt; node-&gt;data) ? node-&gt;left : node-&gt;right;
+        level++;
+    }
+    return -1;
+}
+
+/* Xóa k theo luật BST; nút 2 con thay bằng nút nhỏ nhất của cây con phải (như DSA10) */
+TreeNode* deleteNode(TreeNode* node, int k) {
+    if (node == NULL) return NULL;                       // không tìm thấy
+    if (k &lt; node-&gt;data) node-&gt;left = deleteNode(node-&gt;left, k);
+    else if (k &gt; node-&gt;data) node-&gt;right = deleteNode(node-&gt;right, k);
+    else if (node-&gt;left == NULL || node-&gt;right == NULL) {  // lá hoặc 1 con
+        TreeNode* child = node-&gt;left ? node-&gt;left : node-&gt;right;
+        free(node);
+        return child;
+    } else {                                             // 2 con
+        TreeNode* s = node-&gt;right;
+        while (s-&gt;left != NULL) s = s-&gt;left;
+        node-&gt;data = s-&gt;data;
+        node-&gt;right = deleteNode(node-&gt;right, s-&gt;data);
+    }
+    return node;
+}
+
+/* Giải phóng cây theo LRN */
+void freeTree(TreeNode* node) {
+    if (node == NULL) return;
+    freeTree(node-&gt;left);
+    freeTree(node-&gt;right);
+    free(node);
+}
+
+int main() {
+    TreeNode* root = NULL;
+    int n, x, k;
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;x);
+        root = insert(root, x);
+    }
+    scanf("%d", &amp;k);
+
+    printf("LNR: "); printLNR(root); printf("\n");
+    printf("NLR: "); printNLR(root); printf("\n");
+    printf("Chieu cao: %d, so la: %d\n", height(root), countLeaves(root));
+
+    int lv = levelOf(root, k);
+    if (lv &lt; 0) {
+        printf("%d khong co trong cay\n", k);
+    } else {
+        printf("%d o level %d\n", k, lv);
+        root = deleteNode(root, k);
+        printf("NLR sau khi xoa %d: ", k); printNLR(root); printf("\n");
+    }
+    freeTree(root);
+    return 0;
+}</code></pre></div>
+                  <p>Xóa 20: nút có hai con và con phải 30 không phải lá (case 5 của DSA10). Nhỏ nhất bên phải là 25 → chép 25 lên chỗ 20, gỡ nút 25 cũ. Mở khung chạy tay ở chương 10, nhập mảng <code>45,20,70,10,30,60,90,25,35,65</code> và lệnh <code>delete 20</code> để xem từng bước.</p>
+                </div></details>
+                <div class="rubric"><p class="rubric__head">Thang điểm tự chấm <span class="rubric__sum"></span></p>
+                  <label><input type="checkbox" data-pts="0.5">Chèn BST đúng, bỏ qua số trùng; LNR và NLR đúng <b>0,5</b></label>
+                  <label><input type="checkbox" data-pts="0.5">Chiều cao và số lá đúng (nút một con không phải lá) <b>0,5</b></label>
+                  <label><input type="checkbox" data-pts="0.25">Level của k đúng, báo đúng khi không có k <b>0,25</b></label>
+                  <label><input type="checkbox" data-pts="0.5">Xóa đúng cả 3 loại: lá, một con, hai con (kể cả xóa gốc) <b>0,5</b></label>
+                  <label><input type="checkbox" data-pts="0.25">Giải phóng cây theo LRN, code có chú thích <b>0,25</b></label>
+                </div>
+              </div>
+            </div>
+            <div class="faq">
+              <p class="faq__head">Giải đáp thắc mắc — Bài B3</p>
+              <details><summary>Input mẫu chỉ thử xóa nút hai con, sao tôi biết case khác đúng?</summary><div class="ans"><p>Tự thử: cùng cây đó, xóa 65 (lá), 60 (một con), 45 (gốc, hai con). Kết quả NLR lần lượt: <code>45 20 10 30 25 35 70 60 90</code>; <code>45 20 10 30 25 35 70 65 90</code>; <code>60 20 10 30 25 35 70 65 90</code>. Bộ test chấm của website có thêm ca xóa gốc chỉ còn một con.</p></div></details>
+              <details><summary>Cây toàn số tăng dần (1 2 3 4 5) cao 4, có đúng không?</summary><div class="ans"><p>Đúng: chèn dãy tăng dần thì mọi nút đều là con phải, cây thành "que" cao n − 1 = 4 và chỉ có 1 lá. Đây là trường hợp xấu nhất O(n) của BST.</p></div></details>
+              <details><summary>Dùng biến toàn cục <code>root</code> có bị trừ điểm không?</summary><div class="ans"><p>Thang điểm của website không trừ, nhưng nhiều giảng viên muốn truyền cây qua tham số như slide (<code>BinaryTree* tree</code> hoặc trả về gốc mới). Biến toàn cục làm hàm khó dùng lại cho nhiều cây, như Homework 2 chương 10 cần 4 cây.</p></div></details>
+            </div>
+
+            <p class="exam-total" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- ========== ĐỀ 2 ========== -->
+        <section id="de-2">
+          <h2 data-toc="Đề số 2"><span class="sec">02</span>Đề số 2</h2>
+          <p>Trọng tâm: mảng có thứ tự, bubble sort, stack và queue, quick sort, đệ quy.</p>
+          <div class="exam" data-exam="de2" data-minutes="90" data-points-a="4">
+            <div class="exam-bar">
+              <span class="exam-bar__label">Đề 2 · còn lại</span>
+              <span class="exam-bar__time">90:00</span>
+              <div class="exam-bar__btns"><button class="btn btn--primary" type="button" data-act="start">Bắt đầu làm bài</button><button class="btn btn--secondary" type="button" data-act="reset">Làm lại từ đầu</button></div>
+              <p class="exam-bar__msg" aria-live="polite"></p>
+            </div>
+
+            <h3 id="de2-a">Phần A · trắc nghiệm và chạy tay <span class="exam-part">4 điểm</span></h3>
+
+            <div class="xq" data-answer="1"><p class="xq__q"><span class="n">A1</span>Mảng có thứ tự <code>{2, 5, 9, 14, 20}</code>. Chèn 10 mà vẫn giữ thứ tự thì phải dời bao nhiêu phần tử?</p>
+              <div class="xq__opts"><button class="opt">A. 1</button><button class="opt">B. 2</button><button class="opt">C. 3</button><button class="opt">D. 5</button></div>
+              <p class="xq__ex">10 nằm giữa 9 và 14, nên 14 và 20 dời sang phải một ô (chương 02).</p></div>
+
+            <div class="xq" data-answer="1"><p class="xq__q"><span class="n">A2</span>Linear search <strong>cải tiến</strong> trên mảng có thứ tự <code>{2, 5, 9, 14, 20}</code> tìm 10. Dừng sau bao nhiêu phép so sánh với phần tử mảng?</p>
+              <div class="xq__opts"><button class="opt">A. 3</button><button class="opt">B. 4</button><button class="opt">C. 5</button><button class="opt">D. 1</button></div>
+              <p class="xq__ex">So 2, 5, 9 (đều nhỏ hơn 10), tới 14 &gt; 10 thì dừng ngay: 10 không thể nằm phía sau. 4 phép so sánh, không cần đi hết mảng (chương 02).</p></div>
+
+            <div class="xq" data-answer="0"><p class="xq__q"><span class="n">A3</span>Độ phức tạp của <code>while (n &gt; 1) { n = n / 2; count++; }</code>?</p>
+              <div class="xq__opts"><button class="opt">A. O(log n)</button><button class="opt">B. O(n)</button><button class="opt">C. O(n / 2)</button><button class="opt">D. O(1)</button></div>
+              <p class="xq__ex">Mỗi vòng chia đôi n, nên số vòng là khoảng log₂ n, giống binary search (chương 03). O(n / 2) chỉ là O(n), và cũng sai.</p></div>
+
+            <div class="xq" data-answer="2"><p class="xq__q"><span class="n">A4</span>Insertion sort tăng dần trên <code>5 2 4 6 1 3</code>. Mảng sau khi chèn xong phần tử thứ hai và thứ ba (i = 1 và i = 2)?</p>
+              <div class="xq__opts"><button class="opt">A. 2 5 4 6 1 3</button><button class="opt">B. 1 2 4 6 5 3</button><button class="opt">C. 2 4 5 6 1 3</button><button class="opt">D. 2 4 5 1 3 6</button></div>
+              <p class="xq__ex">i = 1: chèn 2 trước 5 → 2 5 4 6 1 3. i = 2: chèn 4 giữa 2 và 5 → <strong>2 4 5 6 1 3</strong>. Phần sau (6 1 3) chưa bị đụng tới (chương 05).</p></div>
+
+            <div class="xq" data-answer="2"><p class="xq__q"><span class="n">A5</span>Thuật toán nào sau đây <strong>không</strong> ổn định (có thể đảo thứ tự hai phần tử bằng nhau)?</p>
+              <div class="xq__opts"><button class="opt">A. Bubble sort</button><button class="opt">B. Insertion sort</button><button class="opt">C. Selection sort</button><button class="opt">D. Cả ba đều ổn định</button></div>
+              <p class="xq__ex">Selection sort đổi min ra đầu bằng một phép hoán đổi "nhảy xa", có thể đưa một phần tử vượt qua phần tử bằng nó. Ví dụ <code>5a 5b 1</code> → <code>1 5b 5a</code> (chương 05).</p></div>
+
+            <div class="xq" data-answer="0"><p class="xq__q"><span class="n">A6</span>Queue vòng MAX = 4, ban đầu head = 0, tail = −1. Lần lượt: <code>put 1, put 2, put 3, get, get, put 4, put 5</code>. Giá trị của tail?</p>
+              <div class="xq__opts"><button class="opt">A. 0</button><button class="opt">B. 1</button><button class="opt">C. 3</button><button class="opt">D. 4</button></div>
+              <p class="xq__ex">tail: 0, 1, 2 sau ba lần put; hai lần get đưa head lên 2; put 4 → tail = 3; put 5 → tail = (3 + 1) % 4 = <strong>0</strong>, quay vòng về đầu mảng (chương 06).</p></div>
+
+            <div class="xq" data-answer="1"><p class="xq__q"><span class="n">A7</span><code>void p(int n) { if (n == 0) return; p(n - 1); printf("%d ", n); }</code>. Gọi <code>p(3)</code> in ra?</p>
+              <div class="xq__opts"><button class="opt">A. 3 2 1</button><button class="opt">B. 1 2 3</button><button class="opt">C. 3</button><button class="opt">D. 0 1 2 3</button></div>
+              <p class="xq__ex">printf đứng <strong>sau</strong> lời gọi đệ quy, nên p(3) chờ p(2) in xong, p(2) chờ p(1)… Các khung trả về theo thứ tự 1, 2, 3 (chương 07). Đặt printf trước lời gọi thì ra 3 2 1.</p></div>
+
+            <div class="xq" data-answer="3"><p class="xq__q"><span class="n">A8</span>Quick sort với pivot là phần tử cuối rơi vào trường hợp xấu nhất O(n²) khi mảng đầu vào…</p>
+              <div class="xq__opts"><button class="opt">A. Có các phần tử khác nhau</button><button class="opt">B. Ngẫu nhiên</button><button class="opt">C. Có đúng hai phần tử</button><button class="opt">D. Đã sắp xếp tăng dần (hoặc giảm dần)</button></div>
+              <p class="xq__ex">Pivot luôn là max (hoặc min), mỗi lần partition chỉ tách ra được một phần tử: n − 1 lần partition, tổng khoảng n²/2 phép so sánh (chương 08).</p></div>
+
+            <div class="xq" data-answer="2"><p class="xq__q"><span class="n">A9</span>Danh sách <code>4 → 8 → 15 → 16</code>. Thực hiện <code>insertHead(2)</code>, <code>deleteTail</code>, rồi chèn 9 vào vị trí thứ 3 (đếm từ 1). Kết quả?</p>
+              <div class="xq__opts"><button class="opt">A. 2 4 8 9 15</button><button class="opt">B. 2 9 4 8 15</button><button class="opt">C. 2 4 9 8 15</button><button class="opt">D. 4 8 9 15 16</button></div>
+              <p class="xq__ex">2 4 8 15 16 → xóa cuối: 2 4 8 15 → 9 thành node thứ 3: <strong>2 4 9 8 15</strong> (chương 09). Kiểm tra bằng khung chạy tay với lệnh <code>insertHead 2, deleteTail, insertAt 3 9</code>.</p></div>
+
+            <div class="xq" data-answer="1"><p class="xq__q"><span class="n">A10</span>Chèn <code>40 20 60 10 30 50 70 25</code> vào BST rỗng. Cây có bao nhiêu lá?</p>
+              <div class="xq__opts"><button class="opt">A. 3</button><button class="opt">B. 4</button><button class="opt">C. 5</button><button class="opt">D. 8</button></div>
+              <p class="xq__ex">25 là con trái của 30, nên 30 không còn là lá. Các lá: 10, 25, 50, 70 (chương 10).</p></div>
+
+            <div class="exam-submit"><button class="btn btn--primary" type="button" data-act="submit">Nộp phần trắc nghiệm</button><p class="exam-score" aria-live="polite">Chưa chọn câu nào.</p></div>
+
+            <div class="faq">
+              <p class="faq__head">Giải đáp thắc mắc — Phần A, Đề 2</p>
+              <details><summary>A6: lớp tôi khởi tạo tail = 0 chứ không phải −1?</summary><div class="ans"><p>Có hai quy ước: tail là chỉ số phần tử cuối (khởi tạo −1, như slide DSA06 và chương 06 của website) hoặc tail là ô trống kế tiếp (khởi tạo 0). Với quy ước thứ hai, đáp án là tail = 1. Đề thi thật sẽ nói rõ quy ước, hãy đọc kỹ.</p></div></details>
+              <details><summary>A5: "ổn định" có trong slide không?</summary><div class="ans"><p>Slide DSA05 so sánh các thuật toán sắp xếp; tính ổn định được bổ sung trong bảng so sánh của chương 05 trên website. Câu này để hiểu sâu, nếu đề thật của lớp không hỏi thì cũng không sao.</p></div></details>
+              <details><summary>A7: làm sao chạy tay đệ quy nhanh mà không nhầm?</summary><div class="ans"><p>Vẽ call stack: viết p(3), p(2), p(1), p(0) chồng lên nhau. p(0) trả về ngay; khi một khung "quay lại", nó làm nốt phần code sau lời gọi đệ quy, ở đây là printf. Đọc từ trên đỉnh stack xuống là ra thứ tự in. Khung chạy tay factorial ở chương 07 vẽ đúng hình này.</p></div></details>
+            </div>
+
+            <h3 id="de2-b">Phần B · lập trình C <span class="exam-part">6 điểm</span></h3>
+            <p>Mỗi bài 2 điểm. Input mẫu ở khung trái, output mẫu ở khung phải: chương trình phải in giống hệt.</p>
+
+            <!-- B1 -->
+            <div class="exercise">
+              <div class="exercise__head"><span class="exercise__tag">Bài B1</span><h3 class="exercise__title" id="de2-b1" data-toc="Đề 2 · B1 bubble sort và chèn">Bubble sort cải tiến và chèn giữ thứ tự</h3><span class="exercise__level">2 điểm</span></div>
+              <div class="exercise__body">
+                <p>Nhập n (1 ≤ n &lt; 100), n số nguyên và một số x.</p>
+                <ol type="a">
+                  <li>Sắp xếp tăng dần bằng <strong>Bubble sort</strong>: in mảng sau mỗi lượt (<code>Luot k: …</code>), <strong>dừng sớm</strong> khi một lượt không có hoán đổi nào. In tổng số lần hoán đổi.</li>
+                  <li>Chèn x vào mảng đã sắp xếp sao cho vẫn tăng dần (nếu có số bằng x thì chèn x sau các số đó). In vị trí chèn và mảng mới.</li>
+                </ol>
+                <div class="io">
+                  <div><div class="output output--in">6
+5 1 4 2 8 0
+3</div></div>
+                  <div><div class="output">Luot 1: 1 4 2 5 0 8
+Luot 2: 1 2 4 0 5 8
+Luot 3: 1 2 0 4 5 8
+Luot 4: 1 0 2 4 5 8
+Luot 5: 0 1 2 4 5 8
+Tong so lan hoan doi: 9
+Chen 3 vao vi tri 3: 0 1 2 3 4 5 8</div></div>
+                </div>
+                <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Dùng biến <code>unsortedUntil</code> như slide DSA04 và một cờ <code>swapped</code>. Chèn: tìm vị trí đầu tiên có <code>a[pos] &gt; x</code>, dời từ <strong>cuối mảng</strong> về <code>pos</code> sang phải một ô (dời từ đầu sẽ ghi đè), rồi tăng n qua con trỏ <code>int *n</code>.</p></div></details>
+                <details class="reveal-box"><summary>Đáp án chi tiết</summary><div class="box">
+                  <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">de2_b1.c</span></div>
+<pre data-lang="c" data-check="de2_b1.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+
+#define SIZE 100
+
+/* In mảng trên một dòng */
+void printArray(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) printf(i ? " %d" : "%d", a[i]);
+    printf("\n");
+}
+
+/* Bubble sort cải tiến: in mảng sau mỗi lượt, dừng sớm khi một lượt không có hoán đổi.
+   Trả về tổng số lần hoán đổi. */
+int bubbleSort(int a[], int n) {
+    int swaps = 0;
+    int unsortedUntil = n - 1;          // a[unsortedUntil+1 .. n-1] đã đúng chỗ
+    for (int pass = 1; unsortedUntil &gt; 0; pass++) {
+        int swapped = 0;
+        for (int i = 0; i &lt; unsortedUntil; i++) {
+            if (a[i] &gt; a[i + 1]) {      // sai thứ tự -&gt; đổi chỗ
+                int t = a[i]; a[i] = a[i + 1]; a[i + 1] = t;
+                swaps++;
+                swapped = 1;
+            }
+        }
+        printf("Luot %d: ", pass);
+        printArray(a, n);
+        if (!swapped) break;            // không đổi chỗ lần nào: mảng đã sắp xếp
+        unsortedUntil--;                // phần tử lớn nhất đã "nổi" về cuối
+    }
+    return swaps;
+}
+
+/* Chèn x vào mảng tăng dần, giữ thứ tự (như DSA02).
+   Tìm vị trí đầu tiên có a[i] &gt; x, dời phần sau sang phải 1 ô. Trả về vị trí chèn. */
+int insertOrdered(int a[], int *n, int x) {
+    int pos = 0;
+    while (pos &lt; *n &amp;&amp; a[pos] &lt;= x) pos++;
+    for (int i = *n; i &gt; pos; i--) a[i] = a[i - 1];   // dời từ cuối về để không ghi đè
+    a[pos] = x;
+    (*n)++;
+    return pos;
+}
+
+int main() {
+    int a[SIZE], n, x;
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) scanf("%d", &amp;a[i]);
+    scanf("%d", &amp;x);
+
+    int swaps = bubbleSort(a, n);
+    printf("Tong so lan hoan doi: %d\n", swaps);
+
+    if (n &gt;= SIZE) {
+        printf("Mang day, khong chen duoc\n");
+        return 0;
+    }
+    int pos = insertOrdered(a, &amp;n, x);
+    printf("Chen %d vao vi tri %d: ", x, pos);
+    printArray(a, n);
+    return 0;
+}</code></pre></div>
+                  <p>Với mảng đã sắp xếp như <code>1 2 3 4</code>, chương trình chỉ chạy <strong>một</strong> lượt (in <code>Luot 1: 1 2 3 4</code>), 0 lần hoán đổi rồi dừng: đây là trường hợp tốt nhất O(n) mà đề muốn kiểm tra.</p>
+                </div></details>
+                <div class="rubric"><p class="rubric__head">Thang điểm tự chấm <span class="rubric__sum"></span></p>
+                  <label><input type="checkbox" data-pts="0.75">Bubble sort đúng, in mảng sau mỗi lượt đúng định dạng <b>0,75</b></label>
+                  <label><input type="checkbox" data-pts="0.25">Dừng sớm khi một lượt không hoán đổi (mảng đã sắp xếp chỉ 1 lượt) <b>0,25</b></label>
+                  <label><input type="checkbox" data-pts="0.25">Đếm đúng tổng số lần hoán đổi <b>0,25</b></label>
+                  <label><input type="checkbox" data-pts="0.5">Chèn giữ thứ tự đúng ở đầu, giữa, cuối; x trùng đứng sau các số bằng nó <b>0,5</b></label>
+                  <label><input type="checkbox" data-pts="0.25">Hàm con có chú thích, cập nhật n qua con trỏ <b>0,25</b></label>
+                </div>
+              </div>
+            </div>
+            <div class="faq">
+              <p class="faq__head">Giải đáp thắc mắc — Bài B1</p>
+              <details><summary>Output của tôi có thêm "Luot 6" giống hệt Luot 5?</summary><div class="ans"><p>Lượt 5 vẫn có một lần hoán đổi (1 và 0), nên chưa được dừng; nhưng sau lượt 5, phần chưa sắp xếp chỉ còn một phần tử, vòng lặp ngoài tự kết thúc. Nếu bạn cho vòng ngoài chạy đủ n − 1 lượt mà không giảm <code>unsortedUntil</code>, hoặc giảm sai chỗ, sẽ thừa lượt. So lại điều kiện <code>unsortedUntil &gt; 0</code>.</p></div></details>
+              <details><summary>Sao vị trí chèn của 3 là 3 chứ không phải 4?</summary><div class="ans"><p>Vị trí đánh số từ 0. Mảng sau sắp xếp là <code>0 1 2 4 5 8</code>; phần tử đầu tiên lớn hơn 3 là 4 ở chỉ số 3, nên 3 chiếm chỉ số 3 và 4, 5, 8 dời sang phải.</p></div></details>
+              <details><summary>Có cần kiểm tra mảng đầy trước khi chèn?</summary><div class="ans"><p>Có, đó là thói quen của chương 01: mảng tĩnh <code>SIZE 100</code> mà n đã bằng 100 thì chèn sẽ ghi ra ngoài mảng. Đề cho n &lt; 100 nên không xảy ra, nhưng đáp án vẫn kiểm tra.</p></div></details>
+            </div>
+
+            <!-- B2 -->
+            <div class="exercise">
+              <div class="exercise__head"><span class="exercise__tag">Bài B2</span><h3 class="exercise__title" id="de2-b2" data-toc="Đề 2 · B2 stack và queue">Ứng dụng stack và queue</h3><span class="exercise__level">2 điểm</span></div>
+              <div class="exercise__body">
+                <p>Cài đặt stack và queue bằng mảng (như slide DSA06). Nhập một số nguyên không âm N và một chuỗi không có khoảng trắng (tối đa 99 ký tự).</p>
+                <ol type="a">
+                  <li>Dùng <strong>stack</strong> đổi N sang hệ nhị phân: chia 2 liên tục, đẩy số dư vào stack, rồi pop ra để in.</li>
+                  <li>Dùng <strong>stack và queue</strong> kiểm tra chuỗi có đối xứng không: đưa từng ký tự vào cả hai, rồi so sánh lần lượt ký tự pop ra với ký tự get ra.</li>
+                </ol>
+                <div class="io">
+                  <div><div class="output output--in">13
+racecar</div></div>
+                  <div><div class="output">Nhi phan cua 13: 1101
+"racecar" la chuoi doi xung</div></div>
+                </div>
+                <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>13 → dư 1, 6 → dư 0, 3 → dư 1, 1 → dư 1: stack (đáy → đỉnh) là 1 0 1 1, pop ra 1 1 0 1. Nhớ trường hợp N = 0 (vòng chia không chạy lần nào, phải in "0"). Stack trả ký tự theo thứ tự ngược, queue trả theo thứ tự xuôi: chuỗi đối xứng khi hai thứ tự trùng nhau.</p></div></details>
+                <details class="reveal-box"><summary>Đáp án chi tiết</summary><div class="box">
+                  <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">de2_b2.c</span></div>
+<pre data-lang="c" data-check="de2_b2.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+#define MAX 100
+
+/* Stack cài bằng mảng: top = chỉ số phần tử đỉnh, -1 là rỗng (như DSA06) */
+typedef struct {
+    char data[MAX];
+    int top;
+} Stack;
+
+void initStack(Stack *s) { s-&gt;top = -1; }
+int isEmptyStack(Stack *s) { return s-&gt;top == -1; }
+int push(Stack *s, char x) {
+    if (s-&gt;top == MAX - 1) return 0;   // đầy
+    s-&gt;data[++s-&gt;top] = x;
+    return 1;
+}
+char pop(Stack *s) { return s-&gt;data[s-&gt;top--]; }   // gọi khi chắc chắn không rỗng
+
+/* Queue cài bằng mảng: lấy ra ở head, thêm vào ở tail */
+typedef struct {
+    char data[MAX];
+    int head, tail;
+} Queue;
+
+void initQueue(Queue *q) { q-&gt;head = 0; q-&gt;tail = -1; }
+int put(Queue *q, char x) {
+    if (q-&gt;tail == MAX - 1) return 0;  // đầy
+    q-&gt;data[++q-&gt;tail] = x;
+    return 1;
+}
+char get(Queue *q) { return q-&gt;data[q-&gt;head++]; }  // gọi khi chắc chắn không rỗng
+
+/* Câu a: đổi số thập phân sang nhị phân.
+   Chia 2 liên tục, đẩy số dư vào stack; pop ra theo thứ tự ngược = chữ số từ trái sang phải. */
+void toBinary(unsigned int number) {
+    Stack s;
+    initStack(&amp;s);
+    if (number == 0) push(&amp;s, '0');
+    while (number &gt; 0) {
+        push(&amp;s, (char)('0' + number % 2));
+        number /= 2;
+    }
+    while (!isEmptyStack(&amp;s)) printf("%c", pop(&amp;s));
+    printf("\n");
+}
+
+/* Câu b: chuỗi đối xứng? Đưa từng ký tự vào cả stack lẫn queue.
+   Stack trả ra theo thứ tự ngược, queue trả ra theo thứ tự xuôi: khớp hết thì đối xứng. */
+int isPalindrome(const char *str) {
+    Stack s;
+    Queue q;
+    initStack(&amp;s);
+    initQueue(&amp;q);
+    int len = (int)strlen(str);
+    for (int i = 0; i &lt; len; i++) {
+        push(&amp;s, str[i]);
+        put(&amp;q, str[i]);
+    }
+    for (int i = 0; i &lt; len; i++)
+        if (pop(&amp;s) != get(&amp;q)) return 0;
+    return 1;
+}
+
+int main() {
+    unsigned int number;
+    char str[MAX];
+    scanf("%u", &amp;number);
+    scanf("%99s", str);                  // giới hạn 99 ký tự + '\0'
+
+    printf("Nhi phan cua %u: ", number);
+    toBinary(number);
+    printf("\"%s\" %s\n", str, isPalindrome(str) ? "la chuoi doi xung" : "khong la chuoi doi xung");
+    return 0;
+}</code></pre></div>
+                  <p>Ví dụ thêm: input <code>0</code> và <code>ab</code> cho <code>Nhi phan cua 0: 0</code> và <code>"ab" khong la chuoi doi xung</code>.</p>
+                </div></details>
+                <div class="rubric"><p class="rubric__head">Thang điểm tự chấm <span class="rubric__sum"></span></p>
+                  <label><input type="checkbox" data-pts="0.5">Cài stack (push, pop, kiểm tra rỗng/đầy) và queue (put, get) bằng mảng <b>0,5</b></label>
+                  <label><input type="checkbox" data-pts="0.5">Đổi nhị phân đúng bằng stack, kể cả N = 0 <b>0,5</b></label>
+                  <label><input type="checkbox" data-pts="0.75">Kiểm tra đối xứng đúng bằng stack và queue (chuỗi chẵn và lẻ ký tự) <b>0,75</b></label>
+                  <label><input type="checkbox" data-pts="0.25">Đọc chuỗi an toàn (giới hạn độ dài), in đúng định dạng <b>0,25</b></label>
+                </div>
+              </div>
+            </div>
+            <div class="faq">
+              <p class="faq__head">Giải đáp thắc mắc — Bài B2</p>
+              <details><summary>Kiểm tra đối xứng bằng hai chỉ số i, j chạy từ hai đầu có được không?</summary><div class="ans"><p>Kết quả đúng nhưng không đạt yêu cầu "dùng stack và queue" của đề, nên tiêu chí 0,75 điểm không đạt. Đề thực hành thường chấm cả cách làm, không chỉ output.</p></div></details>
+              <details><summary>Vì sao <code>scanf("%99s", str)</code> mà không phải <code>%s</code>?</summary><div class="ans"><p><code>str</code> có 100 ô, cần một ô cho <code>'\0'</code>. <code>%99s</code> đọc tối đa 99 ký tự nên không ghi tràn mảng dù người dùng nhập dài. <code>gets</code> thì tuyệt đối không dùng (chương 01).</p></div></details>
+              <details><summary>Đổi nhị phân bằng đệ quy được không?</summary><div class="ans"><p>Được: <code>void bin(n) { if (n &gt; 1) bin(n / 2); printf("%d", n % 2); }</code>. Call stack của đệ quy làm đúng việc của stack tự cài. Nhưng đề yêu cầu stack nên hãy cài stack; có thể ghi đệ quy như phần mở rộng.</p></div></details>
+            </div>
+
+            <!-- B3 -->
+            <div class="exercise">
+              <div class="exercise__head"><span class="exercise__tag">Bài B3</span><h3 class="exercise__title" id="de2-b3" data-toc="Đề 2 · B3 quick sort và đệ quy">Quick sort và binary search đệ quy</h3><span class="exercise__level">2 điểm</span></div>
+              <div class="exercise__body">
+                <p>Nhập n (1 ≤ n ≤ 100), n số nguyên và một số x.</p>
+                <ol type="a">
+                  <li>Sắp xếp tăng dần bằng <strong>Quick sort</strong>, partition theo 5 bước của slide DSA08 (pivot là phần tử cuối đoạn). Sau mỗi lần partition, in giá trị pivot, vị trí cuối cùng của pivot và <strong>toàn bộ</strong> mảng. In số lần partition.</li>
+                  <li>Tìm x bằng <strong>binary search đệ quy</strong>. In vị trí (hoặc −1) và số lời gọi hàm đệ quy.</li>
+                </ol>
+                <div class="io">
+                  <div><div class="output output--in">8
+27 3 41 15 8 33 20 12
+33</div></div>
+                  <div><div class="output">Pivot 12 -&gt; vi tri 2: 8 3 12 15 27 33 20 41
+Pivot 3 -&gt; vi tri 0: 3 8 12 15 27 33 20 41
+Pivot 41 -&gt; vi tri 7: 3 8 12 15 27 33 20 41
+Pivot 20 -&gt; vi tri 4: 3 8 12 15 20 33 27 41
+Pivot 27 -&gt; vi tri 5: 3 8 12 15 20 27 33 41
+Sau khi sap xep: 3 8 12 15 20 27 33 41
+So lan partition: 5
+Tim 33: vi tri 6, 3 loi goi</div></div>
+                </div>
+                <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Lấy nguyên hàm <code>partition</code> của chương 08 (nhớ <code>left++</code> sau khi đổi chỗ). Base case của quick sort: đoạn có 0 hoặc 1 phần tử thì không partition, nên không được đếm. Đếm bằng biến toàn cục hoặc con trỏ. Binary search đệ quy có hai base case: đoạn rỗng (<code>low &gt; high</code>) và tìm thấy.</p></div></details>
+                <details class="reveal-box"><summary>Đáp án chi tiết</summary><div class="box">
+                  <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">de2_b3.c</span></div>
+<pre data-lang="c" data-check="de2_b3.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+
+#define SIZE 100
+
+int partitions = 0;     // số lần gọi partition
+int calls = 0;          // số lời gọi binarySearch đệ quy
+
+/* Đổi chỗ hai số nguyên */
+void swap(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
+/* In mảng a[0..n-1] */
+void printArray(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) printf(i ? " %d" : "%d", a[i]);
+    printf("\n");
+}
+
+/* Partition 5 bước của slide DSA08, pivot = phần tử cuối đoạn */
+int partition(int a[], int left, int right) {
+    int pivot = right;
+    right -= 1;
+    while (1) {
+        while (a[left] &lt; a[pivot]) left++;                    // bước 2
+        while (right &gt; left &amp;&amp; a[right] &gt; a[pivot]) right--;  // bước 3
+        if (left &gt;= right) break;                             // bước 4
+        swap(&amp;a[left], &amp;a[right]);
+        left++;
+    }
+    swap(&amp;a[left], &amp;a[pivot]);                                // bước 5
+    return left;
+}
+
+/* Quick sort đệ quy: in cả mảng sau mỗi lần partition */
+void quickSort(int a[], int n, int left, int right) {
+    if (right - left &lt;= 0) return;                            // base case: 0 hoặc 1 phần tử
+    int pivotValue = a[right];
+    int p = partition(a, left, right);
+    partitions++;
+    printf("Pivot %d -&gt; vi tri %d: ", pivotValue, p);
+    printArray(a, n);
+    quickSort(a, n, left, p - 1);
+    quickSort(a, n, p + 1, right);
+}
+
+/* Binary search đệ quy trên a[low..high] (DSA07 Homework 02) */
+int binarySearch(int a[], int low, int high, int value) {
+    calls++;
+    if (low &gt; high) return -1;                                // base case: đoạn rỗng
+    int mid = low + (high - low) / 2;
+    if (a[mid] == value) return mid;                          // base case: tìm thấy
+    if (a[mid] &lt; value) return binarySearch(a, mid + 1, high, value);
+    return binarySearch(a, low, mid - 1, value);
+}
+
+int main() {
+    int a[SIZE], n, x;
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) scanf("%d", &amp;a[i]);
+    scanf("%d", &amp;x);
+
+    quickSort(a, n, 0, n - 1);
+    printf("Sau khi sap xep: ");
+    printArray(a, n);
+    printf("So lan partition: %d\n", partitions);
+
+    int pos = binarySearch(a, 0, n - 1, x);
+    printf("Tim %d: vi tri %d, %d loi goi\n", x, pos, calls);
+    return 0;
+}</code></pre></div>
+                  <p>Chạy tay lần partition đầu: pivot 12; left dừng ở 27, right dừng ở 8 → đổi: <code>8 3 41 15 27 33 20 12</code>; left tới 41, right lùi gặp left → đổi 41 với pivot: <code>8 3 12 15 27 33 20 41</code>, pivot về vị trí 2. Mảng toàn số bằng nhau (<code>5 5 5 5 5</code>) cũng phải chạy xong, không lặp vô hạn.</p>
+                </div></details>
+                <div class="rubric"><p class="rubric__head">Thang điểm tự chấm <span class="rubric__sum"></span></p>
+                  <label><input type="checkbox" data-pts="0.75">Partition đúng 5 bước của slide, các dòng in sau mỗi lần partition khớp output mẫu <b>0,75</b></label>
+                  <label><input type="checkbox" data-pts="0.25">Base case đúng, số lần partition đúng, không lặp vô hạn với số trùng <b>0,25</b></label>
+                  <label><input type="checkbox" data-pts="0.75">Binary search đệ quy đúng, có hai base case, trả −1 khi không có <b>0,75</b></label>
+                  <label><input type="checkbox" data-pts="0.25">Đếm đúng số lời gọi đệ quy <b>0,25</b></label>
+                </div>
+              </div>
+            </div>
+            <div class="faq">
+              <p class="faq__head">Giải đáp thắc mắc — Bài B3</p>
+              <details><summary>Chương trình của tôi treo khi mảng có số trùng?</summary><div class="ans"><p>Thiếu <code>left++</code> sau khi đổi chỗ: khi a[left] và a[right] đều bằng pivot, hai con trỏ đứng yên, vòng <code>while (1)</code> đổi chỗ mãi. Chương 08 có giải thích chi tiết và test <code>5 5 5</code>.</p></div></details>
+              <details><summary>Dùng partition kiểu Lomuto thì output có khác không?</summary><div class="ans"><p>Có. Mảng sắp xếp cuối cùng giống nhau, nhưng các dòng in giữa chừng khác, vì hai cách đổi chỗ khác nhau. Đề ghi rõ "5 bước của slide DSA08" nên phải dùng cách hai con trỏ. Đây cũng là lý do chương 08 ghi chú output mẫu của slide Practice 2.</p></div></details>
+              <details><summary>Tìm 7 trong <code>5 5 5 5 5</code> ra 4 lời gọi, sao không phải 3?</summary><div class="ans"><p>Các lời gọi: (0,4) mid 2 → (3,4) mid 3 → (4,4) mid 4 → (5,4) đoạn rỗng, trả −1. Lời gọi cuối cùng với đoạn rỗng cũng được tính, vì hàm vẫn được gọi (và <code>calls++</code> đứng trước base case).</p></div></details>
+            </div>
+
+            <p class="exam-total" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- ========== Sau khi làm ========== -->
+        <section id="sau-khi-lam">
+          <h2 data-toc="Sai câu nào, ôn chương nào"><span class="sec">03</span>Sai câu nào, ôn chương nào</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Chủ đề</th><th>Câu trong đề</th><th>Ôn lại</th></tr></thead>
+              <tbody>
+                <tr><td>Mảng: đọc, chèn, xóa</td><td>Đề 1 A1 · Đề 2 A1, B1b</td><td><a href="chuong/mang.html">01 · Mảng</a></td></tr>
+                <tr><td>Mảng có thứ tự, binary search</td><td>Đề 1 A2, B1b · Đề 2 A2, B3b</td><td><a href="chuong/tim-kiem-nhi-phan.html">02 · Tìm kiếm nhị phân</a></td></tr>
+                <tr><td>Big O, đếm bước</td><td>Đề 1 A3, B1a · Đề 2 A3</td><td><a href="chuong/big-o.html">03 · Big O</a></td></tr>
+                <tr><td>Bubble sort</td><td>Đề 1 A4 · Đề 2 B1a</td><td><a href="chuong/bubble-sort.html">04 · Bubble sort</a></td></tr>
+                <tr><td>Selection, insertion sort</td><td>Đề 1 A5, B1a · Đề 2 A4, A5</td><td><a href="chuong/sap-xep.html">05 · Thuật toán sắp xếp</a></td></tr>
+                <tr><td>Stack, queue, queue vòng</td><td>Đề 1 A6 · Đề 2 A6, B2</td><td><a href="chuong/stack-queue.html">06 · Stack &amp; Queue</a></td></tr>
+                <tr><td>Đệ quy</td><td>Đề 1 A7 · Đề 2 A7, B3b</td><td><a href="chuong/de-quy.html">07 · Đệ quy</a></td></tr>
+                <tr><td>Quick sort, partition</td><td>Đề 1 A8 · Đề 2 A8, B3a</td><td><a href="chuong/quick-sort.html">08 · Quick sort</a></td></tr>
+                <tr><td>Danh sách liên kết</td><td>Đề 1 A9, B2 · Đề 2 A9</td><td><a href="chuong/danh-sach-lien-ket.html">09 · Danh sách liên kết</a></td></tr>
+                <tr><td>Cây nhị phân, BST</td><td>Đề 1 A10, B3 · Đề 2 A10</td><td><a href="chuong/cay-nhi-phan.html">10 · Cây nhị phân</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Đêm trước kì thi, mở <a href="cheatsheet.html">Cheatsheet</a>: toàn bộ code mẫu, độ phức tạp và bẫy hay gặp gói trong một trang, in được.</p>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Đề thi thử</p>
+            <details><summary>Bao nhiêu điểm thì yên tâm đi thi?</summary><div class="ans"><p>Điểm đề tự soạn không quy đổi được ra điểm thi thật. Tiêu chí tốt hơn: làm phần B trong thời gian quy định mà code biên dịch được ngay, không cần sửa nhiều lần. Nếu phải mở đáp án mới làm được một bài, hãy làm lại bài đó vào hôm sau mà không nhìn.</p></div></details>
+            <details><summary>Bài làm và thời gian lưu ở đâu? Đổi máy có mất không?</summary><div class="ans"><p>Lưu trong <code>localStorage</code> của trình duyệt trên máy bạn, không gửi đi đâu. Đổi máy, đổi trình duyệt hoặc xóa dữ liệu duyệt web thì mất. Bấm "Làm lại từ đầu" hai lần để xóa và làm lại.</p></div></details>
+            <details><summary>Code của tôi khác đáp án nhưng output giống, có đúng không?</summary><div class="ans"><p>Thường là đúng: đáp án chỉ là một cách làm. Hãy thử thêm các trường hợp biên mà đáp án nhắc tới (mảng 1 phần tử, danh sách rỗng, số trùng, N = 0). Đúng output mẫu nhưng sai trường hợp biên là lý do mất điểm phổ biến nhất.</p></div></details>
+          </div>
+        </section>
+
+        <section class="ask" id="hoi-dap" hidden>
+          <h2 data-toc="Hỏi đáp">Hỏi đáp cùng mọi người</h2>
+          <p>Chưa hiểu chỗ nào, hay muốn góp một cách giải khác? Đăng nhập GitHub rồi đặt câu hỏi ở đây. Ai đã hiểu thì trả lời giúp nhau.</p>
+          <div class="giscus"></div>
+        </section>
+
+        <nav class="pager lesson-end" aria-label="Trang liên quan">
+          <a href="index.html#chuong"><small>← Ôn lại</small><span>Danh sách chương</span></a>
+          <a class="next" href="cheatsheet.html"><small>Xem thêm →</small><span>Cheatsheet</span></a>
+        </nav>
+      </article>
+
+      <aside class="lesson__toc" aria-label="Mục lục trang">
+        <div class="sticky">
+          <p class="side-label">Trên trang này</p>
+          <ol></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p style="margin:0">DSA Ôn thi — tài liệu ôn tập do sinh viên tự soạn, bám theo nội dung môn Thực hành CTDL &amp; GT.</p>
+      <nav aria-label="Liên kết cuối trang">
+        <a href="index.html#chuong">Các chương</a>
+        <a href="de-thi-thu.html">Đề thi thử</a>
+        <a href="cheatsheet.html">Cheatsheet</a>
+        <a href="index.html#big-o">Big O</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/hero.js"></script>
+  <script src="assets/js/chapter.js"></script>
+  <script src="assets/js/exam.js"></script>
+</body>
+</html>

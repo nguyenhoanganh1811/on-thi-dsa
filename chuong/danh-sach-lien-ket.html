@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<!-- File được sinh bởi tools/make-chapter.py từ content/danh-sach-lien-ket.html — sửa nội dung ở content/, rồi chạy lại script. -->
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chương 09 · Danh sách liên kết — DSA Ôn thi</title>
+  <meta name="description" content="Danh sách liên kết đơn (Singly Linked List) trong C theo slide DSA09: cấu trúc Node, HEAD / TAIL, malloc và free, chèn và xóa ở đầu / cuối / giữa, duyệt và tìm kiếm, so sánh với mảng, chạy tay từng bước, bài thực hành, 5 bài về nhà (có bài khách sạn) và giải đáp thắc mắc.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Ôn thi">
+  <meta property="og:title" content="Chương 09 · Danh sách liên kết — DSA Ôn thi">
+  <meta property="og:description" content="Danh sách liên kết đơn (Singly Linked List) trong C theo slide DSA09: cấu trúc Node, HEAD / TAIL, malloc và free, chèn và xóa ở đầu / cuối / giữa, duyệt và tìm kiếm, so sánh với mảng, chạy tay từng bước, bài thực hành, 5 bài về nhà (có bài khách sạn) và giải đáp thắc mắc.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='9' r='3.5'/%3E%3Ccircle cx='9' cy='22' r='3.5'/%3E%3Ccircle cx='23' cy='22' r='3.5'/%3E%3C/g%3E%3Cpath d='M16 9 9 22M16 9l7 13' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/chapter.css">
+</head>
+<body class="">
+  <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html" aria-label="DSA Ôn thi — trang chủ">
+        <svg class="brand__mark" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M13 6.5 6.5 19M13 6.5 19.5 19" stroke="#fff" stroke-width="1.6" fill="none"/>
+          <circle cx="13" cy="6.5" r="3.6" fill="#fff"/><circle cx="6.5" cy="19" r="3.6" fill="#fff"/><circle cx="19.5" cy="19" r="3.6" fill="#fff"/>
+        </svg>
+        <span><span class="brand__name">DSA Ôn thi</span><span class="brand__sub">Cuối kì · 2026</span></span>
+      </a>
+      <div class="site-header__actions">
+        <a class="btn btn--primary" href="#bai-tap-lop">Làm bài tập</a>
+        <button class="icon-btn" id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Mở menu"><span class="menu-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Danh mục và tìm kiếm">
+    <label class="sr-only" for="menu-search">Tìm chương</label>
+    <input class="menu__search" id="menu-search" type="search" placeholder="Tìm chương, thuật toán… (Ctrl K)" autocomplete="off">
+    <p class="menu__label">Các chương</p>
+    <ul class="menu__list">
+      <li data-keywords="array read search insert delete doc chen xoa"><a href="mang.html"><span class="num">01</span>Mảng</a></li>
+      <li data-keywords="binary search ordered array mang co thu tu linear"><a href="tim-kiem-nhi-phan.html"><span class="num">02</span>Tìm kiếm nhị phân</a></li>
+      <li data-keywords="big o do phuc tap complexity dem buoc"><a href="big-o.html"><span class="num">03</span>Big O</a></li>
+      <li data-keywords="bubble sort noi bot sap xep"><a href="bubble-sort.html"><span class="num">04</span>Bubble sort</a></li>
+      <li data-keywords="selection insertion sort sap xep chon chen"><a href="sap-xep.html"><span class="num">05</span>Thuật toán sắp xếp</a></li>
+      <li data-keywords="stack queue ngan xep hang doi lifo fifo push pop"><a href="stack-queue.html"><span class="num">06</span>Stack &amp; Queue</a></li>
+      <li data-keywords="recursion de quy base case call stack"><a href="de-quy.html"><span class="num">07</span>Đệ quy</a></li>
+      <li data-keywords="quick sort partition pivot phan hoach"><a href="quick-sort.html"><span class="num">08</span>Quick sort</a></li>
+      <li data-keywords="linked list node con tro danh sach lien ket"><a href="danh-sach-lien-ket.html"><span class="num">09</span>Danh sách liên kết</a></li>
+      <li data-keywords="binary tree bst cay nhi phan inorder preorder postorder"><a href="cay-nhi-phan.html"><span class="num">10</span>Cây nhị phân</a></li>
+      <li data-keywords="de thi thu exam bam gio"><a href="../de-thi-thu.html"><span class="num">✎</span>Đề thi thử</a></li>
+      <li data-keywords="cheatsheet tom tat in"><a href="../cheatsheet.html"><span class="num">≡</span>Cheatsheet</a></li>
+    </ul>
+    <p class="menu__empty">Không tìm thấy chương phù hợp.</p>
+    <p class="menu__label">Trong chương này</p>
+    <ul class="menu__list">
+      <li><a href="#thao-tac"><span class="num">→</span>Chèn và xóa node</a></li>
+      <li><a href="#bai-tap-lop"><span class="num">→</span>Bài tập tại lớp</a></li>
+      <li><a href="#bai-tap-nha"><span class="num">→</span>Bài về nhà</a></li>
+      <li><a href="#trac-nghiem"><span class="num">→</span>Trắc nghiệm</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero ch-hero" aria-labelledby="ch-title">
+      <canvas class="hero__canvas hero__canvas--back" aria-hidden="true"></canvas>
+      <canvas class="hero__canvas hero__canvas--front" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <ol class="crumbs" aria-label="Đường dẫn">
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li><a href="../index.html#chuong">Các chương</a></li>
+          <li aria-current="page">Chương 09</li>
+        </ol>
+        <h1 class="ch-title" id="ch-title">Danh sách <em>liên kết</em></h1>
+        <div class="ch-meta">
+          <span>Chương 09 · Tuần 10</span>
+          <span>Đọc khoảng 50 phút</span>
+          <span>2 bài thực hành · 5 bài về nhà</span>
+          <span>Code C đã chạy đúng test case</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="lesson" id="noi-dung">
+      <nav class="lesson__nav" aria-label="Các chương">
+        <div class="sticky">
+          <p class="side-label">Các chương</p>
+          <ol>
+            <li><a href="mang.html" data-slug="mang"><span class="num" data-num="01">01</span>Mảng</a></li>
+            <li><a href="tim-kiem-nhi-phan.html" data-slug="tim-kiem-nhi-phan"><span class="num" data-num="02">02</span>Tìm kiếm nhị phân</a></li>
+            <li><a href="big-o.html" data-slug="big-o"><span class="num" data-num="03">03</span>Big O</a></li>
+            <li><a href="bubble-sort.html" data-slug="bubble-sort"><span class="num" data-num="04">04</span>Bubble sort</a></li>
+            <li><a href="sap-xep.html" data-slug="sap-xep"><span class="num" data-num="05">05</span>Thuật toán sắp xếp</a></li>
+            <li><a href="stack-queue.html" data-slug="stack-queue"><span class="num" data-num="06">06</span>Stack &amp; Queue</a></li>
+            <li><a href="de-quy.html" data-slug="de-quy"><span class="num" data-num="07">07</span>Đệ quy</a></li>
+            <li><a href="quick-sort.html" data-slug="quick-sort"><span class="num" data-num="08">08</span>Quick sort</a></li>
+            <li><a href="danh-sach-lien-ket.html" data-slug="danh-sach-lien-ket" aria-current="page"><span class="num" data-num="09">09</span>Danh sách liên kết</a></li>
+            <li><a href="cay-nhi-phan.html" data-slug="cay-nhi-phan"><span class="num" data-num="10">10</span>Cây nhị phân</a></li>
+          </ol>
+        </div>
+      </nav>
+
+      <article class="article">
+        <details class="toc-mobile"><summary>Mục lục trang</summary><ol></ol></details>
+
+        <!-- ========== 01 Tóm tắt ========== -->
+        <section id="tom-tat">
+          <h2 data-toc="Tóm tắt 30 giây"><span class="sec">01</span>Tóm tắt 30 giây</h2>
+          <div class="tldr">
+            <ol>
+              <li><span>Mỗi <strong>node</strong> có 2 phần: <code>data</code> và con trỏ <code>next</code> tới node tiếp theo. <strong>HEAD</strong> là node đầu, <strong>TAIL</strong> là node cuối có <code>next == NULL</code>. Danh sách rỗng khi <code>head == NULL</code>.</span></li>
+              <li><span>Node được cấp phát bằng <code>malloc(sizeof(Node))</code> (kiểm tra <code>NULL</code>), và <strong>bắt buộc</strong> <code>free</code> khi xóa.</span></li>
+              <li><span>Chèn: <strong>tạo node → nối node mới vào phần sau → nối node trước vào node mới</strong>. Đúng thứ tự này thì không bao giờ mất dữ liệu.</span></li>
+              <li><span>Xóa: <strong>nối node trước sang node sau</strong> (bỏ qua node cần xóa) rồi <code>free</code>. Muốn xóa/chèn ở giữa phải đứng ở node <strong>trước</strong> vị trí đó.</span></li>
+              <li><span>Chèn/xóa đầu <strong>O(1)</strong>; truy cập phần tử thứ k, tìm kiếm, chèn/xóa cuối <strong>O(n)</strong> vì phải duyệt từ HEAD. Ngược lại với mảng: đọc <code>a[k]</code> O(1) nhưng chèn đầu O(n).</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 02 Khái niệm ========== -->
+        <section id="khai-niem">
+          <h2 data-toc="Linked list là gì?"><span class="sec">02</span>Danh sách liên kết là gì?</h2>
+          <p class="lead">Theo slide: mỗi <strong>node</strong> trong một danh sách liên kết đơn chứa 2 thành phần: <strong>dữ liệu</strong> và <strong>con trỏ đến node tiếp theo</strong>. Danh sách liên kết đơn có phần <strong>HEAD</strong> là nút đầu tiên trong danh sách, <strong>TAIL</strong> là nút cuối cùng trong danh sách mà phần con trỏ của nó mang giá trị <strong>NULL</strong>.</p>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th></th><th>HEAD</th><th></th><th>node 2</th><th></th><th>TAIL</th></tr></thead>
+              <tbody>
+                <tr><td>Địa chỉ node</td><td class="mono">0x12e1</td><td></td><td class="mono">0x98e7</td><td></td><td class="mono">0x11f2</td></tr>
+                <tr><td>data</td><td class="mono"><span class="hit">8</span></td><td>→</td><td class="mono"><span class="hit">12</span></td><td>→</td><td class="mono"><span class="hit">19</span></td></tr>
+                <tr><td>next</td><td class="mono">0x98e7</td><td></td><td class="mono">0x11f2</td><td></td><td class="mono">NULL</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Đây là danh sách ví dụ xuyên suốt slide: <code>8 → 12 → 19</code>. Ô <code>next</code> của node 8 chứa <strong>địa chỉ</strong> của node 12, ô <code>next</code> của node 12 chứa địa chỉ node 19, còn node 19 là TAIL nên <code>next = NULL</code>. Các node <strong>không cần nằm liền nhau</strong> trong bộ nhớ — chúng "biết đường" tới nhau nhờ con trỏ.</p>
+          <p class="small">Slide ghi địa chỉ dạng <code>1x098e72</code> chỉ để minh họa; địa chỉ thật được <code>printf("%p")</code> in ra dạng <code>00000203E8C28D40</code> và thay đổi mỗi lần chạy.</p>
+
+          <h4>Danh sách liên kết ngoài đời</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🚂</span><h4>Đoàn tàu</h4><p>Mỗi toa (node) móc vào toa sau. Muốn thêm toa vào giữa: tháo móc, gắn toa mới, móc lại — không phải dời cả đoàn như dời phần tử mảng.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗺️</span><h4>Truy tìm kho báu</h4><p>Mỗi mảnh giấy ghi gợi ý (data) và chỗ để mảnh tiếp theo (next). Muốn tới mảnh thứ 5 phải đi qua 4 mảnh đầu — đó là lý do truy cập phần tử thứ k mất O(n).</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🎵</span><h4>Playlist "bài tiếp theo"</h4><p>Mỗi bài biết bài kế tiếp. Chèn một bài "phát tiếp theo" vào giữa hàng chờ chỉ là đổi 2 con trỏ, dù playlist có hàng nghìn bài.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">💻</span><h4>Bên trong hệ điều hành</h4><p>Nhân Linux dùng danh sách liên kết khắp nơi: danh sách tiến trình, các khối bộ nhớ trống mà <code>malloc</code> quản lý. Hàng đợi tác vụ, bảng băm (hash table) xử lý đụng độ cũng dùng linked list.</p></div>
+          </div>
+
+          <p>Slide nói thêm: danh sách liên kết đơn hỗ trợ rất tốt trong việc cài đặt và quản lý <strong>Stack</strong> và <strong>Queue</strong> (bạn sẽ làm ở <a href="#hw3">Homework 03</a>). Ngoài ra nó còn được dùng để triển khai <strong>cây nhị phân</strong> (chương 10), <strong>cây tìm kiếm nhị phân</strong> và <strong>đồ thị</strong>.</p>
+
+          <h3 id="khai-bao">Khai báo node trong C</h3>
+          <p>Theo slide: để khai báo một node, ta dùng một cấu trúc <code>struct</code> gồm 2 thành phần — <code>data</code> với kiểu dữ liệu phù hợp (int, float, char…) và con trỏ kiểu <code>struct</code> trỏ đến node tiếp theo. Ngoài ra có thể định nghĩa thêm cấu trúc danh sách liên kết để tiện cho các thao tác. Thư viện <code>&lt;stdlib.h&gt;</code> cung cấp <code>malloc</code>/<code>free</code> cho các khai báo trên.</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">hai cách khai báo của slide</span></div>
+<pre data-lang="pseudo"><code>struct Node {
+    int data;
+    struct Node* next;
+};
+
+typedef struct NodeType {
+    int data;
+    struct NodeType* next;
+} Node;
+
+typedef struct LinkedListType {
+    Node* head;
+} LinkedList;</code></pre>
+          </div>
+          <p>Mọi bài thực hành và bài về nhà dùng cách thứ hai: <code>Node</code> là một node, <code>LinkedList</code> chỉ chứa con trỏ <code>head</code>. Truyền <code>LinkedList*</code> vào hàm để hàm có thể <strong>đổi head</strong> (chèn/xóa đầu).</p>
+          <div class="callout callout--warn"><span class="callout__label">Bẫy hay gặp</span><p>Bên trong <code>typedef struct NodeType { ... } Node;</code> phải viết <code>struct NodeType* next;</code>, <strong>không</strong> viết <code>Node* next;</code> — vì tại dòng đó tên <code>Node</code> chưa tồn tại (typedef chỉ có hiệu lực sau dấu <code>}</code>), trình biên dịch báo lỗi "unknown type name".</p></div>
+
+          <h3 id="so-sanh-mang">Mảng và danh sách liên kết</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th></th><th>Mảng (chương 01–02)</th><th>Danh sách liên kết đơn</th></tr></thead>
+              <tbody>
+                <tr><td>Bộ nhớ</td><td>Liền nhau, kích thước cố định (<code>SIZE</code>)</td><td>Rải rác, mỗi node <code>malloc</code> riêng, dài bao nhiêu cũng được</td></tr>
+                <tr><td>Đọc phần tử thứ k</td><td><strong>O(1)</strong>: <code>a[k]</code></td><td>O(n): đi từ HEAD qua k − 1 node</td></tr>
+                <tr><td>Tìm kiếm</td><td>O(n); O(log n) nếu có thứ tự (binary search)</td><td>O(n) — <strong>không</strong> binary search được vì không nhảy tới giữa</td></tr>
+                <tr><td>Chèn / xóa ở đầu</td><td>O(n): dời cả mảng</td><td><strong>O(1)</strong>: đổi head</td></tr>
+                <tr><td>Chèn / xóa ở cuối</td><td>O(1)</td><td>O(n) phải duyệt tới TAIL (O(1) nếu giữ thêm con trỏ tail khi chèn)</td></tr>
+                <tr><td>Chèn / xóa ở giữa</td><td>O(n) dời phần tử</td><td>O(n) để <strong>tìm</strong> vị trí, nhưng thao tác nối chỉ O(1)</td></tr>
+                <tr><td>Bộ nhớ phụ</td><td>Không</td><td>Mỗi node tốn thêm một con trỏ (8 byte trên máy 64-bit)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout--exam"><span class="callout__label">Hay ra thi</span><p>"Khi nào nên dùng linked list thay cho mảng?" — khi <strong>không biết trước số phần tử</strong> và <strong>chèn/xóa ở đầu (hoặc tại chỗ đang đứng) nhiều</strong>, còn truy cập ngẫu nhiên theo chỉ số thì ít. Ngược lại, cần <code>a[k]</code> nhanh hay binary search thì dùng mảng.</p></div>
+        </section>
+
+        <!-- ========== 03 malloc / free ========== -->
+        <section id="malloc">
+          <h2 data-toc="malloc và free"><span class="sec">03</span>Cấp phát bộ nhớ động: <code>malloc</code> và <code>free</code></h2>
+          <p class="lead">Theo slide: <code>malloc</code> là hàm dùng để cấp phát bộ nhớ động, tên viết tắt từ "memory allocation". Hàm nhận một tham số <code>size</code> — số byte cần cấp phát — và trả về một con trỏ <code>void*</code> trỏ đến vùng nhớ mới.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>malloc(size)</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>Kiểu</td><td>Hàm (trong <code>&lt;stdlib.h&gt;</code>)</td></tr>
+                <tr><td>INPUT</td><td>Kích cỡ byte, thường là <code>sizeof(Node)</code></td></tr>
+                <tr><td>OUTPUT</td><td>Địa chỉ vùng nhớ được cấp phát, hoặc <strong>NULL</strong> nếu không tìm được</td></tr>
+                <tr><td>Hàm đi kèm</td><td><code>free()</code> — giải phóng vùng nhớ được cấp phát</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Khi gọi <code>malloc</code>, hệ điều hành tìm một vùng nhớ trống trong <strong>heap</strong> đủ lớn. Tìm thấy thì trả về địa chỉ đầu vùng đó, không thì trả về <code>NULL</code>. Slide nhấn mạnh: <strong>khi không cần thì phải giải phóng vùng nhớ đã cấp phát bằng hàm <code>free()</code></strong>.</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">makeNode — Bước 1 của mọi thao tác chèn</span></div>
+<pre data-lang="pseudo"><code>Node* makeNode(int data) {
+    Node* node = (Node*)malloc(sizeof(Node));   // xin sizeof(Node) byte trên heap
+    if (node == NULL) {                         // hết bộ nhớ
+        printf("Khong du bo nho!\n");
+        exit(1);
+    }
+    node->data = data;
+    node->next = NULL;                          // node mới chưa nối với ai
+    return node;
+}</code></pre>
+          </div>
+          <h4>Vì sao không khai báo node như biến bình thường?</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🏨</span><h4>Thuê phòng khách sạn</h4><p><code>malloc</code> = nhận phòng, nhận chìa khóa (địa chỉ). Phòng là của bạn tới khi <code>free</code> = trả phòng. Biến cục bộ giống ghế ngồi chờ ở sảnh: đứng dậy (hàm kết thúc) là mất.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">💧</span><h4>Rò rỉ bộ nhớ (memory leak)</h4><p>Quên <code>free</code> giống thuê phòng rồi bỏ đi không trả: chương trình chạy lâu (server, game) sẽ ăn dần hết RAM rồi bị hệ điều hành dừng.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📱</span><h4>Ứng dụng thật</h4><p>Trình duyệt mở tab mới, game sinh thêm quái vật, Word thêm trang: số lượng không biết trước, nên đều xin bộ nhớ động lúc chạy.</p></div>
+          </div>
+          <div class="callout callout--warn"><span class="callout__label">Bẫy hay gặp</span><p>Viết <code>Node node; list-&gt;head = &amp;node;</code> trong một hàm: <code>node</code> là biến cục bộ, bị hủy khi hàm kết thúc → <code>head</code> trỏ vào vùng nhớ rác. Node của danh sách <strong>phải</strong> tạo bằng <code>malloc</code>.</p></div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — malloc và free</p>
+            <details><summary>Có cần ép kiểu <code>(Node*)malloc(...)</code> không?</summary><div class="ans"><p>Trong C, <code>void*</code> tự chuyển sang mọi kiểu con trỏ, nên không bắt buộc. Nhưng nếu file được biên dịch như C++ (đuôi <code>.cpp</code> trong Visual Studio) thì <strong>bắt buộc</strong> ép kiểu. Viết ép kiểu cho chắc, chạy được ở cả hai.</p></div></details>
+            <details><summary>Sau <code>free(p)</code> còn dùng <code>p-&gt;next</code> được không?</summary><div class="ans"><p><strong>Không.</strong> Vùng nhớ đã trả lại; đọc nó là hành vi không xác định — có lúc vẫn ra giá trị cũ (nên bạn tưởng đúng), có lúc crash. Vì vậy khi xóa đầu phải lưu <code>temp = head</code>, cho <code>head = head-&gt;next</code> <strong>trước</strong>, rồi mới <code>free(temp)</code>.</p></div></details>
+            <details><summary>Chương trình sắp kết thúc thì có cần <code>free</code> không?</summary><div class="ans"><p>Khi chương trình thoát, hệ điều hành thu hồi hết, nên không bị lỗi. Nhưng bài thi/bài nộp thường chấm cả việc giải phóng bộ nhớ, và thói quen viết hàm <code>freeList</code> giúp bạn không quên trong chương trình chạy lâu. Code mẫu ở chương này đều giải phóng trước khi thoát.</p></div></details>
+            <details><summary><code>sizeof(Node)</code> và <code>sizeof(Node*)</code> khác gì?</summary><div class="ans"><p><code>sizeof(Node)</code> là kích thước cả node (int + con trỏ, thường 16 byte trên máy 64-bit vì có căn lề). <code>sizeof(Node*)</code> chỉ là kích thước một con trỏ (8 byte). Viết nhầm <code>malloc(sizeof(Node*))</code> là cấp thiếu bộ nhớ — chương trình có thể chạy "may mắn" rồi hỏng ngẫu nhiên.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 04 Thao tác ========== -->
+        <section id="thao-tac">
+          <h2 data-toc="Chèn và xóa node"><span class="sec">04</span>Duyệt, chèn và xóa node</h2>
+
+          <h3 id="duyet">Duyệt và tìm kiếm (Reading / Searching)</h3>
+          <p>Mọi thao tác đều bắt đầu từ HEAD và đi theo <code>next</code>. Mẫu vòng lặp cần thuộc:</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">mẫu duyệt danh sách</span></div>
+<pre data-lang="pseudo"><code>Node* node = list-&gt;head;
+while (node != NULL) {       // còn node thì còn xử lý
+    ... node-&gt;data ...
+    node = node-&gt;next;       // sang node tiếp theo
+}</code></pre>
+          </div>
+          <p>Tìm <code>value</code>: duyệt tới khi gặp <code>node-&gt;data == value</code> (trả về node) hoặc <code>node == NULL</code> (không có). Trường hợp xấu đi hết n node → <strong>O(n)</strong>. In danh sách, đếm số node, tính tổng, tìm max đều là cùng một vòng lặp này.</p>
+
+          <h3 id="chen">Chèn node (Insertion)</h3>
+          <p>Slide trình bày 3 vị trí chèn trên danh sách <code>8 → 12 → 19</code> với node mới mang data = 7. <strong>Bước 1</strong> giống nhau ở cả ba: <em>khởi tạo một nút mang data cần chèn và con trỏ mang giá trị NULL bằng cách yêu cầu máy tính cấp phát một vùng nhớ cho nút này</em> (hàm <code>makeNode</code> ở trên).</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Vị trí</th><th>Bước 2 (slide)</th><th>Bước 3 (slide)</th><th>Kết quả</th><th>Độ phức tạp</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Insert at Head</strong></td><td>Next của node mới trỏ đến HEAD.</td><td>Node mới trở thành HEAD.</td><td class="mono"><span class="hit">7</span> 8 12 19</td><td>O(1)</td></tr>
+                <tr><td><strong>Insert at Tail</strong></td><td>Tìm đến node cuối cùng (Tail). Next của Tail hiện tại trỏ đến node cần chèn.</td><td>Tail là node mới.</td><td class="mono">8 12 19 <span class="hit">7</span></td><td>O(n) — phải duyệt tới Tail</td></tr>
+                <tr><td><strong>Insert at anywhere</strong></td><td>Tìm đến node mà ta cần chèn vào <strong>sau</strong> nó và gán con trỏ next của nó cho con trỏ next của node cần chèn.</td><td>Next của node cần chèn (node đứng trước) trỏ đến node sau nó — tức node mới.</td><td class="mono">8 12 <span class="hit">7</span> 19</td><td>O(n) để tìm, O(1) để nối</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout--tip"><span class="callout__label">Mẹo thi</span><p>Thuộc thứ tự: <strong>"nối đuôi node mới trước, nối node cũ sau"</strong> — <code>node-&gt;next = prev-&gt;next;</code> rồi mới <code>prev-&gt;next = node;</code>. Làm ngược lại thì <code>prev-&gt;next</code> đã bị ghi đè, node mới trỏ vào chính nó và toàn bộ phần sau danh sách bị mất.</p></div>
+
+          <h3 id="xoa">Xóa node (Deletion)</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Vị trí</th><th>Bước 1 (slide)</th><th>Bước 2 (slide)</th><th>Kết quả</th><th>Độ phức tạp</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Delete at head</strong></td><td>Gán HEAD cho node thứ hai bằng cách gán head cho con trỏ next của chính nó hiện tại.</td><td>Giải phóng vùng nhớ lưu trữ node vừa xóa.</td><td class="mono">12 19</td><td>O(1)</td></tr>
+                <tr><td><strong>Delete at tail</strong></td><td>Duyệt đến node trước TAIL. Gán con trỏ next của node đó cho NULL. Gán TAIL cho node này.</td><td>Giải phóng vùng nhớ lưu trữ node cần xóa.</td><td class="mono">8 12</td><td>O(n)</td></tr>
+                <tr><td><strong>Delete at anywhere</strong></td><td>Duyệt đến node cần xóa và một node trước nó. Gán con trỏ next của node cần xóa cho con trỏ next của node trước nó.</td><td>Giải phóng vùng nhớ lưu trữ node cần xóa.</td><td class="mono">8 19</td><td>O(n)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Lưu ý chung: muốn xóa ở cuối hay ở giữa đều phải dừng ở node <strong>đứng trước</strong> — vì danh sách đơn chỉ đi tới, không quay lui được. Xóa đầu thì không có node đứng trước, nên phải đổi <code>head</code>.</p>
+
+          <h3 id="chay-tay">Chạy tay tương tác</h3>
+          <p>Danh sách ban đầu là <code>8 → 12 → 19</code> của slide. Ô "lệnh" nhận <code>insertHead x</code>, <code>insertTail x</code>, <code>insertAt k x</code>, <code>deleteHead</code>, <code>deleteTail</code>, <code>deleteAt k</code>, <code>search x</code> (vị trí k đếm từ 1, giống Homework 01), cách nhau bởi dấu phẩy. Ô trên mỗi node là địa chỉ (giả lập), ô bên phải là <code>next</code>. Node rời ở dòng dưới là node mới vừa <code>malloc</code> hoặc node vừa <code>free</code>.</p>
+          <div class="stepper" data-stepper="ll" data-params="" data-array="8,12,19" data-editable="1" data-ops="insertHead 7, deleteHead, insertTail 7, deleteTail, insertAt 3 7, deleteAt 3, search 19" data-title="Chạy tay: danh sách liên kết đơn"></div>
+
+          <h3 id="code-day-du">Code C đầy đủ</h3>
+          <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">ll_basic.c</span></div>
+<pre data-lang="c" data-check="ll_basic.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+/* Cấu trúc node và danh sách liên kết đơn theo slide DSA09 */
+typedef struct NodeType {
+    int data;                    // dữ liệu của node
+    struct NodeType* next;       // con trỏ tới node tiếp theo
+} Node;
+
+typedef struct LinkedListType {
+    Node* head;                  // node đầu tiên, NULL nếu danh sách rỗng
+} LinkedList;
+
+/* Khởi tạo danh sách rỗng */
+void init(LinkedList* list) {
+    list-&gt;head = NULL;
+}
+
+/* Bước 1 của mọi thao tác chèn: cấp phát node mang data, next = NULL */
+Node* makeNode(int data) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    if (node == NULL) {                       // hết bộ nhớ
+        printf("Khong du bo nho!\n");
+        exit(1);
+    }
+    node-&gt;data = data;
+    node-&gt;next = NULL;
+    return node;
+}
+
+/* Insert at Head: O(1) */
+void insertHead(int data, LinkedList* list) {
+    Node* node = makeNode(data);   // Bước 1
+    node-&gt;next = list-&gt;head;       // Bước 2: next của node mới trỏ tới HEAD
+    list-&gt;head = node;             // Bước 3: node mới trở thành HEAD
+}
+
+/* Insert at Tail: phải duyệt tới TAIL nên O(n) */
+void insertTail(int data, LinkedList* list) {
+    Node* node = makeNode(data);   // Bước 1
+    if (list-&gt;head == NULL) {      // danh sách rỗng: node mới vừa là HEAD vừa là TAIL
+        list-&gt;head = node;
+        return;
+    }
+    Node* tail = list-&gt;head;
+    while (tail-&gt;next != NULL)     // Bước 2: tìm node cuối cùng
+        tail = tail-&gt;next;
+    tail-&gt;next = node;             // Bước 2-3: TAIL cũ trỏ tới node mới, node mới là TAIL
+}
+
+/* Insert at anywhere: chèn data vào SAU node prev (prev khác NULL) */
+void insertAfter(Node* prev, int data) {
+    Node* node = makeNode(data);   // Bước 1
+    node-&gt;next = prev-&gt;next;       // Bước 2: node mới trỏ tới node đứng sau prev
+    prev-&gt;next = node;             // Bước 3: prev trỏ tới node mới
+}
+
+/* Delete at head: O(1) */
+void deleteHead(LinkedList* list) {
+    if (list-&gt;head == NULL) return;          // rỗng thì không làm gì
+    Node* temp = list-&gt;head;                 // giữ lại để còn free
+    list-&gt;head = list-&gt;head-&gt;next;           // Bước 1: HEAD là node thứ hai
+    free(temp);                              // Bước 2: giải phóng node vừa xóa
+}
+
+/* Delete at tail: duyệt tới node trước TAIL, O(n) */
+void deleteTail(LinkedList* list) {
+    if (list-&gt;head == NULL) return;
+    if (list-&gt;head-&gt;next == NULL) {          // chỉ có 1 node
+        free(list-&gt;head);
+        list-&gt;head = NULL;
+        return;
+    }
+    Node* prev = list-&gt;head;
+    while (prev-&gt;next-&gt;next != NULL)         // Bước 1: dừng ở node trước TAIL
+        prev = prev-&gt;next;
+    free(prev-&gt;next);                        // Bước 2: giải phóng TAIL cũ
+    prev-&gt;next = NULL;                       // node trước TAIL thành TAIL mới
+}
+
+/* Delete at anywhere: xóa node đứng SAU prev */
+void deleteAfter(Node* prev) {
+    Node* target = prev-&gt;next;
+    if (target == NULL) return;              // prev là TAIL, không có gì để xóa
+    prev-&gt;next = target-&gt;next;               // Bước 1: nối prev với node sau target
+    free(target);                            // Bước 2: giải phóng target
+}
+
+/* Tìm node đầu tiên có data == value, trả về NULL nếu không có */
+Node* search(LinkedList* list, int value) {
+    Node* node = list-&gt;head;
+    while (node != NULL &amp;&amp; node-&gt;data != value)
+        node = node-&gt;next;
+    return node;
+}
+
+/* In danh sách: 8 -&gt; 12 -&gt; 19 -&gt; NULL */
+void printList(LinkedList* list) {
+    Node* node = list-&gt;head;
+    while (node != NULL) {
+        printf("%d -&gt; ", node-&gt;data);
+        node = node-&gt;next;
+    }
+    printf("NULL\n");
+}
+
+/* Giải phóng toàn bộ danh sách */
+void freeList(LinkedList* list) {
+    while (list-&gt;head != NULL)
+        deleteHead(list);
+}
+
+int main() {
+    LinkedList list;
+    init(&amp;list);
+
+    // Danh sách của slide: 8 -&gt; 12 -&gt; 19
+    insertTail(8, &amp;list);
+    insertTail(12, &amp;list);
+    insertTail(19, &amp;list);
+    printf("Ban dau:        "); printList(&amp;list);
+
+    insertHead(7, &amp;list);
+    printf("insertHead(7):  "); printList(&amp;list);
+    deleteHead(&amp;list);
+
+    insertTail(7, &amp;list);
+    printf("insertTail(7):  "); printList(&amp;list);
+    deleteTail(&amp;list);
+
+    insertAfter(search(&amp;list, 12), 7);       // chèn 7 sau node 12
+    printf("chen 7 sau 12:  "); printList(&amp;list);
+    deleteAfter(search(&amp;list, 12));          // xóa node sau 12 (chính là 7)
+
+    deleteHead(&amp;list);
+    printf("deleteHead:     "); printList(&amp;list);
+    insertHead(8, &amp;list);
+
+    deleteTail(&amp;list);
+    printf("deleteTail:     "); printList(&amp;list);
+    insertTail(19, &amp;list);
+
+    deleteAfter(search(&amp;list, 8));           // xóa node sau 8 (chính là 12)
+    printf("xoa 12 (giua):  "); printList(&amp;list);
+
+    printf("search(19): %s\n", search(&amp;list, 19) != NULL ? "co" : "khong");
+    printf("search(12): %s\n", search(&amp;list, 12) != NULL ? "co" : "khong");
+
+    freeList(&amp;list);
+    printf("Sau freeList:   "); printList(&amp;list);
+    return 0;
+}</code></pre></div>
+          <div class="output">Ban dau:        8 -&gt; 12 -&gt; 19 -&gt; NULL
+insertHead(7):  7 -&gt; 8 -&gt; 12 -&gt; 19 -&gt; NULL
+insertTail(7):  8 -&gt; 12 -&gt; 19 -&gt; 7 -&gt; NULL
+chen 7 sau 12:  8 -&gt; 12 -&gt; 7 -&gt; 19 -&gt; NULL
+deleteHead:     12 -&gt; 19 -&gt; NULL
+deleteTail:     8 -&gt; 12 -&gt; NULL
+xoa 12 (giua):  8 -&gt; 19 -&gt; NULL
+search(19): co
+search(12): khong
+Sau freeList:   NULL</div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Viết đúng thứ tự con trỏ</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Danh sách <code>3 → 5 → 9</code>, con trỏ <code>p</code> đang trỏ vào node 5, <code>q</code> là node mới mang 6. Hai đoạn code sau, đoạn nào chèn đúng <code>3 → 5 → 6 → 9</code>? Đoạn sai cho ra kết quả gì?</p>
+              <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">A và B</span></div>
+<pre data-lang="pseudo"><code>// A                       // B
+q-&gt;next = p-&gt;next;         p-&gt;next = q;
+p-&gt;next = q;               q-&gt;next = p-&gt;next;</code></pre></div>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p><strong>A đúng.</strong> Ở B, dòng đầu đã cho <code>p-&gt;next = q</code>, nên dòng hai thành <code>q-&gt;next = q</code>: node 6 trỏ vào chính nó. Danh sách thành <code>3 → 5 → 6 → 6 → 6 …</code> (vòng lặp vô hạn khi in), còn node 9 bị mất — không còn con trỏ nào tới nó nên cũng không <code>free</code> được (rò rỉ bộ nhớ).</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Chèn node</p>
+            <details><summary>Chèn vào danh sách rỗng thì sao?</summary><div class="ans"><p>Insert at head vẫn đúng nguyên văn: <code>node-&gt;next = head</code> (= NULL), <code>head = node</code>. Insert at tail thì <strong>phải xử lý riêng</strong>: không có TAIL để duyệt tới, nếu viết <code>while (tail-&gt;next != NULL)</code> với <code>tail = NULL</code> là crash. Kiểm tra <code>if (list-&gt;head == NULL) { list-&gt;head = node; return; }</code> trước.</p></div></details>
+            <details><summary>Vì sao hàm chèn nhận <code>LinkedList*</code> chứ không phải <code>LinkedList</code>?</summary><div class="ans"><p>Vì chèn đầu phải <strong>đổi <code>head</code></strong>. Truyền giá trị (<code>LinkedList list</code>) thì hàm chỉ đổi bản sao, ra khỏi hàm <code>head</code> ở <code>main</code> vẫn như cũ. Giống bài <code>int *n</code> ở chương 01.</p></div></details>
+            <details><summary>Chèn cuối O(n) — có cách nào nhanh hơn?</summary><div class="ans"><p>Có: giữ thêm con trỏ <code>tail</code> trong struct danh sách và cập nhật nó mỗi lần chèn/xóa. Khi đó chèn cuối O(1) — đây là cách cài queue ở <a href="#hw3">Homework 03</a>. Nhưng <strong>xóa cuối</strong> vẫn O(n), vì cần node đứng trước tail mà danh sách đơn không đi lùi được.</p></div></details>
+          </div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Đếm bước duyệt</h4><span class="exercise__level">3 phút</span></div>
+            <div class="exercise__body">
+              <p>Danh sách có n = 1000 node. Mỗi thao tác sau cần duyệt qua khoảng bao nhiêu node (bước <code>node = node-&gt;next</code>)? (a) xóa đầu; (b) xóa cuối; (c) tìm một giá trị không có trong danh sách; (d) chèn vào vị trí thứ 500.</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) <strong>0</strong> — chỉ đổi head. (b) <strong>~999</strong> — phải tới node trước TAIL. (c) <strong>1000</strong> — đi hết danh sách. (d) <strong>~499</strong> — tới node thứ 499 (đứng trước vị trí chèn). Thử nhập <code>deleteTail</code> vào ô chạy tay để thấy bộ đếm "bước duyệt".</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Xóa node</p>
+            <details><summary>Xóa node chỉ có 1 phần tử thì sao?</summary><div class="ans"><p>Xóa đầu: <code>head = head-&gt;next</code> = NULL, danh sách rỗng — đúng. Xóa cuối: không có "node trước TAIL", vòng lặp <code>while (prev-&gt;next-&gt;next != NULL)</code> sẽ đọc <code>NULL-&gt;next</code> → crash. Phải tách riêng trường hợp <code>head-&gt;next == NULL</code> (xem <code>deleteTail</code> trong <code>ll_basic.c</code>).</p></div></details>
+            <details><summary>Chỉ có con trỏ tới node cần xóa (không có node trước) thì xóa được không?</summary><div class="ans"><p>Có một mẹo: chép <code>data</code> của node sau vào node hiện tại rồi xóa node sau. Nhưng mẹo này <strong>không dùng được nếu đó là TAIL</strong>. Cách chuẩn của slide vẫn là duyệt để có node đứng trước.</p></div></details>
+            <details><summary>Xóa xong có cần gán con trỏ về NULL không?</summary><div class="ans"><p>Biến <code>temp</code> sau <code>free</code> trở thành "con trỏ treo" (dangling pointer). Nếu còn dùng biến đó về sau, gán <code>temp = NULL</code> để lỡ dùng thì crash ngay (dễ tìm lỗi) chứ không đọc rác. Với biến cục bộ sắp hết phạm vi thì không cần.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 05 Độ phức tạp ========== -->
+        <section id="do-phuc-tap">
+          <h2 data-toc="Độ phức tạp"><span class="sec">05</span>Độ phức tạp</h2>
+          <p>Đếm bước như chương 03: một bước = một lần đi qua một node (<code>node = node-&gt;next</code>) hoặc một lần gán con trỏ.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Thao tác</th><th>Đếm bước (n node)</th><th>Big O</th></tr></thead>
+              <tbody>
+                <tr><td>Insert at head</td><td>1 malloc + 2 phép gán, không duyệt</td><td><strong>O(1)</strong></td></tr>
+                <tr><td>Delete at head</td><td>2 phép gán + 1 free</td><td><strong>O(1)</strong></td></tr>
+                <tr><td>Insert at tail</td><td>n − 1 bước duyệt + 1 phép gán</td><td>O(n)</td></tr>
+                <tr><td>Delete at tail</td><td>n − 2 bước duyệt + 1 phép gán + free</td><td>O(n)</td></tr>
+                <tr><td>Chèn / xóa ở vị trí k</td><td>k − 2 bước duyệt + 2 phép gán</td><td>O(k), xấu nhất O(n)</td></tr>
+                <tr><td>Search / đọc phần tử thứ k</td><td>tốt nhất 1 (ở HEAD), xấu nhất n</td><td>O(n)</td></tr>
+                <tr><td>In / giải phóng cả danh sách</td><td>n bước</td><td>O(n)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Bộ nhớ:</strong> n node tốn n × <code>sizeof(Node)</code>, tức O(n), nhưng lớn hơn mảng cùng số phần tử vì mỗi node có thêm con trỏ <code>next</code>.</p>
+          <div class="callout callout--exam"><span class="callout__label">Hay ra thi</span><p>"Vì sao không áp dụng binary search cho danh sách liên kết đã sắp xếp?" — Binary search cần nhảy thẳng tới phần tử giữa trong O(1). Với linked list, tới được node giữa đã mất n/2 bước, nên tổng cộng không nhanh hơn linear search O(n).</p></div>
+        </section>
+
+        <!-- ========== 06 Bẫy ========== -->
+        <section id="bay">
+          <h2 data-toc="Bẫy hay gặp"><span class="sec">06</span>Bẫy hay gặp khi thi</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lỗi</th><th>Hậu quả</th><th>Cách đúng</th></tr></thead>
+              <tbody>
+                <tr><td>Truy cập <code>node-&gt;next</code> khi <code>node == NULL</code></td><td>Crash (access violation / segmentation fault)</td><td>Luôn kiểm tra <code>node != NULL</code> trước, đặc biệt với danh sách rỗng</td></tr>
+                <tr><td>Đổi thứ tự hai phép gán khi chèn</td><td>Node mới trỏ vào chính nó, mất phần sau danh sách</td><td><code>node-&gt;next = prev-&gt;next;</code> rồi <code>prev-&gt;next = node;</code></td></tr>
+                <tr><td><code>free(head)</code> rồi mới <code>head = head-&gt;next</code></td><td>Đọc vùng nhớ đã free</td><td>Lưu <code>temp</code>, dời <code>head</code>, rồi <code>free(temp)</code></td></tr>
+                <tr><td>Quên <code>free</code> khi xóa</td><td>Rò rỉ bộ nhớ</td><td>Mỗi <code>malloc</code> có đúng một <code>free</code></td></tr>
+                <tr><td>Dùng <code>head</code> làm biến chạy: <code>while (list-&gt;head != NULL) list-&gt;head = list-&gt;head-&gt;next;</code></td><td>In xong thì danh sách "mất", head = NULL</td><td>Dùng biến chạy riêng <code>Node* node = list-&gt;head;</code></td></tr>
+                <tr><td>Truyền <code>LinkedList</code> theo giá trị vào hàm chèn/xóa đầu</td><td><code>head</code> ở main không đổi</td><td>Truyền <code>LinkedList*</code> (hoặc trả về head mới)</td></tr>
+                <tr><td>Node tạo bằng biến cục bộ (<code>Node n;</code>)</td><td>Con trỏ treo sau khi hàm kết thúc</td><td>Tạo bằng <code>malloc</code></td></tr>
+                <tr><td>Xóa cuối / xóa vị trí k không tách trường hợp 1 node hay k = 1</td><td>Đọc <code>NULL-&gt;next</code></td><td>Xử lý riêng HEAD trước vòng lặp</td></tr>
+                <tr><td>Nhầm vị trí k đếm từ 0 hay từ 1</td><td>Chèn/xóa lệch một ô</td><td>Đọc kỹ ví dụ đề: Homework 01 đếm từ 1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 07 Thực hành ========== -->
+        <section id="bai-tap-lop">
+          <h2 data-toc="Bài thực hành"><span class="sec">07</span>Bài thực hành (Practice)</h2>
+          <p>Đề giữ nguyên theo slide. Lời giải đã biên dịch bằng Visual Studio (MSVC, <code>/W4</code>) và chạy đúng.</p>
+
+          <!-- Practice 01 -->
+          <div class="exercise" id="bt-lop-1">
+            <div class="exercise__head"><span class="exercise__tag">Practice 01</span><h3 class="exercise__title" id="bt1" data-toc="Practice 01 · hoàn thiện code">Hoàn thiện chương trình danh sách 0..9</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cho cấu trúc node và các hàm với chức năng như đoạn code của slide (khung có sẵn <code>init</code>, <code>printList</code>, <code>main</code>; còn trống <code>Node* makeNode(int data){}</code> và <code>void insertHead(int data, LinkedList* list){}</code>).</p>
+              <ol>
+                <li>Hãy bổ sung các đoạn code còn thiếu để hoàn thiện chương trình với chức năng tạo một danh sách liên kết đơn lưu các số từ 0 đến 9 và in danh sách đó.</li>
+                <li>Hãy thêm số 15 vào đầu danh sách trên.</li>
+                <li>Viết hàm xoá phần tử đầu ra khỏi danh sách liên kết: <code>void deleteHead(LinkedList* list){}</code></li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p><code>makeNode</code> = Bước 1 (malloc, gán data, next = NULL). <code>insertHead</code> = 3 bước của Insert at Head. Vì <code>main</code> của slide gọi <code>insertHead(i, &amp;list)</code> với i = 0..9, số chèn <strong>sau cùng</strong> đứng đầu → danh sách in ra là <code>9 8 7 … 0</code>, không phải <code>0 1 … 9</code>.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">ll_lop1.c</span></div>
+<pre data-lang="c" data-check="ll_lop1.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+//Định nghĩa node
+typedef struct NodeType {
+    int data;
+    struct NodeType* next;
+} Node;
+
+//Định nghĩa Linked list
+typedef struct LinkedListType {
+    Node* head;
+} LinkedList;
+
+//Khởi tạo linked list
+void init(LinkedList* list) {
+    list-&gt;head = NULL;
+}
+
+//Hàm tạo node mới: cấp phát vùng nhớ, gán data, next = NULL
+Node* makeNode(int data) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    if (node == NULL) {                  // malloc thất bại trả về NULL
+        printf("Khong du bo nho!\n");
+        exit(1);
+    }
+    node-&gt;data = data;
+    node-&gt;next = NULL;
+    return node;
+}
+
+//Hàm chèn node mới vào đầu danh sách (3 bước của slide)
+void insertHead(int data, LinkedList* list) {
+    Node* node = makeNode(data);         // Bước 1
+    node-&gt;next = list-&gt;head;             // Bước 2
+    list-&gt;head = node;                   // Bước 3
+}
+
+//Câu 3: xoá phần tử đầu ra khỏi danh sách liên kết
+void deleteHead(LinkedList* list) {
+    if (list-&gt;head == NULL) return;      // danh sách rỗng
+    Node* temp = list-&gt;head;
+    list-&gt;head = list-&gt;head-&gt;next;       // Bước 1: HEAD là node thứ hai
+    free(temp);                          // Bước 2: giải phóng node cũ
+}
+
+//Hàm in linked list (giữ nguyên của slide, ép kiểu (void*) cho %p)
+void printList(LinkedList* list) {
+    Node* node = list-&gt;head;
+    while (node != NULL) {
+        printf("Node address: %p | ", (void*)&amp;(node-&gt;data));
+        printf("data = %d| ", node-&gt;data);
+        printf("next node address = %p\n", (void*)node-&gt;next);
+        node = node-&gt;next;
+    }
+    printf("\n");
+}
+
+//In gọn chỉ phần data
+void printData(LinkedList* list) {
+    for (Node* node = list-&gt;head; node != NULL; node = node-&gt;next)
+        printf("%d ", node-&gt;data);
+    printf("\n");
+}
+
+//Giải phóng cả danh sách trước khi thoát
+void freeList(LinkedList* list) {
+    while (list-&gt;head != NULL) deleteHead(list);
+}
+
+//Hàm main
+int main() {
+    LinkedList list;
+    init(&amp;list);
+    //Tạo danh sách tự động
+    for (int i = 0; i &lt; 10; i++)
+        insertHead(i, &amp;list);
+    //In danh sách
+    printList(&amp;list);
+
+    //Câu 2: thêm 15 vào đầu
+    insertHead(15, &amp;list);
+    printf("Sau khi them 15 vao dau: ");
+    printData(&amp;list);
+
+    //Câu 3: xoá phần tử đầu
+    deleteHead(&amp;list);
+    printf("Sau khi xoa phan tu dau: ");
+    printData(&amp;list);
+
+    freeList(&amp;list);
+    return 0;
+}</code></pre></div>
+                <div class="output">Node address: 00000203E8C28D40 | data = 9| next node address = 00000203E8C28B80
+Node address: 00000203E8C28B80 | data = 8| next node address = 00000203E8C28FA0
+...
+Node address: 00000203E8C262A0 | data = 1| next node address = 00000203E8C26280
+Node address: 00000203E8C26280 | data = 0| next node address = 0000000000000000
+
+Sau khi them 15 vao dau: 15 9 8 7 6 5 4 3 2 1 0
+Sau khi xoa phan tu dau: 9 8 7 6 5 4 3 2 1 0</div>
+                <p class="small">Địa chỉ khác nhau mỗi lần chạy. Để ý: "next node address" của mỗi dòng đúng bằng "Node address" của dòng ngay dưới — đó chính là con trỏ <code>next</code>. Node 0 là TAIL nên next = 0 (NULL).</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Practice 01</p>
+            <details><summary>Đề nói "lưu các số từ 0 đến 9" mà in ra 9 8 … 0 — có sai không?</summary><div class="ans"><p>Không sai: danh sách <strong>có</strong> đủ các số 0..9, chỉ là theo thứ tự ngược vì mỗi số được chèn vào đầu. Đây là tính chất cần nhớ: chèn đầu liên tục cho thứ tự <strong>ngược</strong> với thứ tự nhập (giống stack). Muốn 0..9 đúng thứ tự thì chèn cuối, hoặc cho vòng for chạy từ 9 về 0.</p></div></details>
+            <details><summary>Visual Studio cảnh báo dòng <code>printf("%p", &amp;(node-&gt;data))</code>?</summary><div class="ans"><p><code>%p</code> chuẩn yêu cầu đối số kiểu <code>void*</code>. Với mức cảnh báo cao hoặc gcc <code>-Wformat</code> sẽ có nhắc nhở; ép kiểu <code>(void*)&amp;(node-&gt;data)</code> là hết. Lời giải đã ép kiểu, nội dung in ra không đổi.</p></div></details>
+            <details><summary>"Node address" là địa chỉ của <code>data</code> hay của node?</summary><div class="ans"><p>Slide in <code>&amp;(node-&gt;data)</code>. Vì <code>data</code> là thành phần đầu tiên của struct nên địa chỉ của nó <strong>trùng</strong> địa chỉ của node — in <code>(void*)node</code> cũng ra cùng số.</p></div></details>
+          </div>
+
+          <!-- Practice 02 -->
+          <div class="exercise" id="bt-lop-2">
+            <div class="exercise__head"><span class="exercise__tag">Practice 02</span><h3 class="exercise__title" id="bt2" data-toc="Practice 02 · chèn và xóa">Chèn và xóa trên danh sách có sẵn</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cho danh sách liên kết đơn đang có sẵn các nút mang giá trị: <code>2 12 9 0 11 3 4 8</code></p>
+              <ol>
+                <li>Tạo danh sách liên kết trên với phần tử <strong>HEAD</strong> là 2.</li>
+                <li>Hãy <strong>chèn</strong>: (a) số <strong>19</strong> vào đầu danh sách (<code>19 2 12 9 0 11 3 4 8</code>); (b) số <strong>-3</strong> vào cuối của danh sách (<code>19 2 12 9 0 11 3 4 8 -3</code>).</li>
+                <li>Hãy <strong>xoá</strong>: (a) số <strong>19</strong> khỏi danh sách liên kết; (b) số <strong>-3</strong> khỏi danh sách liên kết.</li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Câu 1: HEAD là 2 nghĩa là giữ đúng thứ tự → dùng <strong>chèn cuối</strong> lần lượt (hoặc chèn đầu theo thứ tự ngược 8, 4, 3, …). Câu 3: viết một hàm <code>deleteValue</code> tổng quát — tìm node có data == value cùng node đứng trước nó; nếu nó là HEAD thì đổi head.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">ll_lop2.c</span></div>
+<pre data-lang="c" data-check="ll_lop2.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct NodeType {
+    int data;
+    struct NodeType* next;
+} Node;
+
+typedef struct LinkedListType {
+    Node* head;
+} LinkedList;
+
+void init(LinkedList* list) {
+    list-&gt;head = NULL;
+}
+
+/* Cấp phát node mới mang data, next = NULL */
+Node* makeNode(int data) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    if (node == NULL) {
+        printf("Khong du bo nho!\n");
+        exit(1);
+    }
+    node-&gt;data = data;
+    node-&gt;next = NULL;
+    return node;
+}
+
+/* Chèn vào đầu: O(1) */
+void insertHead(int data, LinkedList* list) {
+    Node* node = makeNode(data);
+    node-&gt;next = list-&gt;head;
+    list-&gt;head = node;
+}
+
+/* Chèn vào cuối: duyệt tới TAIL rồi nối, O(n) */
+void insertTail(int data, LinkedList* list) {
+    Node* node = makeNode(data);
+    if (list-&gt;head == NULL) { list-&gt;head = node; return; }
+    Node* tail = list-&gt;head;
+    while (tail-&gt;next != NULL) tail = tail-&gt;next;
+    tail-&gt;next = node;
+}
+
+/* Xóa node ĐẦU TIÊN có data == value.
+   Trả về 1 nếu xóa được, 0 nếu không tìm thấy. */
+int deleteValue(LinkedList* list, int value) {
+    Node* prev = NULL;
+    Node* cur = list-&gt;head;
+    while (cur != NULL &amp;&amp; cur-&gt;data != value) {   // duyệt, nhớ cả node trước
+        prev = cur;
+        cur = cur-&gt;next;
+    }
+    if (cur == NULL) return 0;                    // không có value
+    if (prev == NULL) list-&gt;head = cur-&gt;next;     // value nằm ở HEAD
+    else prev-&gt;next = cur-&gt;next;                  // nối node trước với node sau
+    free(cur);
+    return 1;
+}
+
+void printList(LinkedList* list) {
+    for (Node* node = list-&gt;head; node != NULL; node = node-&gt;next)
+        printf("%d ", node-&gt;data);
+    printf("\n");
+}
+
+void freeList(LinkedList* list) {
+    while (list-&gt;head != NULL) {
+        Node* temp = list-&gt;head;
+        list-&gt;head = temp-&gt;next;
+        free(temp);
+    }
+}
+
+int main() {
+    LinkedList list;
+    init(&amp;list);
+
+    // 1. Tạo danh sách 2 12 9 0 11 3 4 8 với HEAD là 2: chèn cuối theo thứ tự
+    int values[] = {2, 12, 9, 0, 11, 3, 4, 8};
+    for (int i = 0; i &lt; 8; i++)
+        insertTail(values[i], &amp;list);
+    printf("1.  ");  printList(&amp;list);
+
+    // 2a. Chèn 19 vào đầu
+    insertHead(19, &amp;list);
+    printf("2a. ");  printList(&amp;list);
+
+    // 2b. Chèn -3 vào cuối
+    insertTail(-3, &amp;list);
+    printf("2b. ");  printList(&amp;list);
+
+    // 3a. Xóa 19
+    deleteValue(&amp;list, 19);
+    printf("3a. ");  printList(&amp;list);
+
+    // 3b. Xóa -3
+    deleteValue(&amp;list, -3);
+    printf("3b. ");  printList(&amp;list);
+
+    freeList(&amp;list);
+    return 0;
+}</code></pre></div>
+                <div class="output">1.  2 12 9 0 11 3 4 8
+2a. 19 2 12 9 0 11 3 4 8
+2b. 19 2 12 9 0 11 3 4 8 -3
+3a. 2 12 9 0 11 3 4 8 -3
+3b. 2 12 9 0 11 3 4 8</div>
+                <p>Kết quả 2a, 2b khớp đúng dãy trong ngoặc của slide. 3a là <em>delete at head</em>, 3b là <em>delete at tail</em> — một hàm <code>deleteValue</code> xử lý được cả hai.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Practice 02</p>
+            <details><summary>Danh sách có hai số 19 thì <code>deleteValue</code> xóa số nào?</summary><div class="ans"><p>Số <strong>đầu tiên</strong> gặp từ HEAD. Muốn xóa hết thì gọi lặp <code>while (deleteValue(&amp;list, 19));</code> — hàm trả về 1 khi còn xóa được.</p></div></details>
+            <details><summary>Có cần duyệt 2 lần (một lần tìm node, một lần tìm node trước) không?</summary><div class="ans"><p>Không. Đi một lượt với hai con trỏ <code>prev</code> và <code>cur</code>, <code>prev</code> luôn chậm hơn một node. Khi <code>cur</code> dừng ở node cần xóa thì <code>prev</code> chính là node đứng trước (hoặc NULL nếu cần xóa HEAD).</p></div></details>
+            <details><summary>Xóa giá trị không có (ví dụ 100) thì chương trình có lỗi không?</summary><div class="ans"><p>Không: <code>cur</code> chạy tới NULL, hàm trả về 0 và không đụng vào danh sách. Luôn thử thêm trường hợp này khi tự kiểm tra bài.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 08 Về nhà ========== -->
+        <section id="bai-tap-nha">
+          <h2 data-toc="Bài về nhà"><span class="sec">08</span>Bài về nhà (Homework)</h2>
+          <p>Slide đặt tên phần này là "Everything, everywhere all at once" — gom cả chèn, xóa, đệ quy, stack/queue vào cùng một chỗ.</p>
+
+          <!-- HW 01 -->
+          <div class="exercise" id="hw1">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 01</span><h3 class="exercise__title" id="hw-1" data-toc="Homework 01 · vị trí thứ k">Chèn và xóa tại vị trí thứ k</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p><strong>1.1</strong> Viết hàm chèn một node vào vị trí thứ k trong một danh sách liên kết đơn.<br><em>Ví dụ:</em> <code>2 3 4 5 6 7</code>, data cần chèn là 1 và vị trí cần chèn là k = 2 thì ta được danh sách mới là <code>2 1 3 4 5 6 7</code>.</p>
+              <p><strong>1.2</strong> Viết hàm xoá một node tại vị trí thứ k trong một danh sách liên kết đơn.<br><em>Ví dụ:</em> <code>2 3 4 5 6 7</code>, vị trí cần xoá là k = 2 thì ta được danh sách mới là <code>2 4 5 6 7</code>.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Từ ví dụ: k đếm <strong>từ 1</strong> (k = 2 là node thứ hai). Đi tới node thứ <strong>k − 1</strong> (k − 2 bước từ HEAD), rồi áp dụng insert/delete at anywhere. k = 1 không có node đứng trước → xử lý như chèn/xóa đầu. Kiểm tra k không hợp lệ: chèn cho phép 1..n+1, xóa cho phép 1..n.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải (vòng lặp)</summary><div class="box">
+                <p>Input: n, n số, sau đó các lệnh <code>i k data</code> (chèn) hoặc <code>d k</code> (xóa); in danh sách sau mỗi lệnh.</p>
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">ll_hw1.c</span></div>
+<pre data-lang="c" data-check="ll_hw1.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct NodeType {
+    int data;
+    struct NodeType* next;
+} Node;
+
+typedef struct LinkedListType {
+    Node* head;
+} LinkedList;
+
+void init(LinkedList* list) { list-&gt;head = NULL; }
+
+Node* makeNode(int data) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    if (node == NULL) { printf("Khong du bo nho!\n"); exit(1); }
+    node-&gt;data = data;
+    node-&gt;next = NULL;
+    return node;
+}
+
+/* 1.1 Chèn data vào vị trí thứ k (đếm từ 1) — dùng vòng lặp.
+   k = 1: chèn đầu; k = n + 1: chèn cuối. Trả về 0 nếu k không hợp lệ. */
+int insertAt(LinkedList* list, int k, int data) {
+    if (k &lt; 1) return 0;
+    if (k == 1) {                              // chèn đầu: không có node đứng trước
+        Node* node = makeNode(data);
+        node-&gt;next = list-&gt;head;
+        list-&gt;head = node;
+        return 1;
+    }
+    Node* prev = list-&gt;head;                   // tìm node thứ k - 1
+    for (int i = 1; i &lt; k - 1 &amp;&amp; prev != NULL; i++)
+        prev = prev-&gt;next;
+    if (prev == NULL) return 0;                // k &gt; n + 1
+    Node* node = makeNode(data);
+    node-&gt;next = prev-&gt;next;                   // Bước 2: nối node mới với phần sau
+    prev-&gt;next = node;                         // Bước 3: node trước trỏ tới node mới
+    return 1;
+}
+
+/* 1.2 Xóa node ở vị trí thứ k (đếm từ 1) — dùng vòng lặp.
+   Trả về 0 nếu k không hợp lệ. */
+int deleteAt(LinkedList* list, int k) {
+    if (k &lt; 1 || list-&gt;head == NULL) return 0;
+    if (k == 1) {                              // xóa HEAD
+        Node* temp = list-&gt;head;
+        list-&gt;head = temp-&gt;next;
+        free(temp);
+        return 1;
+    }
+    Node* prev = list-&gt;head;                   // tìm node thứ k - 1
+    for (int i = 1; i &lt; k - 1 &amp;&amp; prev != NULL; i++)
+        prev = prev-&gt;next;
+    if (prev == NULL || prev-&gt;next == NULL) return 0;   // k &gt; n
+    Node* target = prev-&gt;next;
+    prev-&gt;next = target-&gt;next;                 // bỏ qua target
+    free(target);                              // giải phóng target
+    return 1;
+}
+
+/* Nhập n phần tử, chèn cuối để giữ đúng thứ tự nhập */
+void readList(LinkedList* list) {
+    int n, x;
+    scanf("%d", &amp;n);
+    Node* tail = NULL;
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;x);
+        Node* node = makeNode(x);
+        if (tail == NULL) list-&gt;head = node; else tail-&gt;next = node;
+        tail = node;                           // giữ con trỏ tail: chèn cuối O(1)
+    }
+}
+
+void printList(LinkedList* list) {
+    for (Node* node = list-&gt;head; node != NULL; node = node-&gt;next)
+        printf("%d ", node-&gt;data);
+    printf("\n");
+}
+
+void freeList(LinkedList* list) {
+    while (list-&gt;head != NULL) {
+        Node* temp = list-&gt;head;
+        list-&gt;head = temp-&gt;next;
+        free(temp);
+    }
+}
+
+/* Input: n, n số, rồi lệnh "i k data" (chèn) hoặc "d k" (xóa) */
+int main() {
+    LinkedList list;
+    init(&amp;list);
+    readList(&amp;list);
+    char cmd;
+    int k, data;
+    while (scanf(" %c", &amp;cmd) == 1) {
+        if (cmd == 'i' &amp;&amp; scanf("%d %d", &amp;k, &amp;data) == 2) {
+            if (insertAt(&amp;list, k, data)) printList(&amp;list);
+            else printf("Vi tri %d khong hop le\n", k);
+        } else if (cmd == 'd' &amp;&amp; scanf("%d", &amp;k) == 1) {
+            if (deleteAt(&amp;list, k)) printList(&amp;list);
+            else printf("Vi tri %d khong hop le\n", k);
+        }
+    }
+    freeList(&amp;list);
+    return 0;
+}</code></pre></div>
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th>Input</th><th>Output</th><th>Nguồn</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">6
+2 3 4 5 6 7
+i 2 1</td><td class="mono">2 1 3 4 5 6 7</td><td>Ví dụ 1.1 của slide</td></tr>
+                    <tr><td class="mono">6
+2 3 4 5 6 7
+d 2</td><td class="mono">2 4 5 6 7</td><td>Ví dụ 1.2 của slide</td></tr>
+                    <tr><td class="mono">3
+1 2 3
+i 1 0
+i 5 9
+i 7 4
+d 5
+d 1
+d 9
+d 3
+d 1
+d 1
+d 1</td><td class="mono">0 1 2 3
+0 1 2 3 9
+Vi tri 7 khong hop le
+0 1 2 3
+1 2 3
+Vi tri 9 khong hop le
+1 2
+2
+(dòng trống — danh sách rỗng)
+Vi tri 1 khong hop le</td><td>Tự soạn: chèn đầu, chèn cuối (k = n + 1), k quá lớn, xóa tới rỗng</td></tr>
+                  </tbody>
+                </table></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 01</p>
+            <details><summary>k đếm từ 0 hay từ 1?</summary><div class="ans"><p>Theo ví dụ của slide: chèn 1 tại k = 2 vào <code>2 3 4 5 6 7</code> được <code>2 1 3 …</code> — số 1 thành phần tử thứ <strong>hai</strong>, nên k đếm từ 1. Nếu bạn quen đếm từ 0 thì hãy ghi rõ quy ước trong bài, và kết quả với ví dụ của slide sẽ khác.</p></div></details>
+            <details><summary>Chèn tại k = n + 1 có hợp lệ không?</summary><div class="ans"><p>Có — đó là chèn vào cuối. Vòng lặp tìm node thứ k − 1 = n (TAIL) vẫn thành công, và <code>node-&gt;next = TAIL-&gt;next = NULL</code>. Chỉ từ k = n + 2 trở lên mới không hợp lệ (node thứ k − 1 không tồn tại).</p></div></details>
+            <details><summary>Vì sao vòng lặp có điều kiện <code>prev != NULL</code>?</summary><div class="ans"><p>Để k quá lớn không làm crash: nếu danh sách hết trước khi tới node k − 1, <code>prev</code> thành NULL, vòng lặp dừng và hàm báo không hợp lệ thay vì đọc <code>NULL-&gt;next</code>.</p></div></details>
+          </div>
+
+          <!-- HW 02 -->
+          <div class="exercise" id="hw2">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 02</span><h3 class="exercise__title" id="hw-2" data-toc="Homework 02 · danh sách có thứ tự">Danh sách có thứ tự</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Cho cấu trúc dữ liệu danh sách liên kết sau với <code>Node</code> là cấu trúc của một node trong danh sách, và <code>LinkedList</code> là cấu trúc của một danh sách liên kết (<code>typedef struct NodeType {...} Node; typedef struct LinkedListType { Node* head; } LinkedList;</code>).</p>
+              <ol type="a">
+                <li>Hãy cài đặt hàm <code>void insert(LinkedList* list, int data);</code> để chèn dữ liệu data vào một node mới của danh sách liên kết list, sao cho danh sách có thứ tự <strong>giảm dần</strong>.</li>
+                <li>Hãy cài đặt hàm <code>void delete(LinkedList* list, int value);</code> để xóa một node nếu có dữ liệu là value của danh sách liên kết list, có thứ tự <strong>tăng dần</strong>.</li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>(a) Giống thuật toán INSERT của mảng có thứ tự (chương 02) nhưng không cần dời phần tử: tìm node cuối cùng còn <code>≥ data</code> rồi chèn sau nó; nếu <code>data</code> lớn hơn HEAD thì chèn đầu. (b) Danh sách tăng dần nên gặp node <code>&gt; value</code> là dừng được — giống linear search cải tiến của chương 02.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">ll_hw2.c</span></div>
+<pre data-lang="c" data-check="ll_hw2.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct NodeType {
+    int data;
+    struct NodeType* next;
+} Node;
+
+typedef struct LinkedListType {
+    Node* head;
+} LinkedList;
+
+Node* makeNode(int data) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    if (node == NULL) { printf("Khong du bo nho!\n"); exit(1); }
+    node-&gt;data = data;
+    node-&gt;next = NULL;
+    return node;
+}
+
+/* a. Chèn data sao cho danh sách luôn GIẢM DẦN.
+   Tìm node cuối cùng còn &gt;= data (prev), chèn ngay sau nó. */
+void insert(LinkedList* list, int data) {
+    Node* node = makeNode(data);
+    if (list-&gt;head == NULL || list-&gt;head-&gt;data &lt; data) {   // lớn hơn HEAD: chèn đầu
+        node-&gt;next = list-&gt;head;
+        list-&gt;head = node;
+        return;
+    }
+    Node* prev = list-&gt;head;
+    while (prev-&gt;next != NULL &amp;&amp; prev-&gt;next-&gt;data &gt;= data) // node sau còn &gt;= data thì đi tiếp
+        prev = prev-&gt;next;
+    node-&gt;next = prev-&gt;next;
+    prev-&gt;next = node;
+}
+
+/* b. Xóa node có data == value trong danh sách TĂNG DẦN.
+   Vì tăng dần nên gặp node &gt; value là dừng sớm, không cần duyệt hết.
+   (Tên "delete" của slide là từ khóa trong C++, nên một số IDE báo lỗi khi biên dịch
+    file .cpp — lưu file đuôi .c là được.) */
+void delete(LinkedList* list, int value) {
+    Node* prev = NULL;
+    Node* cur = list-&gt;head;
+    while (cur != NULL &amp;&amp; cur-&gt;data &lt; value) {    // bỏ qua các số nhỏ hơn value
+        prev = cur;
+        cur = cur-&gt;next;
+    }
+    if (cur == NULL || cur-&gt;data != value) {      // gặp số &gt; value hoặc hết danh sách
+        printf("Khong co %d\n", value);
+        return;
+    }
+    if (prev == NULL) list-&gt;head = cur-&gt;next;
+    else prev-&gt;next = cur-&gt;next;
+    free(cur);
+}
+
+/* Chèn cuối — chỉ dùng để dựng danh sách tăng dần cho câu b */
+void insertTail(LinkedList* list, int data) {
+    Node* node = makeNode(data);
+    if (list-&gt;head == NULL) { list-&gt;head = node; return; }
+    Node* tail = list-&gt;head;
+    while (tail-&gt;next != NULL) tail = tail-&gt;next;
+    tail-&gt;next = node;
+}
+
+void printList(LinkedList* list) {
+    for (Node* node = list-&gt;head; node != NULL; node = node-&gt;next)
+        printf("%d ", node-&gt;data);
+    printf("\n");
+}
+
+void freeList(LinkedList* list) {
+    while (list-&gt;head != NULL) {
+        Node* temp = list-&gt;head;
+        list-&gt;head = temp-&gt;next;
+        free(temp);
+    }
+}
+
+/* Input:
+   dòng 1: n rồi n số -&gt; chèn lần lượt bằng insert (câu a), in sau mỗi lần chèn
+   dòng 2: m rồi m số TĂNG DẦN -&gt; danh sách câu b
+   dòng 3: q rồi q giá trị cần xóa */
+int main() {
+    LinkedList desc = { NULL }, asc = { NULL };
+    int n, x;
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;x);
+        insert(&amp;desc, x);
+        printf("insert %d: ", x); printList(&amp;desc);
+    }
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) { scanf("%d", &amp;x); insertTail(&amp;asc, x); }
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;x);
+        delete(&amp;asc, x);
+        printf("delete %d: ", x); printList(&amp;asc);
+    }
+    freeList(&amp;desc);
+    freeList(&amp;asc);
+    return 0;
+}</code></pre></div>
+                <p>Test tự soạn — input:</p>
+                <div class="output">5
+4 9 1 9 6
+6
+1 3 5 7 9 11
+4
+1 6 11 7</div>
+                <p>Output:</p>
+                <div class="output">insert 4: 4
+insert 9: 9 4
+insert 1: 9 4 1
+insert 9: 9 9 4 1
+insert 6: 9 9 6 4 1
+delete 1: 3 5 7 9 11
+Khong co 6
+delete 6: 3 5 7 9 11
+delete 11: 3 5 7 9
+delete 7: 3 5 9</div>
+                <p>Đã thử đủ trường hợp: chèn vào danh sách rỗng, chèn đầu (9), chèn cuối (1), chèn số trùng (9), chèn giữa (6); xóa đầu (1), xóa giá trị không có (6 — dừng sớm ở 7), xóa cuối (11), xóa giữa (7).</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 02</p>
+            <details><summary>Đặt tên hàm là <code>delete</code> bị Visual Studio báo lỗi?</summary><div class="ans"><p><code>delete</code> là từ khóa của <strong>C++</strong>. Nếu file đuôi <code>.cpp</code> thì Visual Studio biên dịch như C++ và báo lỗi. Đổi tên file thành <code>.c</code> (hoặc trong Properties → C/C++ → Advanced → Compile As: <em>Compile as C Code</em>) là được. Lời giải đã chạy với tên <code>delete</code> trong file <code>.c</code>.</p></div></details>
+            <details><summary>Câu a dùng <code>&gt;=</code> hay <code>&gt;</code> khi tìm vị trí chèn?</summary><div class="ans"><p>Cả hai đều cho danh sách giảm dần. Dùng <code>prev-&gt;next-&gt;data &gt;= data</code> thì số mới đứng <strong>sau</strong> các số bằng nó (giữ thứ tự xuất hiện, "ổn định"); dùng <code>&gt;</code> thì đứng trước. Đề không yêu cầu, chọn cách nào cũng được.</p></div></details>
+            <details><summary>Vì sao hai câu dùng hai thứ tự khác nhau (giảm dần / tăng dần)?</summary><div class="ans"><p>Đề cố ý như vậy để bạn không chép máy móc một điều kiện so sánh. Câu a cần một danh sách giảm dần, câu b cần một danh sách tăng dần riêng — lời giải tạo hai danh sách <code>desc</code> và <code>asc</code>.</p></div></details>
+          </div>
+
+          <!-- HW 03 -->
+          <div class="exercise" id="hw3">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 03</span><h3 class="exercise__title" id="hw-3" data-toc="Homework 03 · stack, queue">Stack và Queue bằng danh sách liên kết</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p><strong>3.1</strong> Dùng danh sách liên kết đơn thay cho mảng để cài đặt một ngăn xếp (Stacks) với các phần tử là số nguyên.</p>
+              <p><strong>3.2</strong> Dùng danh sách liên kết đơn thay cho mảng để cài đặt một hàng đợi (Queue) với các phần tử là số nguyên.</p>
+              <p>Các cài đặt stacks và queue đều bao gồm các phép toán đi kèm ứng với mỗi câu 3.1 và 3.2.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Stack: đỉnh = HEAD; <code>push</code> = insert at head, <code>pop</code> = delete at head — đều O(1). Queue: lấy ra ở HEAD (<code>get</code> = delete at head), thêm vào ở TAIL; giữ thêm con trỏ <code>tail</code> để <code>put</code> cũng O(1). Không còn <code>isFull</code> theo MAX như chương 06.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải 3.1 — Stack</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">ll_hw3_stack.c</span></div>
+<pre data-lang="c" data-check="ll_hw3_stack.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdbool.h&gt;
+
+/* 3.1 Stack bằng danh sách liên kết đơn: đỉnh stack = HEAD.
+   push = chèn đầu, pop = xóa đầu -&gt; cả hai O(1), không bao giờ "đầy" như mảng. */
+typedef struct NodeType {
+    int data;
+    struct NodeType* next;
+} Node;
+
+typedef struct StackType {
+    Node* top;        // HEAD của danh sách
+    int size;         // số phần tử (tiện cho in ấn, không bắt buộc)
+} Stack;
+
+void init(Stack* s) { s-&gt;top = NULL; s-&gt;size = 0; }
+
+bool isEmpty(Stack* s) { return s-&gt;top == NULL; }
+
+/* push: tạo node, cho next trỏ vào đỉnh cũ, đỉnh mới là node này */
+bool push(Stack* s, int data) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    if (node == NULL) return false;          // chỉ "đầy" khi hết bộ nhớ
+    node-&gt;data = data;
+    node-&gt;next = s-&gt;top;
+    s-&gt;top = node;
+    s-&gt;size++;
+    return true;
+}
+
+/* pop: lấy data ở đỉnh, đỉnh lùi xuống node kế, free node cũ */
+bool pop(Stack* s, int* out) {
+    if (isEmpty(s)) return false;
+    Node* temp = s-&gt;top;
+    *out = temp-&gt;data;
+    s-&gt;top = temp-&gt;next;
+    free(temp);
+    s-&gt;size--;
+    return true;
+}
+
+/* peek: xem đỉnh, không xóa */
+bool peek(Stack* s, int* out) {
+    if (isEmpty(s)) return false;
+    *out = s-&gt;top-&gt;data;
+    return true;
+}
+
+/* In từ đỉnh xuống đáy */
+void printStack(Stack* s) {
+    printf("Stack (dinh -&gt; day):");
+    for (Node* n = s-&gt;top; n != NULL; n = n-&gt;next) printf(" %d", n-&gt;data);
+    printf("  [size = %d]\n", s-&gt;size);
+}
+
+void freeStack(Stack* s) {
+    int x;
+    while (pop(s, &amp;x)) {}
+}
+
+int main() {
+    Stack s;
+    init(&amp;s);
+    int x;
+    // Chuỗi lệnh giống Bài 1 của DSA06
+    push(&amp;s, 3); push(&amp;s, 5); push(&amp;s, -1);
+    printStack(&amp;s);
+    if (pop(&amp;s, &amp;x)) printf("pop -&gt; %d\n", x);
+    if (peek(&amp;s, &amp;x)) printf("peek -&gt; %d\n", x);
+    push(&amp;s, 8);
+    printStack(&amp;s);
+    while (pop(&amp;s, &amp;x)) printf("pop -&gt; %d\n", x);
+    if (!pop(&amp;s, &amp;x)) printf("Stack rong, khong pop duoc\n");
+    freeStack(&amp;s);
+    return 0;
+}</code></pre></div>
+                <div class="output">Stack (dinh -&gt; day): -1 5 3  [size = 3]
+pop -&gt; -1
+peek -&gt; 5
+Stack (dinh -&gt; day): 8 5 3  [size = 3]
+pop -&gt; 8
+pop -&gt; 5
+pop -&gt; 3
+Stack rong, khong pop duoc</div>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải 3.2 — Queue</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">ll_hw3_queue.c</span></div>
+<pre data-lang="c" data-check="ll_hw3_queue.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdbool.h&gt;
+
+/* 3.2 Queue bằng danh sách liên kết đơn.
+   head = đầu hàng (get lấy ra ở đây), tail = cuối hàng (put thêm vào đây).
+   Giữ thêm con trỏ tail để put cũng O(1) — không phải duyệt tới cuối. */
+typedef struct NodeType {
+    int data;
+    struct NodeType* next;
+} Node;
+
+typedef struct QueueType {
+    Node* head;
+    Node* tail;
+    int size;
+} Queue;
+
+void init(Queue* q) { q-&gt;head = q-&gt;tail = NULL; q-&gt;size = 0; }
+
+bool isEmpty(Queue* q) { return q-&gt;head == NULL; }
+
+/* put: nối node mới vào sau tail */
+bool put(Queue* q, int data) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    if (node == NULL) return false;
+    node-&gt;data = data;
+    node-&gt;next = NULL;
+    if (q-&gt;tail == NULL) q-&gt;head = node;      // queue rỗng: node vừa là head vừa là tail
+    else q-&gt;tail-&gt;next = node;
+    q-&gt;tail = node;
+    q-&gt;size++;
+    return true;
+}
+
+/* get: lấy node ở head */
+bool get(Queue* q, int* out) {
+    if (isEmpty(q)) return false;
+    Node* temp = q-&gt;head;
+    *out = temp-&gt;data;
+    q-&gt;head = temp-&gt;next;
+    if (q-&gt;head == NULL) q-&gt;tail = NULL;      // vừa lấy phần tử cuối cùng: nhớ reset tail!
+    free(temp);
+    q-&gt;size--;
+    return true;
+}
+
+/* front: xem phần tử đầu hàng */
+bool front(Queue* q, int* out) {
+    if (isEmpty(q)) return false;
+    *out = q-&gt;head-&gt;data;
+    return true;
+}
+
+void printQueue(Queue* q) {
+    printf("Queue (dau -&gt; cuoi):");
+    for (Node* n = q-&gt;head; n != NULL; n = n-&gt;next) printf(" %d", n-&gt;data);
+    printf("  [size = %d]\n", q-&gt;size);
+}
+
+int main() {
+    Queue q;
+    init(&amp;q);
+    int x;
+    put(&amp;q, 7); put(&amp;q, -5); put(&amp;q, 4);
+    printQueue(&amp;q);
+    if (get(&amp;q, &amp;x)) printf("get -&gt; %d\n", x);
+    if (front(&amp;q, &amp;x)) printf("front -&gt; %d\n", x);
+    put(&amp;q, 9);
+    printQueue(&amp;q);
+    while (get(&amp;q, &amp;x)) printf("get -&gt; %d\n", x);
+    if (!get(&amp;q, &amp;x)) printf("Queue rong, khong get duoc\n");
+    put(&amp;q, 1);                               // dùng lại sau khi rỗng: tail phải đúng
+    printQueue(&amp;q);
+    while (get(&amp;q, &amp;x)) {}
+    return 0;
+}</code></pre></div>
+                <div class="output">Queue (dau -&gt; cuoi): 7 -5 4  [size = 3]
+get -&gt; 7
+front -&gt; -5
+Queue (dau -&gt; cuoi): -5 4 9  [size = 3]
+get -&gt; -5
+get -&gt; 4
+get -&gt; 9
+Queue rong, khong get duoc
+Queue (dau -&gt; cuoi): 1  [size = 1]</div>
+              </div></details>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th></th><th>Mảng (chương 06)</th><th>Danh sách liên kết</th></tr></thead>
+                <tbody>
+                  <tr><td>Giới hạn</td><td>Tối đa MAX phần tử, cần <code>isFull</code></td><td>Chỉ "đầy" khi <code>malloc</code> trả về NULL (hết RAM)</td></tr>
+                  <tr><td>Queue bị "đầy giả"</td><td>Có, phải dùng queue vòng</td><td>Không — node đã get được free</td></tr>
+                  <tr><td>Tốc độ push/pop/put/get</td><td>O(1)</td><td>O(1), nhưng mỗi lần gọi malloc/free nên chậm hơn một chút</td></tr>
+                  <tr><td>Bộ nhớ</td><td>Luôn chiếm đủ MAX ô</td><td>Đúng bằng số phần tử, cộng con trỏ next</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 03</p>
+            <details><summary>Stack sao không đặt đỉnh ở TAIL?</summary><div class="ans"><p>Push ở TAIL được (nếu có con trỏ tail) nhưng <strong>pop ở TAIL là O(n)</strong> vì phải tìm node đứng trước. Đặt đỉnh ở HEAD thì cả push và pop đều O(1).</p></div></details>
+            <details><summary>Queue: vì sao <code>get</code> phải reset <code>tail = NULL</code> khi lấy phần tử cuối?</summary><div class="ans"><p>Nếu không, <code>tail</code> vẫn trỏ vào node vừa <code>free</code>. Lần <code>put</code> sau sẽ ghi <code>tail-&gt;next = node</code> vào vùng nhớ đã trả lại, còn <code>head</code> vẫn NULL → mất phần tử. Lời giải có thử đúng tình huống này (put 1 sau khi queue rỗng).</p></div></details>
+            <details><summary>Queue sao không lấy ra ở TAIL, thêm vào ở HEAD?</summary><div class="ans"><p>Thêm ở HEAD thì O(1), nhưng lấy ra ở TAIL phải tìm node trước TAIL → O(n). Chiều ngược lại (thêm ở TAIL có con trỏ tail, lấy ở HEAD) thì cả hai đều O(1).</p></div></details>
+          </div>
+
+          <!-- HW 04 -->
+          <div class="exercise" id="hw4">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 04</span><h3 class="exercise__title" id="hw-4" data-toc="Homework 04 · đệ quy">Cài lại Homework 01 bằng đệ quy</h3><span class="exercise__level">Khó</span></div>
+            <div class="exercise__body">
+              <p>Nếu homework 01 không dùng đệ quy thì cài đặt lại 1.1 và 1.2 sử dụng kỹ thuật đệ quy.</p>
+              <p>Ta có thể đánh giá được các hàm đệ quy trên theo quy trình 4 bước không? Nếu có thì hãy trình bày câu trả lời. Nếu không thì hãy giải thích vì sao.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Nhìn danh sách như một định nghĩa đệ quy: <em>danh sách = rỗng, hoặc một node + một danh sách con (bắt đầu từ <code>head-&gt;next</code>)</em>. "Chèn vào vị trí k của danh sách" = "chèn vào vị trí k − 1 của danh sách con". Cho hàm <strong>trả về head mới</strong> để nối lại: <code>head-&gt;next = insertRec(head-&gt;next, k - 1, data);</code></p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">ll_hw4.c</span></div>
+<pre data-lang="c" data-check="ll_hw4.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct NodeType {
+    int data;
+    struct NodeType* next;
+} Node;
+
+typedef struct LinkedListType {
+    Node* head;
+} LinkedList;
+
+Node* makeNode(int data) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    if (node == NULL) { printf("Khong du bo nho!\n"); exit(1); }
+    node-&gt;data = data;
+    node-&gt;next = NULL;
+    return node;
+}
+
+/* Chèn data vào vị trí k của danh sách bắt đầu từ node head — ĐỆ QUY.
+   Trả về head mới của danh sách đó. *ok = 0 nếu k không hợp lệ.
+   Base case 1: k == 1  -&gt; node mới đứng đầu, trỏ tới head cũ.
+   Base case 2: head == NULL mà k &gt; 1 -&gt; vị trí vượt quá n + 1.
+   Lời gọi đệ quy: chèn vào vị trí k - 1 của danh sách con bắt đầu từ head-&gt;next. */
+Node* insertRec(Node* head, int k, int data, int* ok) {
+    if (k == 1) {
+        Node* node = makeNode(data);
+        node-&gt;next = head;
+        return node;
+    }
+    if (head == NULL || k &lt; 1) { *ok = 0; return head; }
+    head-&gt;next = insertRec(head-&gt;next, k - 1, data, ok);
+    return head;
+}
+
+/* Xóa node ở vị trí k — ĐỆ QUY, trả về head mới.
+   Base case 1: head == NULL -&gt; k &gt; n, không xóa được.
+   Base case 2: k == 1 -&gt; xóa chính head, trả về head-&gt;next.
+   Lời gọi đệ quy: xóa vị trí k - 1 của danh sách con head-&gt;next. */
+Node* deleteRec(Node* head, int k, int* ok) {
+    if (head == NULL || k &lt; 1) { *ok = 0; return head; }
+    if (k == 1) {
+        Node* rest = head-&gt;next;
+        free(head);
+        return rest;
+    }
+    head-&gt;next = deleteRec(head-&gt;next, k - 1, ok);
+    return head;
+}
+
+/* Hàm bọc theo đúng kiểu của Homework 01 */
+int insertAt(LinkedList* list, int k, int data) {
+    int ok = 1;
+    list-&gt;head = insertRec(list-&gt;head, k, data, &amp;ok);
+    return ok;
+}
+int deleteAt(LinkedList* list, int k) {
+    int ok = 1;
+    list-&gt;head = deleteRec(list-&gt;head, k, &amp;ok);
+    return ok;
+}
+
+/* In danh sách cũng viết đệ quy: in node đầu rồi in phần còn lại */
+void printRec(Node* head) {
+    if (head == NULL) { printf("\n"); return; }
+    printf("%d ", head-&gt;data);
+    printRec(head-&gt;next);
+}
+
+/* Giải phóng đệ quy: giải phóng phần sau trước rồi tới node hiện tại */
+void freeRec(Node* head) {
+    if (head == NULL) return;
+    freeRec(head-&gt;next);
+    free(head);
+}
+
+/* Input giống Homework 01: n, n số, rồi các lệnh "i k data" / "d k" */
+int main() {
+    LinkedList list;
+    list.head = NULL;
+    int n, x;
+    scanf("%d", &amp;n);
+    for (int i = 1; i &lt;= n; i++) {            // chèn vào vị trí i: thêm vào cuối
+        scanf("%d", &amp;x);
+        insertAt(&amp;list, i, x);
+    }
+    char cmd;
+    int k, data;
+    while (scanf(" %c", &amp;cmd) == 1) {
+        if (cmd == 'i' &amp;&amp; scanf("%d %d", &amp;k, &amp;data) == 2) {
+            if (insertAt(&amp;list, k, data)) printRec(list.head);
+            else printf("Vi tri %d khong hop le\n", k);
+        } else if (cmd == 'd' &amp;&amp; scanf("%d", &amp;k) == 1) {
+            if (deleteAt(&amp;list, k)) printRec(list.head);
+            else printf("Vi tri %d khong hop le\n", k);
+        }
+    }
+    freeRec(list.head);
+    return 0;
+}</code></pre></div>
+                <p>Cùng input/output với ba test của Homework 01 (đã kiểm tra: khớp từng dòng).</p>
+                <p><strong>Đánh giá theo 4 bước — có, làm được.</strong> Lấy <code>insertRec(head, k, data)</code>, gọi L<sub>n</sub> là danh sách n node:</p>
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th>Bước</th><th>insertRec</th><th>deleteRec</th></tr></thead>
+                  <tbody>
+                    <tr><td>1. Base case</td><td><code>k == 1</code> (và trường hợp lỗi <code>head == NULL</code>, k &gt; 1)</td><td><code>k == 1</code> (và lỗi <code>head == NULL</code>)</td></tr>
+                    <tr><td>2. Kết quả ở base case</td><td>Trả về node mới, <code>next</code> = head cũ: chèn đầu</td><td>Trả về <code>head-&gt;next</code>, free head: xóa đầu</td></tr>
+                    <tr><td>3. Ngay trước base case (k = 2)</td><td><code>head-&gt;next = insertRec(head-&gt;next, 1, data)</code> = node mới trỏ tới node 2 cũ → node mới thành node thứ 2</td><td><code>head-&gt;next = deleteRec(head-&gt;next, 1)</code> = node 3 → node 2 bị bỏ qua và free</td></tr>
+                    <tr><td>4. Trước nữa (k = 3)</td><td>Node 1 giữ nguyên, node 2 nhận kết quả của bước 3 → node mới thành node thứ 3</td><td>Node 1, 2 giữ nguyên, node 3 bị xóa</td></tr>
+                    <tr><td>Quy luật</td><td colspan="2">Mỗi tầng đệ quy đi qua đúng một node và giảm k đi 1; sau k − 1 lời gọi thì tới base case. Số lời gọi = k → <strong>O(k)</strong> thời gian, và call stack sâu k → <strong>O(k)</strong> bộ nhớ (bản vòng lặp chỉ O(1) bộ nhớ).</td></tr>
+                  </tbody>
+                </table></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 04</p>
+            <details><summary>Vì sao hàm đệ quy trả về <code>Node*</code> mà không dùng <code>LinkedList*</code>?</summary><div class="ans"><p>Đệ quy làm việc trên danh sách <em>con</em>, mà danh sách con chỉ được mô tả bằng một con trỏ node (<code>head-&gt;next</code>), không có struct <code>LinkedList</code> riêng. Trả về head mới giúp tầng trên tự nối lại: tầng nào thay đổi đầu danh sách con của nó thì <code>head-&gt;next</code> của tầng trên được cập nhật. Hàm bọc <code>insertAt(LinkedList*, k, data)</code> giữ đúng kiểu của Homework 01.</p></div></details>
+            <details><summary>Có cách đệ quy nào không cần trả về giá trị?</summary><div class="ans"><p>Có: truyền <code>Node** pp</code> (con trỏ tới con trỏ). Base case <code>k == 1</code> thì chèn tại <code>*pp</code>; ngược lại gọi với <code>&amp;(*pp)-&gt;next</code>. Cách này gọn nhưng khó đọc hơn với người mới học con trỏ, nên lời giải chọn kiểu trả về head.</p></div></details>
+            <details><summary>Danh sách rất dài (1 triệu node) thì đệ quy có vấn đề gì?</summary><div class="ans"><p>Có thể <strong>tràn stack</strong> (stack overflow): mỗi lời gọi chiếm một khung trên call stack, stack mặc định của Visual Studio chỉ 1 MB. Bản vòng lặp không có giới hạn này — đó là lý do thực tế người ta dùng vòng lặp cho linked list.</p></div></details>
+          </div>
+
+          <!-- HW 05 -->
+          <div class="exercise" id="hw5">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 05</span><h3 class="exercise__title" id="hw-5" data-toc="Homework 05 · khách sạn">Quản lý đoàn khách sạn</h3><span class="exercise__level">Khó · tổng hợp</span></div>
+            <div class="exercise__body">
+              <p>Một khách sạn có <strong>17 tầng</strong>, mỗi tầng có <strong>12 phòng</strong> được gán mã theo cú pháp <strong>P[số tầng].[số phòng]</strong>. <em>Ví dụ:</em> Tầng 3, phòng 3 thì có mã là P3.3.</p>
+              <p><strong>Mô tả:</strong> Có <strong>n</strong> đoàn khách, mỗi đoàn gồm <strong>m</strong> người đến check-in nhận phòng. Vì có những khách lẻ đã đặt phòng trước đó nên không thể xếp cho cả 1 đoàn khách ở cùng một tầng, do đó các khách trong đoàn được <strong>xếp ngẫu nhiên</strong> vào các phòng trống rời rạc sao cho khi truy cập thông tin vào một phòng, ta có thể biết tên (chữ cái đầu) của khách và địa chỉ phòng của người tiếp theo trong đoàn khách. Biết rằng phòng của các <strong>trưởng đoàn</strong> luôn ở tầng trệt (tầng 0). Giả sử sức chứa của mỗi phòng là 01 người.</p>
+              <ul>
+                <li><strong>Vấn đề 1:</strong> Cho trước trạng thái các phòng hiện tại của khách sạn với ký hiệu "0" tương ứng với "còn trống" và "1" tương ứng với "đã có người". Hãy xếp n đoàn khách vào các phòng sao cho không còn phòng nào "còn trống".</li>
+                <li><strong>Vấn đề 2:</strong> Nhân viên tiếp tân muốn xác nhận thông tin của một đoàn ngẫu nhiên thì chỉ cần biết được vị trí phòng của trưởng đoàn. Hãy viết một hàm cho phép tiếp tân nhập vào địa chỉ của trưởng đoàn của một đoàn khách bất kỳ, hàm sẽ trả về tất cả thông tin của một đoàn bao gồm tên và vị trí phòng tương ứng của từng khách chung đoàn.</li>
+                <li><strong>Vấn đề 3:</strong> Biết rằng lúc này có một số khách lẻ check-out nên xuất hiện một số phòng trống. Đột nhiên một số đoàn khách báo cáo với khách sạn về việc bổ sung một số khách mới cần check-in. Hãy bổ sung các vị khách này vào các đoàn tương ứng.</li>
+                <li><strong>Vấn đề 4:</strong> Một số khách của một số đoàn có công việc bận đột xuất nên check-out ngay trong đêm và tiếp tân muốn kiểm tra lại thông tin của các đoàn như ở Vấn đề 2. Hãy chỉnh sửa thông tin của các đoàn để chuẩn bị cho cuộc kiểm tra của tiếp tân.</li>
+                <li><strong>Vấn đề 5:</strong> Một đoàn khách (đã check-in trước đó) muốn check-out cho cả đoàn. Hãy thực hiện chỉnh sửa trạng thái của các phòng mà khách đã check-out <strong>theo thứ tự</strong> và báo cáo trạng thái các phòng của khách sạn lúc này.</li>
+              </ul>
+              <p><strong>Ví dụ của slide:</strong> khách sạn đang có trạng thái như bảng 17 × 12 trên slide (84 phòng có người, <strong>120 phòng trống</strong>; tầng trệt chỉ có 2 phòng có người nên còn đúng 10 phòng trống cho 10 trưởng đoàn). Có 10 đoàn, số người lần lượt <strong>12, 10, 9, 13, 15, 14, 12, 15, 10, 10</strong> (tổng 120), người đầu tiên là trưởng đoàn. Các thông tin còn lại sinh viên mô phỏng cho bài làm của mình theo yêu cầu.</p>
+              <p class="small">Slide liệt kê chữ cái đầu tên từng khách trong mỗi đoàn; website thay bằng chữ cái tự đặt (giữ nguyên số người) vì danh sách gốc có thể ghép thành tên người thật.</p>
+              <details class="reveal-box"><summary>Gợi ý thiết kế</summary><div class="box">
+                <ul>
+                  <li><strong>Mỗi đoàn là một danh sách liên kết đơn</strong>, HEAD là trưởng đoàn. Node khách: <code>char name; int floor, room; struct GuestType* next;</code> — "địa chỉ phòng của người tiếp theo" chính là <code>next-&gt;floor</code>, <code>next-&gt;room</code>.</li>
+                  <li><strong>Bản đồ phòng</strong> <code>busy[17][13]</code> (0/1) và <code>who[17][13]</code> (con trỏ tới node khách đang ở phòng đó) — vào một phòng là có ngay node khách, từ đó đi tiếp theo <code>next</code>.</li>
+                  <li>Vấn đề 1 = tạo HEAD (phòng trống ngẫu nhiên ở tầng 0) + <strong>insert at tail</strong> cho từng thành viên. Vấn đề 2 = duyệt từ HEAD. Vấn đề 3 = insert at tail. Vấn đề 4 = <strong>delete at anywhere</strong>. Vấn đề 5 = <strong>delete at head</strong> lặp lại tới khi rỗng — đúng "theo thứ tự" của danh sách.</li>
+                  <li>Thành viên chỉ xếp vào tầng 1–16 để chừa tầng trệt cho trưởng đoàn (tầng trệt có đúng 10 phòng trống cho 10 đoàn).</li>
+                </ul>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải mô phỏng</summary><div class="box">
+                <p>Chương trình nạp đúng bảng phòng của slide (dòng trên cùng là tầng 16, dòng cuối là tầng 0, phòng đánh số 1–12). Để ai chạy cũng ra cùng kết quả, chương trình dùng bộ sinh số ngẫu nhiên tự viết với seed cố định thay cho <code>rand()</code>.</p>
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">ll_hw5_hotel.c</span></div>
+<pre data-lang="c" data-check="ll_hw5_hotel.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+/* Homework 05 — khách sạn 17 tầng (0..16) x 12 phòng (1..12), mã phòng P[tầng].[phòng].
+   Mỗi đoàn khách là một DANH SÁCH LIÊN KẾT ĐƠN: HEAD = trưởng đoàn (luôn ở tầng 0),
+   mỗi node biết chữ cái đầu tên khách, phòng của mình và con trỏ tới khách tiếp theo.
+   Bản đồ phòng lưu con trỏ tới node đang ở phòng đó, nên "vào một phòng" là biết ngay
+   tên khách và phòng của người tiếp theo trong đoàn. */
+
+#define FLOORS 17
+#define ROOMS 12
+#define MAXG 10
+
+typedef struct GuestType {
+    char name;                    // chữ cái đầu tên khách
+    int floor, room;              // phòng đang ở
+    int group;                    // số thứ tự đoàn (1..MAXG)
+    struct GuestType* next;       // khách tiếp theo trong đoàn
+} Guest;
+
+typedef struct GroupType {
+    Guest* head;                  // trưởng đoàn
+    int size;
+} Group;
+
+int busy[FLOORS][ROOMS + 1];      // 0 = còn trống, 1 = có người (cột 0 không dùng)
+Guest* who[FLOORS][ROOMS + 1];    // khách của đoàn đang ở phòng này (NULL nếu trống / khách lẻ)
+Group groups[MAXG + 1];
+int groupCount = 0;
+
+/* Bộ sinh số ngẫu nhiên tự viết (LCG) để mọi máy, mọi trình biên dịch ra cùng kết quả */
+unsigned long seed = 2026;
+int rnd(int n) {
+    seed = (seed * 1103515245UL + 12345UL) % 2147483648UL;
+    return (int)(seed % (unsigned long)n);
+}
+
+/* Trạng thái ban đầu theo hình ví dụ của slide: dòng đầu là tầng 16, dòng cuối là tầng 0 */
+const char* START[FLOORS] = {
+    "000100010010", "001100100111", "010011010010", "101000101011", "001101000100",
+    "111010110011", "100100101100", "001001010011", "010000101101", "001110010010",
+    "101001000001", "010010110011", "100100001101", "001010100010", "100101011001",
+    "101000101010", "000000000011"
+};
+
+void loadHotel(void) {
+    for (int i = 0; i &lt; FLOORS; i++) {
+        int f = FLOORS - 1 - i;
+        for (int r = 1; r &lt;= ROOMS; r++) {
+            busy[f][r] = START[i][r - 1] - '0';
+            who[f][r] = NULL;
+        }
+    }
+}
+
+/* Đếm số phòng trống trong các tầng [from..to] */
+int countEmpty(int from, int to) {
+    int c = 0;
+    for (int f = from; f &lt;= to; f++)
+        for (int r = 1; r &lt;= ROOMS; r++)
+            if (!busy[f][r]) c++;
+    return c;
+}
+
+/* Chọn ngẫu nhiên một phòng trống trong các tầng [from..to]. Trả về 0 nếu hết phòng. */
+int pickRoom(int from, int to, int* floor, int* room) {
+    int total = countEmpty(from, to);
+    if (total == 0) return 0;
+    int k = rnd(total);                       // chọn phòng trống thứ k
+    for (int f = from; f &lt;= to; f++)
+        for (int r = 1; r &lt;= ROOMS; r++)
+            if (!busy[f][r] &amp;&amp; k-- == 0) { *floor = f; *room = r; return 1; }
+    return 0;
+}
+
+/* Tạo node khách và cho vào phòng (f, r) */
+Guest* makeGuest(char name, int g, int f, int r) {
+    Guest* p = (Guest*)malloc(sizeof(Guest));
+    if (p == NULL) { printf("Khong du bo nho!\n"); exit(1); }
+    p-&gt;name = name; p-&gt;group = g; p-&gt;floor = f; p-&gt;room = r; p-&gt;next = NULL;
+    busy[f][r] = 1;
+    who[f][r] = p;
+    return p;
+}
+
+/* Thêm một khách vào CUỐI đoàn g (khách thường: tầng 1..16 để chừa tầng trệt cho trưởng đoàn) */
+Guest* addMember(int g, char name) {
+    int f, r;
+    if (!pickRoom(1, FLOORS - 1, &amp;f, &amp;r)) { printf("Het phong cho khach %c\n", name); return NULL; }
+    Guest* p = makeGuest(name, g, f, r);
+    Guest* tail = groups[g].head;
+    while (tail-&gt;next != NULL) tail = tail-&gt;next;   // duyệt tới TAIL
+    tail-&gt;next = p;                                  // insert at tail
+    groups[g].size++;
+    return p;
+}
+
+/* Vấn đề 1: check-in một đoàn — names[0] là trưởng đoàn */
+int checkInGroup(const char* names) {
+    int f, r;
+    if (!pickRoom(0, 0, &amp;f, &amp;r)) { printf("Tang tret het phong cho truong doan\n"); return 0; }
+    int g = ++groupCount;
+    groups[g].head = makeGuest(names[0], g, f, r);   // HEAD
+    groups[g].size = 1;
+    for (int i = 1; names[i] != '\0'; i++) addMember(g, names[i]);
+    return g;
+}
+
+/* Vấn đề 2: tiếp tân nhập phòng trưởng đoàn -&gt; in cả đoàn */
+void showGroup(int f, int r) {
+    if (f &lt; 0 || f &gt;= FLOORS || r &lt; 1 || r &gt; ROOMS || who[f][r] == NULL) {
+        printf("P%d.%d: khong co khach doan o phong nay\n", f, r);
+        return;
+    }
+    Guest* p = who[f][r];
+    if (groups[p-&gt;group].head != p) {
+        printf("P%d.%d: khong phai phong truong doan\n", f, r);
+        return;
+    }
+    printf("Doan %d (%d khach):", p-&gt;group, groups[p-&gt;group].size);
+    for (; p != NULL; p = p-&gt;next)
+        printf(" %c[P%d.%d]", p-&gt;name, p-&gt;floor, p-&gt;room);
+    printf("\n");
+}
+
+/* Khách lẻ trả phòng -&gt; phòng trống */
+void singleCheckOut(int f, int r) {
+    if (busy[f][r] &amp;&amp; who[f][r] == NULL) busy[f][r] = 0;
+}
+
+/* Vấn đề 4: khách ở phòng (f, r) rời đoàn — xóa node khỏi danh sách của đoàn */
+void leaveGroup(int f, int r) {
+    Guest* p = who[f][r];
+    if (p == NULL) { printf("P%d.%d: khong co khach doan\n", f, r); return; }
+    Group* g = &amp;groups[p-&gt;group];
+    if (g-&gt;head == p) { printf("P%d.%d la truong doan, khong tach rieng duoc\n", f, r); return; }
+    Guest* prev = g-&gt;head;
+    while (prev-&gt;next != p) prev = prev-&gt;next;   // tìm node đứng trước p
+    prev-&gt;next = p-&gt;next;                         // delete at anywhere
+    g-&gt;size--;
+    busy[f][r] = 0;
+    who[f][r] = NULL;
+    printf("Khach %c roi doan %d, phong P%d.%d tro lai trong\n", p-&gt;name, p-&gt;group, f, r);
+    free(p);
+}
+
+/* Vấn đề 5: cả đoàn check-out THEO THỨ TỰ trong danh sách: luôn xóa HEAD */
+void checkOutGroup(int g) {
+    printf("Doan %d check-out:", g);
+    while (groups[g].head != NULL) {
+        Guest* p = groups[g].head;
+        groups[g].head = p-&gt;next;                 // delete at head
+        busy[p-&gt;floor][p-&gt;room] = 0;
+        who[p-&gt;floor][p-&gt;room] = NULL;
+        printf(" P%d.%d", p-&gt;floor, p-&gt;room);
+        free(p);
+    }
+    groups[g].size = 0;
+    printf("\n");
+}
+
+/* In bản đồ: . trống, # khách lẻ, số = đoàn (0 là đoàn 10) */
+void printHotel(void) {
+    for (int f = FLOORS - 1; f &gt;= 0; f--) {
+        printf("Tang %2d  ", f);
+        for (int r = 1; r &lt;= ROOMS; r++) {
+            char c = '.';
+            if (who[f][r] != NULL) c = (char)('0' + who[f][r]-&gt;group % 10);
+            else if (busy[f][r]) c = '#';
+            printf("%c", c);
+        }
+        printf("\n");
+    }
+    printf("So phong con trong: %d\n", countEmpty(0, FLOORS - 1));
+}
+
+int main() {
+    loadHotel();
+    printf("Ban dau: %d phong trong (tang tret: %d)\n", countEmpty(0, FLOORS - 1), countEmpty(0, 0));
+
+    /* 10 đoàn với số người như ví dụ của slide (12, 10, 9, 13, 15, 14, 12, 15, 10, 10).
+       Chữ cái là tên tự đặt; chữ đầu tiên là trưởng đoàn. */
+    const char* LIST[MAXG] = {
+        "ABCDEFGHIJKL", "MNOPQRSTUV", "BCDFGHKLM", "NPQRSTVXYABCD", "EFGHIKLMNOPQRST",
+        "UVXYABCDEFGHIK", "LMNOPQRSTUVX", "YABCDEFGHIKLMNO", "PQRSTUVXYA", "BCDEFGHIKL"
+    };
+
+    printf("\n== Van de 1: xep 10 doan ==\n");
+    for (int i = 0; i &lt; MAXG; i++) {
+        int g = checkInGroup(LIST[i]);
+        Guest* h = groups[g].head;
+        printf("Doan %d: %d khach, truong doan %c o P%d.%d\n", g, groups[g].size, h-&gt;name, h-&gt;floor, h-&gt;room);
+    }
+    printHotel();
+
+    printf("\n== Van de 2: tra cuu theo phong truong doan ==\n");
+    Guest* lead3 = groups[3].head;
+    showGroup(lead3-&gt;floor, lead3-&gt;room);
+    Guest* member = lead3-&gt;next;
+    showGroup(member-&gt;floor, member-&gt;room);      // phòng của thành viên, không phải trưởng đoàn
+
+    printf("\n== Van de 3: khach le tra phong, bo sung khach cho doan ==\n");
+    singleCheckOut(16, 4);
+    singleCheckOut(15, 3);
+    singleCheckOut(9, 3);
+    printf("Phong trong sau khi khach le tra phong: %d\n", countEmpty(0, FLOORS - 1));
+    addMember(3, 'X');
+    addMember(3, 'Z');
+    addMember(7, 'W');
+    showGroup(lead3-&gt;floor, lead3-&gt;room);
+
+    printf("\n== Van de 4: mot so khach roi doan ==\n");
+    Guest* second = lead3-&gt;next;                  // khách thứ 2 của đoàn 3
+    leaveGroup(second-&gt;floor, second-&gt;room);
+    leaveGroup(lead3-&gt;floor, lead3-&gt;room);        // thử tách trưởng đoàn
+    showGroup(lead3-&gt;floor, lead3-&gt;room);
+
+    printf("\n== Van de 5: doan 3 check-out ==\n");
+    checkOutGroup(3);
+    printHotel();
+
+    for (int g = 1; g &lt;= groupCount; g++)         // giải phóng bộ nhớ các đoàn còn lại
+        while (groups[g].head != NULL) {
+            Guest* p = groups[g].head;
+            groups[g].head = p-&gt;next;
+            free(p);
+        }
+    return 0;
+}</code></pre></div>
+                <div class="output">Ban dau: 120 phong trong (tang tret: 10)
+
+== Van de 1: xep 10 doan ==
+Doan 1: 12 khach, truong doan A o P0.8
+Doan 2: 10 khach, truong doan M o P0.10
+Doan 3: 9 khach, truong doan B o P0.6
+...
+Doan 10: 10 khach, truong doan B o P0.7
+Tang 16  917#228#09#4
+Tang 15  41##07#16###
+...
+Tang  1  #5#455#8#5#1
+Tang  0  7864530192##
+So phong con trong: 0
+
+== Van de 2: tra cuu theo phong truong doan ==
+Doan 3 (9 khach): B[P0.6] C[P4.3] D[P2.7] F[P9.4] G[P10.8] H[P3.8] K[P11.4] L[P3.12] M[P7.1]
+P4.3: khong phai phong truong doan
+
+== Van de 3: khach le tra phong, bo sung khach cho doan ==
+Phong trong sau khi khach le tra phong: 3
+Doan 3 (11 khach): B[P0.6] C[P4.3] ... M[P7.1] X[P16.4] Z[P9.3]
+
+== Van de 4: mot so khach roi doan ==
+Khach C roi doan 3, phong P4.3 tro lai trong
+P0.6 la truong doan, khong tach rieng duoc
+Doan 3 (10 khach): B[P0.6] D[P2.7] ... X[P16.4] Z[P9.3]
+
+== Van de 5: doan 3 check-out ==
+Doan 3 check-out: P0.6 P2.7 P9.4 P10.8 P3.8 P11.4 P3.12 P7.1 P16.4 P9.3
+Tang 16  917.228#09#4
+...
+Tang  0  78645.0192##
+So phong con trong: 11</div>
+                <p class="small">Bản đồ: <code>.</code> phòng trống, <code>#</code> khách lẻ, chữ số = số thứ tự đoàn (0 là đoàn 10). Sau Vấn đề 1 không còn dấu <code>.</code> nào. Sau Vấn đề 5 có 11 phòng trống: 10 phòng của đoàn 3 và phòng P4.3 của khách rời đoàn ở Vấn đề 4.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 05</p>
+            <details><summary>Tầng 0 là dòng trên cùng hay dưới cùng của bảng trên slide?</summary><div class="ans"><p>Slide không ghi số tầng. Dòng <strong>dưới cùng</strong> chỉ có 2 phòng có người, nên còn đúng 10 phòng trống — vừa khít cho 10 trưởng đoàn. Dòng trên cùng chỉ có 9 phòng trống, không đủ. Vì vậy lời giải coi dòng dưới cùng là tầng 0 (đúng như tòa nhà thật: tầng trệt ở dưới). Bạn nên ghi rõ giả định này trong bài làm.</p></div></details>
+            <details><summary>Mỗi lần chạy lại xếp phòng khác nhau có được không?</summary><div class="ans"><p>Được — đề nói "xếp ngẫu nhiên". Dùng <code>srand(time(NULL))</code> thì mỗi lần một khác. Lời giải dùng seed cố định chỉ để output trên website khớp với output khi bạn chạy thử, và để dễ kiểm tra lỗi. Đổi giá trị <code>seed</code> là ra cách xếp khác.</p></div></details>
+            <details><summary>Trưởng đoàn muốn check-out riêng (Vấn đề 4) thì sao?</summary><div class="ans"><p>Đề nói phòng trưởng đoàn luôn ở tầng 0 và tiếp tân tra cứu đoàn qua phòng trưởng đoàn, nên lời giải <strong>không cho</strong> tách trưởng đoàn. Một cách khác: người thứ hai lên làm trưởng đoàn và chuyển xuống một phòng trống ở tầng 0 (nếu có). Đề không quy định — chọn cách nào cũng phải giải thích.</p></div></details>
+            <details><summary>"Check-out theo thứ tự" ở Vấn đề 5 là thứ tự nào?</summary><div class="ans"><p>Thứ tự trong danh sách liên kết của đoàn: trưởng đoàn trước, rồi lần lượt theo <code>next</code>. Đó chính là <strong>xóa đầu</strong> lặp lại cho tới khi <code>head == NULL</code>, vừa trả phòng vừa <code>free</code> từng node — báo cáo in ra các phòng theo đúng thứ tự đó.</p></div></details>
+            <details><summary>Bài này dài quá, đi thi có ra không?</summary><div class="ans"><p>Bài thi thường không dài như vậy, nhưng hay lấy <strong>một mảnh</strong> của nó: mỗi đoàn là một danh sách, yêu cầu viết hàm thêm khách (chèn cuối), xóa khách theo phòng (xóa giữa), in đoàn (duyệt). Nắm được 5 vấn đề này là đủ mọi thao tác của chương.</p></div></details>
+          </div>
+
+          <!-- Tự luyện -->
+          <div class="exercise" id="tu-luyen">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Tự luyện</span><h3 class="exercise__title" id="tl-1" data-toc="Tự luyện · đảo ngược">Đếm node và đảo ngược danh sách</h3><span class="exercise__level">Trung bình · đề tự soạn</span></div>
+            <div class="exercise__body">
+              <p>Nhập n và n số nguyên, tạo danh sách theo đúng thứ tự nhập. Viết hàm <code>int count(LinkedList* list)</code> đếm số node và hàm <code>void reverse(LinkedList* list)</code> đảo ngược danh sách <strong>tại chỗ</strong> (không tạo node mới). In số node và danh sách sau khi đảo.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">5
+8 12 19 7 3</td><td class="mono">So node: 5
+Dao nguoc: 3 7 19 12 8</td></tr>
+                  <tr><td class="mono">1
+42</td><td class="mono">So node: 1
+Dao nguoc: 42</td></tr>
+                  <tr><td class="mono">0</td><td class="mono">So node: 0
+Dao nguoc:</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Dùng ba con trỏ <code>prev = NULL</code>, <code>cur = head</code>, <code>next</code>. Mỗi vòng: nhớ <code>next = cur-&gt;next</code>, lật <code>cur-&gt;next = prev</code>, rồi tiến <code>prev = cur; cur = next;</code>. Hết vòng thì <code>head = prev</code>.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">ll_tl_reverse.c</span></div>
+<pre data-lang="c" data-check="ll_tl_reverse.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct NodeType {
+    int data;
+    struct NodeType* next;
+} Node;
+
+typedef struct LinkedListType {
+    Node* head;
+} LinkedList;
+
+Node* makeNode(int data) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    if (node == NULL) { printf("Khong du bo nho!\n"); exit(1); }
+    node-&gt;data = data;
+    node-&gt;next = NULL;
+    return node;
+}
+
+/* Đếm số node: duyệt một lượt, O(n) */
+int count(LinkedList* list) {
+    int c = 0;
+    for (Node* p = list-&gt;head; p != NULL; p = p-&gt;next) c++;
+    return c;
+}
+
+/* Đảo ngược danh sách tại chỗ bằng 3 con trỏ prev / cur / next.
+   Mỗi bước: lật mũi tên của cur quay về prev, rồi cả ba tiến lên 1 node. O(n), không malloc thêm. */
+void reverse(LinkedList* list) {
+    Node* prev = NULL;
+    Node* cur = list-&gt;head;
+    while (cur != NULL) {
+        Node* next = cur-&gt;next;   // nhớ node kế TRƯỚC khi lật, nếu không sẽ mất phần sau
+        cur-&gt;next = prev;         // lật mũi tên
+        prev = cur;
+        cur = next;
+    }
+    list-&gt;head = prev;            // node cuối cũ thành HEAD mới
+}
+
+void printList(LinkedList* list) {
+    for (Node* p = list-&gt;head; p != NULL; p = p-&gt;next) printf("%d ", p-&gt;data);
+    printf("\n");
+}
+
+int main() {
+    LinkedList list = { NULL };
+    Node* tail = NULL;
+    int n, x;
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) {                 // đọc và chèn cuối (giữ con trỏ tail)
+        scanf("%d", &amp;x);
+        Node* node = makeNode(x);
+        if (tail == NULL) list.head = node; else tail-&gt;next = node;
+        tail = node;
+    }
+    printf("So node: %d\n", count(&amp;list));
+    reverse(&amp;list);
+    printf("Dao nguoc: ");
+    printList(&amp;list);
+    while (list.head != NULL) {                   // giải phóng
+        Node* t = list.head;
+        list.head = t-&gt;next;
+        free(t);
+    }
+    return 0;
+}</code></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Đảo ngược danh sách</p>
+            <details><summary>Sao phải lưu <code>next</code> trước khi lật?</summary><div class="ans"><p>Sau <code>cur-&gt;next = prev</code>, đường tới phần còn lại của danh sách bị cắt. Nếu không lưu <code>next</code> từ trước thì không còn cách nào đi tiếp — phần sau bị mất (và rò rỉ bộ nhớ).</p></div></details>
+            <details><summary>Có thể đảo bằng cách chèn đầu sang danh sách mới không?</summary><div class="ans"><p>Được: duyệt danh sách cũ, mỗi node <code>insertHead</code> vào danh sách mới — vì chèn đầu tự đảo thứ tự (như Practice 01). Nhưng cách đó <code>malloc</code> thêm n node; đề yêu cầu "tại chỗ" nên dùng ba con trỏ.</p></div></details>
+            <details><summary>Bài này hay ra thi không?</summary><div class="ans"><p>Đảo ngược danh sách liên kết là một trong những câu phỏng vấn/đề thi kinh điển nhất về con trỏ. Tự vẽ 3 node trên giấy và chạy tay một lần là nhớ lâu.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 09 Trắc nghiệm ========== -->
+        <section id="trac-nghiem">
+          <h2 data-toc="Trắc nghiệm"><span class="sec">09</span>Trắc nghiệm tự kiểm tra</h2>
+          <p>Bảy câu, mỗi câu có giải thích ngay sau khi chọn.</p>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">01</span>TAIL của danh sách liên kết đơn là node có đặc điểm gì?</p>
+            <div class="cq__opts"><button class="opt">A. data lớn nhất</button><button class="opt">B. Được malloc sau cùng</button><button class="opt">C. next == NULL</button><button class="opt">D. Địa chỉ lớn nhất</button></div>
+            <p class="cq__ex">Theo slide, TAIL là nút cuối cùng mà phần con trỏ mang giá trị NULL. Node malloc sau cùng có thể nằm ở đầu (nếu chèn đầu).</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">02</span>Thao tác nào là O(1) trên danh sách liên kết đơn chỉ có con trỏ head?</p>
+            <div class="cq__opts"><button class="opt">A. Chèn cuối</button><button class="opt">B. Xóa đầu</button><button class="opt">C. Xóa cuối</button><button class="opt">D. Đọc phần tử thứ k</button></div>
+            <p class="cq__ex">Xóa đầu chỉ cần đổi head và free. Ba thao tác kia đều phải duyệt từ HEAD.</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">03</span>Chèn node <code>q</code> vào sau node <code>p</code>, thứ tự đúng là?</p>
+            <div class="cq__opts"><button class="opt">A. q->next = p->next; p->next = q;</button><button class="opt">B. p->next = q; q->next = p->next;</button><button class="opt">C. q->next = p; p->next = q;</button><button class="opt">D. p->next = q->next; q->next = p;</button></div>
+            <p class="cq__ex">Nối đuôi node mới vào phần sau trước, rồi mới cho p trỏ tới node mới. B làm q trỏ vào chính nó.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">04</span><code>malloc</code> trả về gì khi không đủ bộ nhớ?</p>
+            <div class="cq__opts"><button class="opt">A. 0 byte được cấp phát nhưng con trỏ hợp lệ</button><button class="opt">B. Dừng chương trình</button><button class="opt">C. Con trỏ tới vùng nhớ cũ</button><button class="opt">D. NULL</button></div>
+            <p class="cq__ex">Slide: nếu không có đủ vùng nhớ trống, hàm malloc sẽ trả về con trỏ không hợp lệ (NULL). Vì vậy luôn kiểm tra kết quả.</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">05</span>Gọi <code>insertHead</code> lần lượt với 1, 2, 3 trên danh sách rỗng. In từ HEAD ra?</p>
+            <div class="cq__opts"><button class="opt">A. 1 2 3</button><button class="opt">B. 2 3 1</button><button class="opt">C. 3 2 1</button><button class="opt">D. 1 3 2</button></div>
+            <p class="cq__ex">Số chèn sau cùng đứng đầu — giống Practice 01 in ra 9 8 … 0.</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">06</span>Đoạn code sau làm gì? <code>while (list->head != NULL) { printf("%d ", list->head->data); list->head = list->head->next; }</code></p>
+            <div class="cq__opts"><button class="opt">A. In danh sách, danh sách giữ nguyên</button><button class="opt">B. In danh sách nhưng làm head thành NULL, mất danh sách và rò rỉ bộ nhớ</button><button class="opt">C. Lỗi biên dịch</button><button class="opt">D. Lặp vô hạn</button></div>
+            <p class="cq__ex">Dùng chính head làm biến chạy. In đúng nhưng sau vòng lặp head = NULL, các node không còn ai trỏ tới.</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">07</span>Vì sao stack cài bằng linked list đặt đỉnh ở HEAD?</p>
+            <div class="cq__opts"><button class="opt">A. Push và pop ở HEAD đều O(1)</button><button class="opt">B. Để tiết kiệm bộ nhớ</button><button class="opt">C. Vì TAIL không thể chèn</button><button class="opt">D. Slide quy định, không có lý do</button></div>
+            <p class="cq__ex">Pop ở TAIL phải tìm node trước TAIL, mất O(n).</p></div>
+
+          <p class="cq-score"><span aria-live="polite">Chưa trả lời câu nào</span></p>
+
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Trắc nghiệm</p>
+            <details><summary>Câu 2: nếu có thêm con trỏ tail thì chèn cuối có O(1) không?</summary><div class="ans"><p>Có — chèn cuối thành O(1) (cách cài queue ở Homework 03). Nhưng xóa cuối vẫn O(n). Đề hỏi danh sách "chỉ có con trỏ head" nên đáp án duy nhất là xóa đầu.</p></div></details>
+            <details><summary>Danh sách liên kết đôi (doubly linked list) có trong chương trình không?</summary><div class="ans"><p>Slide DSA09 chỉ dạy <strong>danh sách liên kết đơn</strong> (Single linked list). Danh sách đôi có thêm con trỏ <code>prev</code> nên xóa cuối O(1) và duyệt lùi được — biết thêm để hiểu vì sao xóa cuối của danh sách đơn chậm.</p></div></details>
+            <details><summary>Chương sau học gì?</summary><div class="ans"><p>Chương 10 — cây nhị phân: mỗi node có <strong>hai</strong> con trỏ (trái, phải) thay vì một <code>next</code>. Mọi kỹ năng malloc, free, duyệt bằng con trỏ và đệ quy trên cấu trúc liên kết của chương này đều dùng lại.</p></div></details>
+          </div>
+        </section>
+
+        <section class="ask" id="hoi-dap" hidden>
+          <h2 data-toc="Hỏi đáp">Hỏi đáp cùng mọi người</h2>
+          <p>Chưa hiểu chỗ nào, hay muốn góp một cách giải khác? Đăng nhập GitHub rồi đặt câu hỏi ở đây. Ai đã hiểu thì trả lời giúp nhau.</p>
+          <div class="giscus"></div>
+        </section>
+
+        <div class="done-box">
+          <p>Đã nắm chắc chương này?</p>
+          <button class="btn btn--secondary done-btn" type="button" data-slug="danh-sach-lien-ket" aria-pressed="false">Đánh dấu đã học xong</button>
+        </div>
+        <nav class="pager lesson-end" aria-label="Chương trước và sau">
+          <a href="quick-sort.html"><small>← Chương trước</small><span>08 · Quick sort</span></a>
+          <a class="next" href="cay-nhi-phan.html"><small>Chương sau →</small><span>10 · Cây nhị phân</span></a>
+        </nav>
+      </article>
+
+      <aside class="lesson__toc" aria-label="Mục lục trang">
+        <div class="sticky">
+          <p class="side-label">Trong chương này</p>
+          <ol></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p style="margin:0">DSA Ôn thi — tài liệu ôn tập do sinh viên tự soạn, bám theo nội dung môn Thực hành CTDL &amp; GT.</p>
+      <nav aria-label="Liên kết cuối trang">
+        <a href="../index.html#chuong">Các chương</a>
+        <a href="../de-thi-thu.html">Đề thi thử</a>
+        <a href="../cheatsheet.html">Cheatsheet</a>
+        <a href="../index.html#big-o">Big O</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/hero.js"></script>
+  <script src="../assets/js/chapter.js"></script>
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!--
+description: Cây nhị phân (Binary Tree) và cây tìm kiếm nhị phân (BST) trong C theo slide DSA10: nút gốc, nút lá, level, đường đi, struct TreeNode / BinaryTree, chèn, tìm kiếm, xóa đủ 5 trường hợp, duyệt NLR / LNR / LRN / theo tầng, chạy tay từng bước, 4 bài thực hành, 3 bài về nhà và giải đáp thắc mắc.
+meta: Chương 10 · Tuần 11 | Đọc khoảng 55 phút | 4 bài thực hành · 3 bài về nhà | Code C đã chạy đúng test case
+jump: thao-tac | Tìm, chèn, xóa trên BST
+-->
+        <!-- ========== 01 Tóm tắt ========== -->
+        <section id="tom-tat">
+          <h2 data-toc="Tóm tắt 30 giây"><span class="sec">01</span>Tóm tắt 30 giây</h2>
+          <div class="tldr">
+            <ol>
+              <li><span>Mỗi nút của cây nhị phân có <code>data</code> và <strong>tối đa hai con</strong>: <code>left</code>, <code>right</code>. <strong>Gốc (root)</strong> không có cha, <strong>lá (leaf)</strong> không có con. Gốc ở <strong>level 0</strong>.</span></li>
+              <li><span><strong>BST</strong>: mọi nút bên trái nhỏ hơn, mọi nút bên phải lớn hơn. Chèn và tìm đều là "nhỏ hơn thì rẽ trái, lớn hơn thì rẽ phải", giống binary search.</span></li>
+              <li><span>Xóa trên BST theo 5 trường hợp của slide: <strong>không thấy · lá · một con · hai con với con phải là lá · hai con với con phải không là lá</strong>. Hai trường hợp cuối đều thay bằng nút <strong>nhỏ nhất của cây con phải</strong>.</span></li>
+              <li><span>Ba cách duyệt đệ quy: <strong>NLR</strong> (gốc trước), <strong>LNR</strong> (gốc giữa, với BST ra dãy tăng dần), <strong>LRN</strong> (gốc sau, dùng để giải phóng cây). Thêm <strong>duyệt theo tầng</strong> bằng hàng đợi.</span></li>
+              <li><span>Tìm, chèn, xóa tốn <strong>O(h)</strong> với h là chiều cao: cây cân đối thì h ≈ log₂n, nhưng chèn dãy đã sắp xếp thì cây thành "que" và h = n − 1, tức <strong>O(n)</strong>.</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 02 Khái niệm ========== -->
+        <section id="khai-niem">
+          <h2 data-toc="Cây nhị phân là gì?"><span class="sec">02</span>Cây nhị phân là gì?</h2>
+          <p class="lead">Theo slide: <strong>Binary tree (cây nhị phân)</strong> là một cấu trúc dữ liệu dạng cây mà mỗi nút trong cây có <strong>tối đa hai nút con</strong>, được gọi là nút con trái và nút con phải. Mỗi nút trong cây có thể chứa một giá trị hoặc dữ liệu tùy ý.</p>
+          <p>Nếu danh sách liên kết (chương 09) là "mỗi node trỏ tới <strong>một</strong> node sau", thì cây nhị phân là "mỗi node trỏ tới <strong>hai</strong> node con". Vẫn là <code>malloc</code>, con trỏ và <code>NULL</code>, chỉ là rẽ được hai hướng.</p>
+
+          <h3 id="thuat-ngu">Các thuộc tính quan trọng</h3>
+          <p>Xét cây của Practice 1.1.3 (chèn lần lượt 50 25 75 10 33 56 89 4 11 40 52 61 82 95):</p>
+          <div class="stepper" data-stepper="bst" data-params="" data-array="50,25,75,10,33,56,89,4,11,40,52,61,82,95" data-ops="levelorder" data-title="Cây 1.1.3: bấm Bước tiếp để xem duyệt theo tầng"></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Thuật ngữ (slide)</th><th>Định nghĩa</th><th>Trong cây trên</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Nút gốc (root)</strong></td><td>Nút trên cùng của cây, không có nút cha</td><td class="mono">50</td></tr>
+                <tr><td><strong>Nút lá (leaf)</strong></td><td>Nút không có nút con, là nút cuối cùng của nhánh</td><td class="mono">4 11 40 52 61 82 95</td></tr>
+                <tr><td><strong>Nút con trái / phải</strong></td><td>Mỗi nút có tối đa hai con; trái hay phải tùy vị trí trong cây</td><td>25 là con trái, 75 là con phải của 50</td></tr>
+                <tr><td><strong>Đường đi (path)</strong></td><td>Chuỗi các nút nối liền nhau từ nút gốc đến nút lá</td><td class="mono">50 → 25 → 33 → 40</td></tr>
+                <tr><td><strong>Mức (level)</strong></td><td>Khoảng cách từ nút đến gốc. Gốc có level 0, các con tăng dần</td><td>level 2: <span class="mono">10 33 56 89</span></td></tr>
+                <tr><td>Chiều cao (height)</td><td>Level lớn nhất trong cây (bổ sung, không có trong slide)</td><td class="mono">3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Để ý nút <strong>33</strong>: nó chỉ có một con (40) nên <strong>không phải lá</strong>. Đây là chỗ hay nhầm khi làm Homework 3.</p>
+
+          <h4>Cây nhị phân ngoài đời</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">👪</span><h4>Cây tổ tiên</h4><p>Mỗi người có đúng hai đấng sinh thành: cha (trái) và mẹ (phải). Vẽ ngược lên trên là một cây nhị phân hoàn chỉnh: bạn ở level 0, ông bà ở level 2, có đúng 2² = 4 người.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🏆</span><h4>Nhánh đấu loại trực tiếp</h4><p>Trận chung kết là gốc, mỗi trận có hai "con" là hai trận bán kết dẫn tới nó. Các đội ở vòng đầu là lá. 16 đội cần 4 vòng, đúng bằng chiều cao log₂16.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">❓</span><h4>Trò chơi Có / Không</h4><p>Mỗi câu hỏi "Nó có biết bay không?" là một nút, trả lời "Có" rẽ trái, "Không" rẽ phải, lá là đáp án. Đây chính là <strong>cây quyết định (decision tree)</strong> trong học máy mà slide nhắc tới.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🧮</span><h4>Biểu thức toán học</h4><p><code>(3 + 4) * 5</code> được trình biên dịch lưu thành cây: gốc là <code>*</code>, con trái là cây <code>3 + 4</code>, con phải là 5. Đây là phần "phân tích cú pháp (parsing)" slide nhắc tới. Duyệt LRN cho ra <code>3 4 + 5 *</code>, đúng biểu thức hậu tố ở chương 06.</p></div>
+          </div>
+
+          <h3 id="ung-dung">Các loại cây nhị phân trong slide</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Loại cây</th><th>Ý chính (theo slide)</th><th>Gặp ở đâu</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Cây tìm kiếm nhị phân (BST)</strong></td><td>Các phần tử được sắp xếp theo thứ tự, cho phép tìm kiếm nhanh chóng và hiệu quả</td><td>Tìm kiếm, sắp xếp, thao tác dữ liệu tại các cây dữ liệu. <strong>Đây là loại cây cả chương này dùng.</strong></td></tr>
+                <tr><td>Cây AVL</td><td>BST tự cân bằng, chiều cao luôn cân đối</td><td>Ứng dụng cần thời gian truy cập đều và hiệu suất cao khi chèn, xóa, tìm</td></tr>
+                <tr><td>Cây đỏ–đen (Red-Black Tree)</td><td>Cây cân bằng khác, mỗi nút gán màu đỏ hoặc đen</td><td>Thích hợp khi cần thêm và xóa nhanh; bên trong <code>std::map</code> của C++, <code>TreeMap</code> của Java</td></tr>
+                <tr><td>Cây Huffman</td><td>Xây dựng theo tần suất ký tự, mã hóa độ dài thay đổi</td><td>Nén dữ liệu: ZIP, JPEG, MP3 đều có bước mã Huffman</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="khai-bao">Khai báo cây trong C (theo Practice 2)</h3>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">struct của slide</span></div>
+<pre data-lang="pseudo"><code>typedef struct NodeType {
+    int data;
+    struct NodeType* left, * right;   // con trái, con phải
+} TreeNode;
+
+typedef struct BinaryTreeType {
+    struct NodeType* root;            // cây được đại diện bởi nút gốc
+} BinaryTree;</code></pre>
+          </div>
+          <p>Giống <code>LinkedList</code> chỉ giữ <code>head</code>, <code>BinaryTree</code> chỉ giữ <code>root</code>. Cây rỗng khi <code>root == NULL</code>. Nút nào có <code>left == NULL</code> và <code>right == NULL</code> là lá.</p>
+          <div class="callout callout--warn"><span class="callout__label">Bẫy hay gặp</span><p>Viết <code>struct NodeType* left, right;</code> (thiếu dấu <code>*</code> trước <code>right</code>) thì <code>right</code> là <strong>một struct</strong> chứ không phải con trỏ, và trình biên dịch báo lỗi "uses undefined struct" vì struct đang khai báo dở. Slide viết đúng: <code>* left, * right</code>, mỗi biến một dấu <code>*</code>.</p></div>
+          <div class="callout callout--exam"><span class="callout__label">Hay ra thi</span><p>"Cây nhị phân có level k thì level đó tối đa bao nhiêu nút?" → <strong>2<sup>k</sup></strong>. "Cây cao h có tối đa bao nhiêu nút?" → 1 + 2 + … + 2<sup>h</sup> = <strong>2<sup>h+1</sup> − 1</strong>. Cây 1.1 của Homework 1 (15 nút, cao 3) đạt đúng tối đa: 2⁴ − 1 = 15.</p></div>
+        </section>
+
+        <!-- ========== 03 BST ========== -->
+        <section id="bst">
+          <h2 data-toc="Cây tìm kiếm nhị phân"><span class="sec">03</span>Cây tìm kiếm nhị phân (BST)</h2>
+          <p><strong>Luật BST</strong>: với mọi nút, mọi giá trị trong cây con <strong>trái</strong> đều <strong>nhỏ hơn</strong> nút đó, mọi giá trị trong cây con <strong>phải</strong> đều <strong>lớn hơn</strong>. Slide nói cây không có phần tử trùng nhau, nên khi chèn một số đã có, ta bỏ qua.</p>
+          <p>Practice 1 cho "dãy số là giá trị các nút của một cây nhị phân được nhập theo thứ tự": mỗi số được <strong>chèn theo luật BST</strong>, bắt đầu từ gốc. Chạy tay dãy 1.1.1 <code>4 6 2 3 5 1 7</code>:</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Chèn</th><th>Đường đi so sánh</th><th>Gắn vào</th></tr></thead>
+              <tbody>
+                <tr><td class="mono"><span class="hit">4</span></td><td>cây rỗng</td><td>gốc</td></tr>
+                <tr><td class="mono"><span class="hit">6</span></td><td>6 &gt; 4 → phải (trống)</td><td>con phải của 4</td></tr>
+                <tr><td class="mono"><span class="hit">2</span></td><td>2 &lt; 4 → trái (trống)</td><td>con trái của 4</td></tr>
+                <tr><td class="mono"><span class="hit">3</span></td><td>3 &lt; 4 → trái; 3 &gt; 2 → phải (trống)</td><td>con phải của 2</td></tr>
+                <tr><td class="mono"><span class="hit">5</span></td><td>5 &gt; 4 → phải; 5 &lt; 6 → trái (trống)</td><td>con trái của 6</td></tr>
+                <tr><td class="mono"><span class="hit">1</span></td><td>1 &lt; 4 → trái; 1 &lt; 2 → trái (trống)</td><td>con trái của 2</td></tr>
+                <tr><td class="mono"><span class="hit">7</span></td><td>7 &gt; 4 → phải; 7 &gt; 6 → phải (trống)</td><td>con phải của 6</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="stepper" data-stepper="bst" data-params="" data-array="4" data-editable="1" data-ops="insert 6, insert 2, insert 3, insert 5, insert 1, insert 7" data-title="Chạy tay: chèn dãy 1.1.1 vào BST (sửa ô mảng để đổi gốc ban đầu)"></div>
+          <p class="small">Ô "mảng" là dãy chèn sẵn (không hiện từng bước), ô "lệnh" là các thao tác chạy từng bước. Bấm "Mảng ngẫu nhiên" để thử cây khác.</p>
+
+          <h4>BST ngoài đời</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🔢</span><h4>Đoán số từ 1 đến 100</h4><p>Người chơi giỏi đoán 50, nghe "lớn hơn" thì đoán 75, "nhỏ hơn" thì 62… Mỗi câu trả lời là một lần rẽ trái/phải trên BST. Tối đa 7 lần là ra, vì cây cân đối 100 nút cao khoảng log₂100 ≈ 7.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📖</span><h4>Tra từ điển giấy</h4><p>Mở giữa cuốn, thấy chữ "M", từ cần tìm bắt đầu bằng "C" thì lật về nửa trước. Mỗi lần mở là bỏ đi một nửa, đúng tinh thần của BST và binary search (chương 02).</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗄️</span><h4>Chỉ mục cơ sở dữ liệu</h4><p>Khi bạn tìm sinh viên theo mã số trong một bảng triệu dòng, MySQL/PostgreSQL dùng <strong>B-tree</strong>, một họ hàng của BST mà mỗi nút có nhiều con, nên chỉ cần vài lần đọc đĩa.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗂️</span><h4>Bảng xếp hạng có thứ tự</h4><p>Game cần vừa thêm điểm mới liên tục, vừa in top theo thứ tự. Mảng thì chèn chậm, danh sách liên kết thì tìm chậm; cây cân bằng làm cả hai trong O(log n), và duyệt LNR là ra bảng đã sắp xếp.</p></div>
+          </div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Thứ tự chèn quyết định hình dạng</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Chèn cùng bộ số {1, 2, 3, 4, 5, 6, 7} theo hai thứ tự: (a) <code>4 2 6 1 3 5 7</code>; (b) <code>1 2 3 4 5 6 7</code>. Mỗi cây cao bao nhiêu? Tìm số 7 mất bao nhiêu lần so sánh?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) Cây cân đối hoàn toàn, <strong>cao 2</strong>; tìm 7: 4 → 6 → 7, <strong>3 lần</strong>. (b) Mỗi số mới đều lớn hơn mọi số cũ nên luôn rẽ phải: cây thành "que" lệch phải, <strong>cao 6</strong>; tìm 7 mất <strong>7 lần</strong>, chẳng khác gì linear search. Gõ <code>1,2,3,4,5,6,7</code> vào ô mảng của khung chạy tay ở trên để thấy hình que.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Luật BST</p>
+            <details><summary>Chỉ cần kiểm tra mỗi nút lớn hơn con trái và nhỏ hơn con phải là đủ BST chưa?</summary><div class="ans"><p>Chưa. Luật áp dụng cho <strong>cả cây con</strong>, không chỉ con trực tiếp. Ví dụ gốc 10, con trái 5, con phải của 5 là 12: mỗi cặp cha–con đều đúng, nhưng 12 nằm bên trái 10 nên cây <strong>không</strong> phải BST. Cách kiểm tra chắc chắn: duyệt LNR, dãy phải tăng dần nghiêm ngặt (hàm <code>isBST</code> trong lời giải Homework 2 làm đúng như vậy).</p></div></details>
+            <details><summary>Số trùng thì chèn vào đâu?</summary><div class="ans"><p>Slide nói cây "không có phần tử trùng nhau", nên code mẫu <strong>bỏ qua</strong> số đã có. Nếu đề khác cho phép trùng, phải thống nhất một quy ước (ví dụ "bằng thì sang phải") và dùng nó ở cả insert, search, delete.</p></div></details>
+            <details><summary>Cây 1.1 của Homework 1 (1 ở gốc, 2 và 3 là con) có phải BST không?</summary><div class="ans"><p>Không: 2 nằm bên trái 1 nhưng lại lớn hơn 1. Đó là cây nhị phân thường, nên Homework 2 phải tìm, chèn, xóa theo cách khác (xem lời giải).</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 04 Duyệt cây ========== -->
+        <section id="duyet">
+          <h2 data-toc="Duyệt cây"><span class="sec">04</span>Duyệt cây: in cây ra dãy số</h2>
+          <p>Practice 1.2 hỏi "chuyển cây thành dãy số theo cách máy tính in ra màn hình". Máy tính chỉ in được tuần tự, nên phải chọn một <strong>thứ tự duyệt</strong>. Ba cách đệ quy khác nhau ở <strong>chỗ in gốc</strong>:</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Cách duyệt</th><th>Thứ tự</th><th>Cây 1.1.1 in ra</th><th>Dùng để</th></tr></thead>
+              <tbody>
+                <tr><td><strong>NLR</strong> (preorder)</td><td>Gốc → trái → phải</td><td class="mono">4 2 1 3 6 5 7</td><td>Sao chép cây: chèn lại dãy này vào cây rỗng ra đúng cây cũ</td></tr>
+                <tr><td><strong>LNR</strong> (inorder)</td><td>Trái → gốc → phải</td><td class="mono">1 2 3 4 5 6 7</td><td>In BST theo thứ tự tăng dần, kiểm tra cây có phải BST</td></tr>
+                <tr><td><strong>LRN</strong> (postorder)</td><td>Trái → phải → gốc</td><td class="mono">1 3 2 5 7 6 4</td><td>Giải phóng cây (con trước cha), tính biểu thức</td></tr>
+                <tr><td>Theo tầng (level order)</td><td>Level 0, rồi level 1, …</td><td class="mono">4 2 6 1 3 5 7</td><td>In từng tầng, Homework 2.4 và 3.2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">ba cách duyệt đệ quy</span></div>
+<pre data-lang="pseudo"><code>void print(TreeNode* node) {        // NLR
+    if (node == NULL) return;       // điểm dừng: cây rỗng
+    printf("%d ", node-&gt;data);      // N: in gốc TRƯỚC
+    print(node-&gt;left);              // L
+    print(node-&gt;right);             // R
+}
+// LNR: chuyển dòng printf vào GIỮA hai lời gọi
+// LRN: chuyển dòng printf xuống SAU hai lời gọi</code></pre>
+          </div>
+          <p>Đây là đệ quy đúng 4 bước của chương 07: <strong>điểm dừng</strong> là <code>node == NULL</code>, <strong>bài toán con</strong> là cây con trái và cây con phải (nhỏ hơn cây ban đầu), mỗi nút được in đúng một lần nên tốn <strong>O(n)</strong>.</p>
+          <div class="stepper" data-stepper="bst" data-params="" data-array="4,6,2,3,5,1,7" data-editable="1" data-ops="preorder, inorder, postorder" data-title="Chạy tay: ba cách duyệt trên cây 1.1.1"></div>
+
+          <h4>Các cách duyệt ngoài đời</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">📑</span><h4>NLR: mục lục sách</h4><p>In tên chương trước, rồi tới các mục con bên trong. Lệnh <code>tree</code> trong terminal in thư mục cũng theo kiểu này.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🔤</span><h4>LNR: danh bạ A → Z</h4><p>Danh bạ lưu bằng BST theo tên, duyệt LNR là ra đúng thứ tự chữ cái mà không cần sắp xếp lại.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗑️</span><h4>LRN: xóa thư mục</h4><p>Muốn xóa một thư mục, hệ điều hành phải xóa hết file và thư mục con bên trong trước, rồi mới xóa thư mục cha. Tính dung lượng thư mục cũng vậy: cộng các con trước.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🏢</span><h4>Theo tầng: sơ đồ tổ chức</h4><p>Giám đốc, rồi các trưởng phòng, rồi nhân viên. Gợi ý "bạn của bạn" trên mạng xã hội cũng duyệt theo tầng (BFS) dùng hàng đợi của chương 06.</p></div>
+          </div>
+          <div class="callout callout--tip"><span class="callout__label">Mẹo thi</span><p>Duyệt bằng tay nhanh: vẽ một đường đi vòng quanh cây, bắt đầu bên trái gốc, ôm sát mọi nút. Nút được in khi đường đi qua <strong>bên trái</strong> nó (NLR), <strong>bên dưới</strong> nó (LNR) hoặc <strong>bên phải</strong> nó (LRN). Với BST, luôn tự kiểm tra: LNR phải ra dãy tăng dần.</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Dựng lại cây từ dãy NLR</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Máy in ra dãy NLR của một BST: <code>8 3 1 6 4 7 10 14 13</code>. Vẽ lại cây và cho biết dãy LRN.</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>Với BST, chèn lần lượt dãy NLR vào cây rỗng là ra đúng cây cũ, vì cha luôn được in trước con. Ta được cây 1.1.2: gốc 8; trái 3 (con 1 và 6, 6 có con 4 và 7); phải 10 (con phải 14, 14 có con trái 13). Dãy LRN: <strong><code>1 4 7 6 3 13 14 10 8</code></strong>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Duyệt cây</p>
+            <details><summary>Chỉ biết dãy LNR có dựng lại được cây không?</summary><div class="ans"><p>Không. Mọi BST chứa cùng bộ số đều có cùng dãy LNR (dãy tăng dần), nên LNR không cho biết hình dạng. Cần NLR (hoặc LRN) để dựng lại BST, còn với cây thường thì cần <strong>hai</strong> dãy, ví dụ NLR + LNR.</p></div></details>
+            <details><summary>Duyệt đệ quy có bị tràn stack không?</summary><div class="ans"><p>Độ sâu đệ quy bằng chiều cao cây. Cây cân đối 1 triệu nút chỉ cao khoảng 20, không sao. Nhưng cây "que" 1 triệu nút sâu 1 triệu tầng sẽ tràn call stack (stack overflow, chương 07). Bài thi chỉ có vài chục nút nên đệ quy là an toàn.</p></div></details>
+            <details><summary>Duyệt theo tầng có viết đệ quy được không?</summary><div class="ans"><p>Được nhưng kém: gọi "in level k" cho từng k từ 0 tới chiều cao, mỗi lần đi lại từ gốc, tốn O(n·h). Cách chuẩn là <strong>hàng đợi</strong>: lấy nút ra, in, đưa hai con vào cuối hàng. Mỗi nút vào và ra một lần, O(n). Lời giải Homework 1 có cả hai cách (<code>printLevels</code> và <code>printLevelK</code>).</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 05 Thao tác ========== -->
+        <section id="thao-tac">
+          <h2 data-toc="Tìm, chèn, xóa trên BST"><span class="sec">05</span>Tìm, chèn và xóa trên BST</h2>
+
+          <h3 id="tim-kiem">Tìm kiếm (Practice 3)</h3>
+          <p>Slide yêu cầu hàm <code>TreeNode* search(TreeNode* node, int val)</code> trả về <strong>địa chỉ</strong> của nút cần tìm hoặc <strong>NULL</strong> nếu không tìm thấy. Mỗi bước so sánh <code>val</code> với nút hiện tại:</p>
+          <ol>
+            <li>Nút rỗng (<code>NULL</code>): không tìm thấy, trả về NULL.</li>
+            <li><code>val == node-&gt;data</code>: tìm thấy, trả về <code>node</code>.</li>
+            <li><code>val &lt; node-&gt;data</code>: tìm tiếp ở cây con trái; ngược lại tìm ở cây con phải.</li>
+          </ol>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">search — đệ quy</span></div>
+<pre data-lang="pseudo"><code>TreeNode* search(TreeNode* node, int val) {
+    if (node == NULL) return NULL;
+    if (val == node-&gt;data) return node;
+    if (val &lt; node-&gt;data) return search(node-&gt;left, val);
+    return search(node-&gt;right, val);
+}</code></pre>
+          </div>
+
+          <h3 id="chen">Chèn (Practice 2)</h3>
+          <p>Giống tìm kiếm, nhưng khi gặp chỗ trống (<code>NULL</code>) thì gắn nút mới vào đó. Nút mới <strong>luôn là lá</strong>; cây cũ không bị xáo trộn. Khi cây rỗng, nút mới thành gốc: phải đổi <code>tree-&gt;root</code>, đó là lý do <code>insert</code> nhận <code>BinaryTree*</code>.</p>
+
+          <h3 id="xoa">Xóa: 5 trường hợp (Practice 4)</h3>
+          <p>Slide cho khung hàm <code>void delete(BinaryTree* tree, int val)</code> với hai con trỏ: <code>curr</code> (nút đang xét) và <code>prev</code> (cha của <code>curr</code>). Đi xuống như tìm kiếm, luôn nhớ cha để sửa liên kết. Khi <code>curr-&gt;data == val</code>:</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Trường hợp (slide)</th><th>Cách xử lý</th><th>Ví dụ trên cây 1.1.3</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Case 1</strong>: không tìm thấy</td><td><code>curr</code> đi tới NULL → không làm gì</td><td>xóa 35</td></tr>
+                <tr><td><strong>Case 2</strong>: lá (no child)</td><td>Cho con trỏ của cha (<code>prev-&gt;left</code> hoặc <code>prev-&gt;right</code>) = NULL, rồi <code>free(curr)</code></td><td>xóa 61</td></tr>
+                <tr><td><strong>Case 3</strong>: một con (one child)</td><td>Cho cha trỏ thẳng tới con duy nhất của <code>curr</code> ("ông nối với cháu"), rồi <code>free(curr)</code></td><td>xóa 33 → 25 nối với 40</td></tr>
+                <tr><td><strong>Case 4</strong>: hai con, con phải là lá</td><td>Chép <code>curr-&gt;right-&gt;data</code> lên <code>curr</code>, cho <code>curr-&gt;right = NULL</code>, free lá đó</td><td>xóa 89 → 89 thành 95</td></tr>
+                <tr><td><strong>Case 5</strong>: hai con, <code>curr-&gt;right</code> không phải lá</td><td>Tìm nút <strong>nhỏ nhất của cây con phải</strong> (sang phải 1 lần, rồi đi trái tới cùng), chép giá trị lên <code>curr</code>, gỡ nút đó (nối cha nó với con phải của nó)</td><td>xóa 75 → 75 thành 82</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Vì sao lấy nút nhỏ nhất bên phải? Nó lớn hơn mọi nút bên trái và nhỏ hơn mọi nút còn lại bên phải, nên đặt vào chỗ <code>curr</code> vẫn đúng luật BST. Nút đó không có con trái (nếu có thì đã có nút nhỏ hơn), nên gỡ nó chỉ là case 2 hoặc case 3. Case 4 thật ra là trường hợp riêng của case 5: khi con phải là lá thì chính nó là nút nhỏ nhất bên phải.</p>
+          <div class="callout callout--info"><span class="callout__label">Thứ tự thử của slide</span><p>Slide bảo thử xóa các giá trị của Practice 3 <strong>theo thứ tự ngược 3.5 → 3.1</strong> (35, 61, 33, 89, 75) trên cây 1.1.3. Thứ tự này được chọn khéo: lần lượt rơi đúng vào case 1, 2, 3, 4, 5. Khung chạy tay dưới đây làm đúng chuỗi đó.</p></div>
+
+          <h3 id="chay-tay">Chạy tay tương tác</h3>
+          <div class="stepper" data-stepper="bst" data-params="" data-array="50,25,75,10,33,56,89,4,11,40,52,61,82,95" data-editable="1" data-ops="search 61, search 35, delete 35, delete 61, delete 33, delete 89, delete 75, insert 35, inorder" data-title="Chạy tay: search, delete 5 trường hợp và insert trên cây 1.1.3"></div>
+          <p class="small">Lệnh nhận: <code>insert x</code>, <code>search x</code>, <code>delete x</code>, <code>preorder</code> (NLR), <code>inorder</code> (LNR), <code>postorder</code> (LRN), <code>levelorder</code>, cách nhau bằng dấu phẩy. Nút viền tím là <code>curr</code>, nút hồng là nút sắp bị xóa, nút vàng là nút thay thế, nút xanh là kết quả.</p>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Xóa gốc</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Trên cây 1.1.3 ban đầu, xóa gốc 50. Thuộc trường hợp nào? Gốc mới là gì? Có cần đổi <code>tree-&gt;root</code> không?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>50 có hai con, con phải 75 không phải lá → <strong>case 5</strong>. Nút nhỏ nhất bên phải: 75 → 56 → 52 (52 không có con trái). Chép 52 lên gốc, gỡ nút 52 cũ (56-&gt;left = NULL). Gốc mới mang giá trị <strong>52</strong>, nhưng vẫn là <strong>cùng một nút</strong> nên <code>tree-&gt;root</code> <strong>không</strong> đổi. Chỉ case 2 và 3 khi xóa gốc (<code>prev == NULL</code>) mới phải gán lại <code>tree-&gt;root</code>. Gõ <code>delete 50</code> vào khung chạy tay để kiểm tra.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Tìm, chèn, xóa</p>
+            <details><summary>Dùng nút lớn nhất của cây con trái thay cho nhỏ nhất bên phải được không?</summary><div class="ans"><p>Được, cũng giữ đúng luật BST, nhưng cây sau khi xóa sẽ khác và output không khớp đáp án. Slide gợi ý xét <code>curr-&gt;right</code> (case 4, 5) nên lời giải theo hướng <strong>cây con phải</strong>. Đi thi nên làm đúng hướng đề gợi ý.</p></div></details>
+            <details><summary>Xóa nút có hai con thì case 4 và case 5 có cần viết riêng không?</summary><div class="ans"><p>Không bắt buộc: code case 5 chạy đúng cả cho case 4. Slide tách ra để bạn hiểu từng bước, và lời giải Practice 4 viết riêng theo khung slide. Homework 2 thì dùng một hàm đệ quy gộp chung.</p></div></details>
+            <details><summary>Xóa xong quên <code>free</code> thì sao?</summary><div class="ans"><p>Chương trình vẫn chạy đúng nhưng bị rò rỉ bộ nhớ (memory leak) như chương 09. Ở case 4 và 5, nút bị <code>free</code> là nút thay thế, <strong>không phải</strong> <code>curr</code> (vì <code>curr</code> chỉ bị chép đè giá trị).</p></div></details>
+            <details><summary>Trường hợp xóa gốc khi gốc là lá hoặc chỉ có một con?</summary><div class="ans"><p>Khi đó <code>prev == NULL</code>, không có cha để sửa. Phải gán thẳng <code>tree-&gt;root = NULL</code> (case 2) hoặc <code>tree-&gt;root = con duy nhất</code> (case 3). Quên trường hợp này là lỗi hay gặp nhất của Practice 4: truy cập <code>prev-&gt;left</code> khi <code>prev == NULL</code> làm chương trình crash.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 06 Độ phức tạp ========== -->
+        <section id="do-phuc-tap">
+          <h2 data-toc="Độ phức tạp"><span class="sec">06</span>Độ phức tạp</h2>
+          <p>Đếm bước như chương 03: một bước là một lần so sánh <code>val</code> với một nút rồi đi xuống một tầng. Tìm, chèn, xóa đều đi từ gốc xuống <strong>nhiều nhất h + 1 nút</strong>, với h là chiều cao.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Thao tác</th><th>Cây cân đối (h ≈ log₂n)</th><th>Cây lệch thành "que" (h = n − 1)</th></tr></thead>
+              <tbody>
+                <tr><td>Search</td><td><strong>O(log n)</strong></td><td>O(n)</td></tr>
+                <tr><td>Insert</td><td><strong>O(log n)</strong></td><td>O(n)</td></tr>
+                <tr><td>Delete (kể cả tìm nút thay thế)</td><td><strong>O(log n)</strong></td><td>O(n)</td></tr>
+                <tr><td>Duyệt NLR / LNR / LRN / theo tầng</td><td colspan="2">O(n): mỗi nút đúng một lần</td></tr>
+                <tr><td>Dựng cây từ n số</td><td>O(n log n)</td><td>O(n²), ví dụ chèn dãy đã sắp xếp</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Ví dụ đếm bước:</strong> cây 1.1.3 có 14 nút, cao 3, nên tìm bất kỳ giá trị nào tốn tối đa <strong>4</strong> lần so sánh (thử <code>search 95</code>). Linear search trên mảng 14 phần tử tốn tới 14 lần. Với 1 triệu nút cân đối: khoảng 20 lần so với 1 triệu lần.</p>
+          <p><strong>Bộ nhớ:</strong> n nút, mỗi nút có <code>data</code> và hai con trỏ: O(n). Đệ quy dùng thêm O(h) trên call stack.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Cấu trúc</th><th>Tìm</th><th>Chèn</th><th>Xóa</th><th>In theo thứ tự</th></tr></thead>
+              <tbody>
+                <tr><td>Mảng có thứ tự (chương 02)</td><td>O(log n)</td><td>O(n) (dời phần tử)</td><td>O(n)</td><td>O(n)</td></tr>
+                <tr><td>Danh sách liên kết (chương 09)</td><td>O(n)</td><td>O(1) ở đầu</td><td>O(n) (phải tìm trước)</td><td>O(n log n) nếu phải sắp xếp</td></tr>
+                <tr><td><strong>BST cân đối</strong></td><td><strong>O(log n)</strong></td><td><strong>O(log n)</strong></td><td><strong>O(log n)</strong></td><td>O(n) (LNR)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout--exam"><span class="callout__label">Hay ra thi</span><p>"Vì sao tìm kiếm trên BST là O(log n) nhưng có lúc là O(n)?" → Vì độ phức tạp là O(h). BST chỉ đạt log n khi cân đối; chèn dãy đã sắp xếp làm cây thành danh sách liên kết. Cây <strong>AVL và đỏ–đen</strong> trong slide sinh ra để tự cân bằng, giữ h luôn khoảng log n.</p></div>
+        </section>
+
+        <!-- ========== 07 Bẫy ========== -->
+        <section id="bay">
+          <h2 data-toc="Bẫy hay gặp"><span class="sec">07</span>Bẫy hay gặp khi thi</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lỗi</th><th>Hậu quả</th><th>Cách đúng</th></tr></thead>
+              <tbody>
+                <tr><td>Đọc <code>node-&gt;data</code> trước khi kiểm tra <code>node == NULL</code></td><td>Crash khi cây rỗng hoặc đi tới cuối nhánh</td><td>Dòng đầu mọi hàm đệ quy: <code>if (node == NULL) return …;</code></td></tr>
+                <tr><td>Viết <code>void insert(TreeNode* root, int x)</code> rồi gán <code>root = makeNode(x)</code></td><td>Cây ở <code>main</code> vẫn rỗng (chỉ đổi bản sao con trỏ)</td><td>Nhận <code>BinaryTree*</code> như slide, hoặc trả về gốc mới: <code>root = insertRec(root, x)</code></td></tr>
+                <tr><td>Xóa nút nhưng không biết nó là con trái hay con phải của cha</td><td>Nối nhầm phía, mất nửa cây</td><td>So <code>prev-&gt;left == curr</code> để biết phía nào</td></tr>
+                <tr><td>Xóa gốc mà dùng <code>prev-&gt;…</code></td><td>Crash vì <code>prev == NULL</code></td><td>Xử lý riêng: sửa <code>tree-&gt;root</code></td></tr>
+                <tr><td>Case 5: gỡ nút thay thế nhưng bỏ quên con phải của nó</td><td>Mất cả nhánh con phải của nút thay thế</td><td>Nối cha của nút thay thế với <code>s-&gt;right</code></td></tr>
+                <tr><td>Giải phóng cây theo NLR (free cha trước rồi mới đọc <code>node-&gt;left</code>)</td><td>Đọc vùng nhớ đã free, hành vi không xác định</td><td>Free theo LRN: hai con trước, cha sau</td></tr>
+                <tr><td>Coi nút có một con là lá</td><td>Sai Homework 3.1 (nhánh ngắn nhất), đếm lá sai</td><td>Lá: <code>left == NULL &amp;&amp; right == NULL</code></td></tr>
+                <tr><td>Đếm level bắt đầu từ 1</td><td>Sai "level 3 gồm những nút nào"</td><td>Theo slide, gốc ở level 0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 08 Bài thực hành ========== -->
+        <section id="bai-tap-lop">
+          <h2 data-toc="Bài thực hành"><span class="sec">08</span>Bài thực hành (Practice)</h2>
+          <p>Đề giữ nguyên theo slide. Lời giải đã biên dịch bằng Visual Studio (MSVC, <code>/W4</code>) và chạy đúng.</p>
+
+          <!-- Practice 1 -->
+          <div class="exercise" id="bt-lop-1">
+            <div class="exercise__head"><span class="exercise__tag">Practice 1</span><h3 class="exercise__title" id="bt1" data-toc="Practice 1 · vẽ cây">Vẽ cây từ dãy số và in ra dãy</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p><strong>1.1</strong> Mỗi câu dưới đây chứa dãy số là giá trị các nút của một cây nhị phân được nhập theo thứ tự. Hãy vẽ cây nhị phân (trên trang draw.io) và cho biết kết quả máy tính xuất ra tương ứng.</p>
+              <ul>
+                <li><strong>1.1.1</strong> <code>4 6 2 3 5 1 7</code></li>
+                <li><strong>1.1.2</strong> <code>8 10 3 6 14 1 7 13 4</code></li>
+                <li><strong>1.1.3</strong> <code>50 25 75 10 33 56 89 4 11 40 52 61 82 95</code></li>
+              </ul>
+              <p><strong>1.2</strong> Hãy chuyển các cây nhị phân ở 1.1 thành dạng dãy số theo cách máy tính in ra màn hình.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>"Nhập theo thứ tự" nghĩa là chèn lần lượt từng số theo luật BST (bảng chạy tay 1.1.1 ở mục 03). Với 1.2, máy in theo một cách duyệt: hàm <code>print</code> của Practice 2 quyết định cách nào. Làm cả ba NLR, LNR, LRN để chắc chắn.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <p><strong>Cây 1.1.2</strong> (cây 1.1.1 ở mục 03, cây 1.1.3 ở mục 02 và 05):</p>
+                <div class="stepper" data-stepper="bst" data-params="" data-array="8,10,3,6,14,1,7,13,4" data-ops="preorder" data-title="Cây 1.1.2"></div>
+                <div class="tbl-wrap">
+                  <table class="tbl">
+                    <thead><tr><th>Cây</th><th>NLR (hàm <code>print</code> của lời giải)</th><th>LNR</th><th>LRN</th></tr></thead>
+                    <tbody>
+                      <tr><td>1.1.1</td><td class="mono">4 2 1 3 6 5 7</td><td class="mono">1 2 3 4 5 6 7</td><td class="mono">1 3 2 5 7 6 4</td></tr>
+                      <tr><td>1.1.2</td><td class="mono">8 3 1 6 4 7 10 14 13</td><td class="mono">1 3 4 6 7 8 10 13 14</td><td class="mono">1 4 7 6 3 13 14 10 8</td></tr>
+                      <tr><td>1.1.3</td><td class="mono">50 25 10 4 11 33 40 75 56 52 61 89 82 95</td><td class="mono">4 10 11 25 33 40 50 52 56 61 75 82 89 95</td><td class="mono">4 11 10 40 33 25 52 61 56 82 95 89 75 50</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Ba dãy này được chương trình Practice 2 in ra và đã kiểm tra bằng tay. Cây 1.1.3 theo tầng: <code>50 | 25 75 | 10 33 56 89 | 4 11 40 52 61 82 95</code>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Practice 1</p>
+            <details><summary>Đề không nói BST, sao lại chèn theo luật BST?</summary><div class="ans"><p>Một dãy số "nhập theo thứ tự" chỉ xác định được duy nhất một cây khi có luật chèn, và hàm <code>insert</code> của Practice 2 chèn theo luật BST. Ba dãy của slide cũng được chọn để ra cây đẹp theo luật này (1.1.1 và 1.1.3 ra cây gần như đầy đủ). Nếu lớp bạn chèn theo kiểu "lấp từng tầng từ trái sang phải", cây 1.1.1 sẽ là gốc 4, tầng 1 là 6 2, tầng 2 là 3 5 1 7; hãy hỏi trợ giảng để chắc.</p></div></details>
+            <details><summary>"Kết quả máy tính xuất ra" là dãy nào trong ba dãy?</summary><div class="ans"><p>Slide không chỉ định, vì nó phụ thuộc vào hàm <code>print</code> bạn tự viết ở Practice 2. Lời giải chọn NLR (in gốc trước) vì đó là cách viết <code>print</code> tự nhiên nhất. Một số bạn hiểu là "dạng mảng": nút ở chỉ số i có con ở 2i+1 và 2i+2. Cây 1.1.1 theo dạng này là <code>4 2 6 1 3 5 7</code>, trùng với duyệt theo tầng vì cây đầy đủ.</p></div></details>
+            <details><summary>Vẽ trên draw.io có mẹo gì?</summary><div class="ans"><p>Dùng hình tròn cho nút và mũi tên từ cha xuống con. Con trái lệch trái, con phải lệch phải, kể cả khi chỉ có một con: nút 33 chỉ có con phải 40, phải vẽ 40 lệch sang phải, vì trái/phải là thông tin của cây.</p></div></details>
+          </div>
+
+          <!-- Practice 2 -->
+          <div class="exercise" id="bt-lop-2">
+            <div class="exercise__head"><span class="exercise__tag">Practice 2</span><h3 class="exercise__title" id="bt2" data-toc="Practice 2 · hoàn thiện code">Hoàn thiện chương trình cây nhị phân</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cho chương trình còn thiếu (khung của slide) có chức năng tạo một cây nhị phân và xuất cây nhị phân ra màn hình dưới dạng dãy số. Trong đó:</p>
+              <ul>
+                <li>Cấu trúc <code>TreeNode</code> thể hiện một nút của cây.</li>
+                <li>Cấu trúc <code>BinaryTree</code> lưu trữ cây nhị phân với đại diện là con trỏ kiểu TreeNode tên là <code>root</code>.</li>
+                <li>Hàm <code>makeNode</code> tạo một nút từ phần vùng nhớ được máy tính cấp phát.</li>
+                <li>Hàm <code>print</code> in cây nhị phân ra màn hình.</li>
+                <li>Hàm <code>init</code> khởi tạo nút đầu tiên của cây.</li>
+                <li>Hàm <code>insert</code> chèn nút có giá trị <code>data</code> vào cây.</li>
+              </ul>
+              <p>Hãy bổ sung các câu lệnh còn thiếu để được chương trình hoàn thiện và dùng các ví dụ ở Practice 1 để kiểm tra kết quả.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p><code>init</code>: cây mới chưa có nút nào nên <code>tree-&gt;root = NULL</code>. <code>insert</code>: nếu gốc rỗng thì nút mới thành gốc; nếu không, dùng <code>curr</code> đi xuống, gặp con trống phía cần rẽ thì gắn vào. <code>print</code>: đệ quy 3 dòng ở mục 04.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bt_practice2.c</span></div>
+<pre data-lang="c" data-src="bt_practice2.c"></pre></div>
+                <div class="output">Cay 1.1.1
+  NLR (print): 4 2 1 3 6 5 7
+  LNR        : 1 2 3 4 5 6 7
+  LRN        : 1 3 2 5 7 6 4
+Cay 1.1.2
+  NLR (print): 8 3 1 6 4 7 10 14 13
+  LNR        : 1 3 4 6 7 8 10 13 14
+  LRN        : 1 4 7 6 3 13 14 10 8
+Cay 1.1.3
+  NLR (print): 50 25 10 4 11 33 40 75 56 52 61 89 82 95
+  LNR        : 4 10 11 25 33 40 50 52 56 61 75 82 89 95
+  LRN        : 4 11 10 40 33 25 52 61 56 82 95 89 75 50</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Practice 2</p>
+            <details><summary>Slide ghi "init khởi tạo nút đầu tiên của cây" mà lời giải lại gán NULL?</summary><div class="ans"><p><code>init</code> chỉ nhận <code>BinaryTree*</code>, không nhận giá trị nào, nên nó không thể tạo nút có dữ liệu. Ý của slide là khởi tạo con trỏ <code>root</code> (nút đầu tiên) về trạng thái hợp lệ: NULL. Nút đầu tiên thật sự được tạo ở lần <code>insert</code> đầu tiên. Không gọi <code>init</code> thì <code>tree.root</code> chứa rác và <code>insert</code> sẽ crash.</p></div></details>
+            <details><summary>Vì sao <code>insert</code> dùng vòng lặp chứ không đệ quy?</summary><div class="ans"><p>Khung slide là <code>void insert(BinaryTree* tree, int data)</code>, không trả về gì, nên dùng vòng lặp với <code>curr</code> là tự nhiên nhất. Bản đệ quy <code>TreeNode* insertRec(TreeNode* node, int data)</code> trả về gốc mới có trong bài Tự luyện; cả hai đều đúng.</p></div></details>
+            <details><summary><code>main</code> của slide chỉ gọi <code>print(tree.root)</code>, có cần giải phóng cây không?</summary><div class="ans"><p>Chương trình kết thúc thì hệ điều hành tự thu hồi bộ nhớ, nên không sai. Nhưng code mẫu của website luôn có hàm giải phóng, nên lời giải thêm <code>freeTree</code> duyệt LRN. Đây là thói quen tốt cho bài thi có chấm rò rỉ bộ nhớ.</p></div></details>
+          </div>
+
+          <!-- Practice 3 -->
+          <div class="exercise" id="bt-lop-3">
+            <div class="exercise__head"><span class="exercise__tag">Practice 3</span><h3 class="exercise__title" id="bt3" data-toc="Practice 3 · search">Tìm kiếm một giá trị</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Lấy chương trình ở Practice 2, bổ sung vào hàm <code>TreeNode* search(TreeNode* node, int val) {...}</code> với chức năng tìm kiếm một giá trị (val) trong cây nhị phân. Hàm trả về <strong>địa chỉ</strong> của nút cần tìm trong cây hoặc "<strong>NULL</strong>" nếu không tìm thấy. Dùng ví dụ cây nhị phân ở câu 1.1.3, hãy cho biết kết quả của chương trình ứng với mỗi val dưới đây:</p>
+              <p><strong>3.1</strong> val = 75 &nbsp; <strong>3.2</strong> val = 89 &nbsp; <strong>3.3</strong> val = 33 &nbsp; <strong>3.4</strong> val = 61 &nbsp; <strong>3.5</strong> val = 35</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Dùng đệ quy ở mục 05. Để "cho biết kết quả" rõ ràng, in thêm dữ liệu và hai con của nút tìm được, vì địa chỉ là con số thay đổi mỗi lần chạy.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bt_practice3.c</span></div>
+<pre data-lang="c" data-src="bt_practice3.c"></pre></div>
+                <div class="output">3.1 val = 75: tim thay tai dia chi 0000026B7C726330 | data = 75, con trai = 56, con phai = 89
+3.2 val = 89: tim thay tai dia chi 0000026B7C728F90 | data = 89, con trai = 82, con phai = 95
+3.3 val = 33: tim thay tai dia chi 0000026B7C728F30 | data = 33, con trai = NULL, con phai = 40
+3.4 val = 61: tim thay tai dia chi 0000026B7C728C50 | data = 61, con trai = NULL, con phai = NULL
+3.5 val = 35: khong tim thay -&gt; search tra ve NULL</div>
+                <p class="small">Địa chỉ khác nhau mỗi lần chạy. Số lần so sánh: 75 mất 2, 89 mất 3, 33 mất 3, 61 mất 4, còn 35 đi 50 → 25 → 33 → 40 rồi gặp NULL (4 lần).</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Practice 3</p>
+            <details><summary>In địa chỉ bằng <code>%d</code> được không?</summary><div class="ans"><p>Không nên: trên máy 64-bit con trỏ dài 8 byte, còn <code>int</code> 4 byte, <code>%d</code> in sai và Visual Studio cảnh báo. Dùng <code>%p</code> với <code>(void*)p</code>.</p></div></details>
+            <details><summary>Hàm <code>search</code> của tôi không có <code>return</code> ở nhánh đệ quy mà vẫn chạy đúng?</summary><div class="ans"><p>Viết <code>search(node-&gt;left, val);</code> mà quên <code>return</code> thì kết quả tìm được bị bỏ đi, và hàm trả về giá trị rác. Đôi khi "chạy đúng" chỉ do may mắn thanh ghi còn giữ giá trị. MSVC báo cảnh báo C4715 "not all control paths return a value"; hãy coi cảnh báo này là lỗi.</p></div></details>
+            <details><summary>Cây không phải BST thì tìm thế nào?</summary><div class="ans"><p>Không biết nên rẽ trái hay phải, nên phải tìm <strong>cả hai</strong> phía: thử gốc, tìm bên trái, nếu không thấy thì tìm bên phải. Tốn O(n). Đó là hàm <code>findAny</code> trong lời giải Homework 2.</p></div></details>
+          </div>
+
+          <!-- Practice 4 -->
+          <div class="exercise" id="bt-lop-4">
+            <div class="exercise__head"><span class="exercise__tag">Practice 4</span><h3 class="exercise__title" id="bt4" data-toc="Practice 4 · delete 5 trường hợp">Xóa một giá trị: 5 trường hợp</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Lấy chương trình ở Practice 3, bổ sung vào hàm <code>void delete(BinaryTree* tree, int val) {...}</code> với chức năng tìm và xóa một giá trị (val) khỏi cây nhị phân (không có phần tử trùng nhau). Hàm thực hiện cả 5 trường hợp khả dĩ sau:</p>
+              <ul>
+                <li><strong>4.1</strong> Không tìm thấy val.</li>
+                <li><strong>4.2</strong> val nằm tại nút không có nút con (no child/leaf).</li>
+                <li><strong>4.3</strong> val có 01 nút con là leaf (one child).</li>
+                <li><strong>4.4</strong> val có 02 nút con đều là leaf (leafs).</li>
+                <li><strong>4.5</strong> val không nằm ở level cuối của cây nhị phân (curr-&gt;right is not a leaf).</li>
+              </ul>
+              <p>Thử kết quả với <strong>từng</strong> câu ở Practice 3 theo thứ tự ngược lại (từ 3.5 → 3.1) cho cây nhị phân 1.1.3.</p>
+              <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">khung của slide</span></div>
+<pre data-lang="pseudo"><code>void delete(BinaryTree* tree, int val) {
+    //search the val
+    //...
+    TreeNode* curr = tree-&gt;root; //current node
+    TreeNode* prev = NULL;       //previous node
+    while (1) {
+        if //(...)...     // case 1: not found
+        if (curr-&gt;data == val){
+            // delete the curr node
+            // case 2: no child / leaf
+            // case 3: one child
+            // case 4: 2 children (leafs)
+            // case 5: curr-&gt;right is not a leaf
+        }
+    }
+}</code></pre></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Case 1: <code>curr == NULL</code> thì thoát. Nếu chưa bằng val: <code>prev = curr</code> rồi cho <code>curr</code> rẽ trái/phải. Khi tìm thấy, phân loại theo số con và theo <code>curr-&gt;right</code> có phải lá không (bảng ở mục 05). Bấm "Bước tiếp" trong khung chạy tay của mục 05 để xem từng phép gán.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bt_practice4.c</span></div>
+<pre data-lang="c" data-src="bt_practice4.c"></pre></div>
+                <div class="output">delete(35)
+  case 1: khong tim thay 35
+  NLR: 50 25 10 4 11 33 40 75 56 52 61 89 82 95
+  LNR: 4 10 11 25 33 40 50 52 56 61 75 82 89 95
+delete(61)
+  case 2: 61 la nut la -&gt; cat khoi cha
+  NLR: 50 25 10 4 11 33 40 75 56 52 89 82 95
+  LNR: 4 10 11 25 33 40 50 52 56 75 82 89 95
+delete(33)
+  case 3: 33 co 1 con (40) -&gt; noi cha voi con
+  NLR: 50 25 10 4 11 40 75 56 52 89 82 95
+  LNR: 4 10 11 25 40 50 52 56 75 82 89 95
+delete(89)
+  case 4: 89 co 2 con, con phai 95 la la -&gt; chep 95 len, xoa la
+  NLR: 50 25 10 4 11 40 75 56 52 95 82
+  LNR: 4 10 11 25 40 50 52 56 75 82 95
+delete(75)
+  case 5: 75 co 2 con, con phai khong la la -&gt; thay bang 82 (nho nhat ben phai)
+  NLR: 50 25 10 4 11 40 82 56 52 95
+  LNR: 4 10 11 25 40 50 52 56 82 95</div>
+                <p class="small">Sau mỗi lần xóa, dòng LNR vẫn tăng dần: cây vẫn đúng luật BST. Cây cuối cùng: gốc 50; trái 25 (con 10 và 40, 10 có con 4 và 11); phải 82 (con trái 56 có con 52, con phải 95).</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Practice 4</p>
+            <details><summary>Đặt tên hàm là <code>delete</code> có bị lỗi không?</summary><div class="ans"><p>Trong C thì không, <code>delete</code> là tên hợp lệ. Nhưng <code>delete</code> là <strong>từ khóa của C++</strong>: nếu bạn lưu file đuôi <code>.cpp</code> (mặc định của Visual Studio), trình biên dịch báo lỗi cú pháp. Lưu file đuôi <code>.c</code>, giống lưu ý ở chương 09.</p></div></details>
+            <details><summary>Câu 4.4 slide ghi "02 nút con đều là leaf", nếu chỉ con phải là lá mà con trái có con thì sao?</summary><div class="ans"><p>Lời giải xếp vào case 4 khi <strong>con phải là lá</strong> (con trái thế nào cũng được), vì chỉ con phải quyết định nút thay thế. Như vậy mọi nút hai con đều rơi vào đúng một trong hai case 4 hoặc 5, khớp với chú thích "case 5: curr-&gt;right is not a leaf" của slide.</p></div></details>
+            <details><summary>Câu 4.5 nói "không nằm ở level cuối", có phải chỉ cần nút ở level thấp là case 5?</summary><div class="ans"><p>Không hẳn. Tiêu chí chính xác là dòng chú thích trong code slide: <code>curr-&gt;right</code> không phải lá. Ví dụ xóa 75 ở cây ban đầu: 75 có con phải 89 (89 có con) → case 5. Lời giải dùng đúng tiêu chí này.</p></div></details>
+            <details><summary>Sao phải thử theo thứ tự ngược 3.5 → 3.1?</summary><div class="ans"><p>Vì nếu xóa 75 trước, cây đổi hình và các giá trị sau không còn rơi đúng vào các case mong muốn. Thứ tự 35, 61, 33, 89, 75 cho lần lượt case 1 → 5, kiểm tra đủ mọi nhánh code.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 09 Bài về nhà ========== -->
+        <section id="bai-tap-nha">
+          <h2 data-toc="Bài về nhà"><span class="sec">09</span>Bài về nhà (Homework)</h2>
+          <p>Bốn cây của Homework 1, dùng xuyên suốt cả ba bài:</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Cây</th><th>Mô tả (theo hình của slide)</th><th>BST?</th></tr></thead>
+              <tbody>
+                <tr><td>1.1</td><td>Cây đầy đủ 15 nút: 1 ở gốc, con của nút k là 2k và 2k + 1 (level 3 là 8 … 15)</td><td>Không</td></tr>
+                <tr><td>1.2</td><td>50 (17, 76); 17 (9, 23); 9 có con phải 14; 14 có con trái 12; 23 có con trái 19; 76 có con trái 54; 54 có con phải 72; 72 có con trái 67</td><td>Có</td></tr>
+                <tr><td>1.3</td><td>15 (11, 26); 11 (8, 12); 8 (6, 9); 12 có con phải 14; 26 (20, 30); 30 có con phải 35</td><td>Có</td></tr>
+                <tr><td>1.4</td><td>3 (1, 10); 1 (13, 5); 5 có con trái 6; 10 (11, 16); 16 (15, 2); 15 (9, 4)</td><td>Không</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- HW1 -->
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 1</span><h3 class="exercise__title" id="hw-1" data-toc="Homework 1 · mã hóa cây">Mã hóa và xuất cây</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Mã hoá các cây nhị phân sau (1.1, 1.2, 1.3, 1.4 như bảng trên) để lưu trữ trong chương trình. Xuất ra màn hình cây nhị phân tương ứng.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Cây 1.1 và 1.4 không phải BST nên <strong>không</strong> dựng bằng <code>insert</code> được. Mã hóa mỗi cây thành một dãy <strong>theo tầng</strong>, dùng <code>-1</code> cho chỗ trống: cây 1.3 là <code>15 11 26 8 12 20 30 6 9 -1 14 -1 -1 -1 35</code>. Hàm <code>buildLevel</code> đọc dãy bằng hàng đợi: lấy nút đầu hàng, gán hai số tiếp theo làm con trái, con phải. Để "xuất cây", in nằm ngang: cây con phải ở trên, cây con trái ở dưới, thụt lề theo level.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bt_hw1.c</span></div>
+<pre data-lang="c" data-src="bt_hw1.c"></pre></div>
+                <div class="output">===== Cay 1.1 =====
+                  15
+            7
+                  14
+      3
+                  13
+            6
+                  12
+1
+                  11
+            5
+                  10
+      2
+                  9
+            4
+                  8
+  level 0: 1
+  level 1: 2 3
+  level 2: 4 5 6 7
+  level 3: 8 9 10 11 12 13 14 15
+===== Cay 1.2 =====
+      76
+                  72
+                        67
+            54
+50
+            23
+                  19
+      17
+                  14
+                        12
+            9
+  level 0: 50
+  level 1: 17 76
+  level 2: 9 23 54
+  level 3: 14 19 72
+  level 4: 12 67
+===== Cay 1.3 =====
+                  35
+            30
+      26
+            20
+15
+                  14
+            12
+      11
+                  9
+            8
+                  6
+  level 0: 15
+  level 1: 11 26
+  level 2: 8 12 20 30
+  level 3: 6 9 14 35
+===== Cay 1.4 =====
+                  2
+            16
+                        4
+                  15
+                        9
+      10
+            11
+3
+            5
+                  6
+      1
+            13
+  level 0: 3
+  level 1: 1 10
+  level 2: 13 5 11 16
+  level 3: 6 15 2
+  level 4: 9 4</div>
+                <p class="small">Đọc hình nằm ngang: nghiêng đầu sang trái 90°. Gốc ở cột đầu tiên, con phải ở trên, con trái ở dưới.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 1</p>
+            <details><summary>"Mã hóa" cây nghĩa là gì? Có cách nào khác dãy theo tầng không?</summary><div class="ans"><p>Là biểu diễn cây bằng dữ liệu đơn giản để đưa vào chương trình. Ba cách thường dùng: (1) dãy theo tầng có đánh dấu chỗ trống như lời giải; (2) mảng chỉ số kiểu đống: nút ở i có con ở 2i+1 và 2i+2, đơn giản nhưng tốn chỗ với cây lệch (cây 1.2 cần mảng 31 ô cho 13 nút); (3) dựng tay bằng <code>makeNode</code> và gán <code>left</code>, <code>right</code> từng nút. Cách nào cũng được nếu chương trình in lại đúng cây.</p></div></details>
+            <details><summary>Vì sao dùng <code>-1</code> đánh dấu chỗ trống?</summary><div class="ans"><p>Vì mọi giá trị trong 4 cây đều dương (Homework 3 cũng nói dữ liệu là số nguyên dương). Nếu cây có thể chứa số âm, hãy chọn một giá trị không thể xuất hiện, hoặc dùng thêm một mảng cờ "có nút / không có nút".</p></div></details>
+            <details><summary>Cây 1.4 có nút 2 nằm bên phải 16 và nút 13 bên trái 1, có vẽ nhầm không?</summary><div class="ans"><p>Không nhầm: cây 1.4 là cây nhị phân thường, không theo luật BST, nên giá trị đặt ở đâu cũng được. Mình đã phóng to hình slide để đọc đúng: 5 có <strong>con trái</strong> 6, 15 có hai con 9 và 4.</p></div></details>
+          </div>
+
+          <!-- HW2 -->
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 2</span><h3 class="exercise__title" id="hw-2" data-toc="Homework 2 · tìm, xóa, chèn, level">Tìm, xóa, chèn và in một level</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Dùng các cây nhị phân ở HW1, mỗi cây thực hiện các yêu cầu sau:</p>
+              <ul>
+                <li><strong>2.1</strong> Tìm nút có giá trị 25.</li>
+                <li><strong>2.2</strong> Xoá nút có giá trị 12.</li>
+                <li><strong>2.3</strong> Chèn một nút có giá trị 23.</li>
+                <li><strong>2.4</strong> Cho biết level 3 của cây gồm những nút nào.</li>
+              </ul>
+              <p>Các yêu cầu này được thực hiện bằng cách lập trình C.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Viết <code>isBST</code> trước (duyệt LNR, dãy phải tăng dần). Cây BST (1.2, 1.3) thì tìm, xóa, chèn theo luật BST như Practice 3–4. Cây thường (1.1, 1.4) thì: tìm ở cả hai phía; xóa bằng cách chép nút <strong>cuối cùng theo tầng</strong> đè lên nút cần xóa rồi cắt nút cuối; chèn vào <strong>chỗ trống đầu tiên theo tầng</strong>. Level 3: đệ quy "level k của cây = level k − 1 của hai cây con".</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bt_hw2.c</span></div>
+<pre data-lang="c" data-src="bt_hw2.c"></pre></div>
+                <div class="output">===== Cay 1.1 (khong phai BST) =====
+2.1 Tim 25: khong co trong cay
+2.2 Xoa 12: da xoa
+2.3 Chen 23: da chen vao cho trong dau tien theo tang
+2.4 Level 3: 8 9 10 11 15 13 14 23
+    Cay sau 2.2 va 2.3:
+  level 0: 1
+  level 1: 2 3
+  level 2: 4 5 6 7
+  level 3: 8 9 10 11 15 13 14 23
+===== Cay 1.2 (la BST) =====
+2.1 Tim 25: khong co trong cay
+2.2 Xoa 12: da xoa
+2.3 Chen 23: 23 da co trong cay, khong chen trung
+2.4 Level 3: 14 19 72
+    Cay sau 2.2 va 2.3:
+  level 0: 50
+  level 1: 17 76
+  level 2: 9 23 54
+  level 3: 14 19 72
+  level 4: 67
+===== Cay 1.3 (la BST) =====
+2.1 Tim 25: khong co trong cay
+2.2 Xoa 12: da xoa
+2.3 Chen 23: da chen theo luat BST
+2.4 Level 3: 6 9 23 35
+    Cay sau 2.2 va 2.3:
+  level 0: 15
+  level 1: 11 26
+  level 2: 8 14 20 30
+  level 3: 6 9 23 35
+===== Cay 1.4 (khong phai BST) =====
+2.1 Tim 25: khong co trong cay
+2.2 Xoa 12: khong co 12 de xoa
+2.3 Chen 23: da chen vao cho trong dau tien theo tang
+2.4 Level 3: 23 6 15 2
+    Cay sau 2.2 va 2.3:
+  level 0: 3
+  level 1: 1 10
+  level 2: 13 5 11 16
+  level 3: 23 6 15 2
+  level 4: 9 4</div>
+                <p class="small">Cây 1.1: xóa 12 bằng cách chép 15 (nút cuối theo tầng) vào chỗ 12, nên 7 chỉ còn con 14; sau đó 23 lấp vào chỗ trống đó. Cây 1.3: 12 có một con (14) nên 14 đi lên level 2, và 23 được chèn làm con phải của 20.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 2</p>
+            <details><summary>Các yêu cầu làm nối tiếp nhau hay mỗi yêu cầu làm trên cây gốc?</summary><div class="ans"><p>Slide không nói rõ. Lời giải làm <strong>nối tiếp</strong> (xóa xong mới chèn, rồi mới in level 3) vì đề viết "mỗi cây thực hiện các yêu cầu sau" như một chuỗi thao tác. Nếu in level 3 trên cây gốc: 1.1 là <code>8 … 15</code>, 1.2 là <code>14 19 72</code>, 1.3 là <code>6 9 14 35</code>, 1.4 là <code>6 15 2</code>. Nên ghi rõ cách hiểu của bạn trong bài nộp.</p></div></details>
+            <details><summary>Chèn 23 vào cây 1.2 thì sao, khi 23 đã có?</summary><div class="ans"><p>Cây không có phần tử trùng (giả thiết của slide ở Practice 4), nên lời giải báo "đã có" và không chèn. Đây là một trường hợp biên mà đề cố ý cài vào, cũng như 25 không có trong cây nào và 12 không có trong cây 1.4.</p></div></details>
+            <details><summary>Xóa trên cây thường sao không dùng 5 trường hợp như BST?</summary><div class="ans"><p>5 trường hợp dựa vào luật BST để chọn nút thay thế giữ đúng thứ tự. Cây thường không có thứ tự cần giữ, nên cách đơn giản nhất là lấy nút cuối cùng theo tầng (luôn là lá) đè lên, cây vẫn gọn và gần đầy đủ. Đây là cách làm phổ biến cho cây nhị phân thường; slide không quy định cách khác.</p></div></details>
+            <details><summary><code>deleteAny</code> dùng mảng hàng đợi 64 ô, cây lớn hơn thì sao?</summary><div class="ans"><p>Bốn cây của đề có tối đa 16 nút nên 64 ô là đủ. Với cây bất kỳ, cấp phát hàng đợi bằng <code>malloc(n * sizeof(TreeNode*))</code> sau khi đếm số nút, hoặc dùng queue bằng danh sách liên kết của chương 09.</p></div></details>
+          </div>
+
+          <!-- HW3 -->
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 3</span><h3 class="exercise__title" id="hw-3" data-toc="Homework 3 · nhánh, level, tổng">Nhánh ngắn nhất, level đông nhất và các tổng</h3><span class="exercise__level">Khó</span></div>
+            <div class="exercise__body">
+              <p>Cho cây nhị phân với dữ liệu mỗi node là một số nguyên dương. Hãy viết hàm để:</p>
+              <ul>
+                <li><strong>3.1</strong> Số lượng phần tử tại nhánh từ root đến leaf (đường đi từ root đến leaf) có số phần tử ít nhất trong tất cả các nhánh.</li>
+                <li><strong>3.2*</strong> Cho biết level nào trong cây có số phần tử nhiều nhất?</li>
+                <li><strong>3.3*</strong> Tính tổng giá trị các node mà trong đó chỉ có một node con (one child).</li>
+                <li><strong>3.4*</strong> Cho biết hiệu của giá trị tìm được ở câu 3.3 trừ đi tổng các giá trị của các node chỉ có một node con bên trái.</li>
+                <li><strong>3.5*</strong> Cho biết node gần giá trị hiệu này nhất.</li>
+              </ul>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>3.1: đệ quy, nhưng nút chỉ có một con thì <strong>chỉ được</strong> đi theo con đó (phía NULL không phải nhánh tới lá). 3.2: đếm số nút mỗi level vào mảng <code>cnt[]</code>. 3.3: nút có đúng một con khi <code>(left == NULL) != (right == NULL)</code>. 3.4: hiệu này thật ra bằng tổng các nút chỉ có con phải. 3.5: duyệt cả cây, tìm <code>|data − hiệu|</code> nhỏ nhất.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bt_hw3.c</span></div>
+<pre data-lang="c" data-src="bt_hw3.c"></pre></div>
+                <div class="output">===== Cay 1.1 =====
+3.1 Nhanh ngan nhat co 4 nut
+3.2 Level nhieu nut nhat (8 nut): 3
+3.3 Tong cac nut co 1 con = 0
+3.4 Hieu = 0 - 0 = 0
+3.5 Nut gan 0 nhat (lech 1): 1
+===== Cay 1.2 =====
+3.1 Nhanh ngan nhat co 4 nut
+3.2 Level nhieu nut nhat (3 nut): 2 3
+3.3 Tong cac nut co 1 con = 248
+3.4 Hieu = 248 - 185 = 63
+3.5 Nut gan 63 nhat (lech 4): 67
+===== Cay 1.3 =====
+3.1 Nhanh ngan nhat co 3 nut
+3.2 Level nhieu nut nhat (4 nut): 2 3
+3.3 Tong cac nut co 1 con = 42
+3.4 Hieu = 42 - 0 = 42
+3.5 Nut gan 42 nhat (lech 7): 35
+===== Cay 1.4 =====
+3.1 Nhanh ngan nhat co 3 nut
+3.2 Level nhieu nut nhat (4 nut): 2
+3.3 Tong cac nut co 1 con = 5
+3.4 Hieu = 5 - 5 = 0
+3.5 Nut gan 0 nhat (lech 1): 1</div>
+                <p class="small">Kiểm tra tay cây 1.2: nút một con là 76, 9, 14, 23, 54, 72, tổng 248; nút chỉ có con trái là 76, 14, 23, 72, tổng 185; hiệu 63; nút gần 63 nhất là 67 (lệch 4), hơn 54 và 72 (lệch 9). Nhánh ngắn nhất 50 → 17 → 23 → 19 có 4 nút.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 3</p>
+            <details><summary>Đề không nói dùng cây nào, lời giải chạy trên cây gì?</summary><div class="ans"><p>Đề chỉ yêu cầu viết hàm cho cây bất kỳ. Lời giải chạy thử trên 4 cây của Homework 1 để có số liệu kiểm tra. Kết quả trên trang là của chương trình, không phải đáp án chính thức của lớp.</p></div></details>
+            <details><summary>Câu 3.1 tôi viết <code>1 + min(minPath(left), minPath(right))</code> mà cây 1.3 ra 2?</summary><div class="ans"><p>Đó là bẫy chính của bài. Với nút 12 (chỉ có con phải 14), <code>minPath(left)</code> = 0 vì left là NULL, nên công thức coi 15 → 11 → 12 là một "nhánh" dù 12 không phải lá. Phải xử lý riêng nút một con: chỉ đi theo con khác NULL. Đáp án đúng của cây 1.3 là 3 (15 → 26 → 20).</p></div></details>
+            <details><summary>3.2 và 3.5 có nhiều đáp án bằng nhau thì in gì?</summary><div class="ans"><p>Đề hỏi "level nào" và "node gần nhất" như thể chỉ có một, nhưng cây 1.2 và 1.3 có hai level cùng đông nhất. Lời giải in <strong>tất cả</strong> các đáp án hòa nhau, vì in một cái là bỏ sót thông tin. Nếu đề yêu cầu một số duy nhất, hãy chọn level nhỏ nhất và ghi rõ quy ước.</p></div></details>
+            <details><summary>Câu 3.4 có ý nghĩa gì?</summary><div class="ans"><p>Nút một con chỉ có hai loại: chỉ có con trái hoặc chỉ có con phải. Lấy tổng tất cả trừ tổng loại "chỉ con trái" thì còn lại đúng <strong>tổng các nút chỉ có con phải</strong>. Bạn có thể dùng điều này để tự kiểm tra kết quả: cây 1.2 có 9 và 54 chỉ có con phải, 9 + 54 = 63, khớp.</p></div></details>
+          </div>
+
+          <!-- Tự luyện -->
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Tự luyện</span><h3 class="exercise__title" id="tl-1" data-toc="Tự luyện · đếm nút, chiều cao">Đếm nút, đếm lá, chiều cao</h3><span class="exercise__level">Trung bình · đề tự soạn</span></div>
+            <div class="exercise__body">
+              <p>Dựng cây 1.1.2 (<code>8 10 3 6 14 1 7 13 4</code>) bằng hàm chèn <strong>đệ quy</strong> <code>TreeNode* insertRec(TreeNode* node, int data)</code>. Viết các hàm đệ quy: đếm số nút, đếm số lá, tính chiều cao (cây 1 nút cao 0), tìm giá trị nhỏ nhất.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Mọi hàm đều theo khuôn: "kết quả của cây = kết hợp kết quả của gốc và hai cây con". Số nút = 1 + trái + phải. Chiều cao = 1 + max(trái, phải), với cây rỗng cao −1. Nhỏ nhất của BST: đi trái tới cùng.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bt_tl_count.c</span></div>
+<pre data-lang="c" data-src="bt_tl_count.c"></pre></div>
+                <div class="output">So nut   : 9
+So la    : 4
+Chieu cao: 3
+Nho nhat : 1</div>
+                <p class="small">Bốn lá là 1, 4, 7, 13. Nhánh dài nhất là 8 → 3 → 6 → 4 (hoặc 8 → 10 → 14 → 13), có 3 cạnh nên chiều cao là 3.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Tự luyện</p>
+            <details><summary>Chiều cao tính theo số nút hay số cạnh?</summary><div class="ans"><p>Có hai quy ước. Lời giải dùng <strong>số cạnh</strong> (bằng level lớn nhất), khớp với cách slide đánh level gốc là 0. Một số sách đếm số nút, khi đó cây này cao 4. Đi thi hãy ghi rõ quy ước bạn dùng.</p></div></details>
+            <details><summary>Sao <code>insertRec</code> phải viết <code>root = insertRec(root, a[i])</code>?</summary><div class="ans"><p>Vì khi cây rỗng, hàm tạo nút mới và <strong>trả về</strong> nó làm gốc. Nếu chỉ gọi <code>insertRec(root, a[i]);</code> mà bỏ giá trị trả về, <code>root</code> ở <code>main</code> mãi là NULL. Cùng lý do, mỗi lời gọi đệ quy gán lại <code>node-&gt;left = insertRec(node-&gt;left, data)</code>.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 10 Trắc nghiệm ========== -->
+        <section id="trac-nghiem">
+          <h2 data-toc="Trắc nghiệm"><span class="sec">10</span>Trắc nghiệm tự kiểm tra</h2>
+          <p>Bảy câu, mỗi câu có giải thích ngay sau khi chọn.</p>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">01</span>Theo slide, nút gốc của cây nằm ở level mấy?</p>
+            <div class="cq__opts"><button class="opt">A. 0</button><button class="opt">B. 1</button><button class="opt">C. Bằng chiều cao của cây</button><button class="opt">D. Tùy số nút</button></div>
+            <p class="cq__ex">Slide: mức của nút gốc là 0 và mức của các nút con tăng dần.</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">02</span>Chèn lần lượt <code>5 3 8 1 4</code> vào BST rỗng. Duyệt NLR in ra?</p>
+            <div class="cq__opts"><button class="opt">A. 1 3 4 5 8</button><button class="opt">B. 1 4 3 8 5</button><button class="opt">C. 5 3 1 4 8</button><button class="opt">D. 5 3 8 1 4</button></div>
+            <p class="cq__ex">Gốc 5; trái 3 (con 1, 4); phải 8. NLR: 5, rồi cây trái 3 1 4, rồi 8. A là LNR, B là LRN, D là theo tầng.</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">03</span>Duyệt LNR trên một BST luôn cho ra dãy như thế nào?</p>
+            <div class="cq__opts"><button class="opt">A. Giảm dần</button><button class="opt">B. Tăng dần</button><button class="opt">C. Giống thứ tự đã chèn</button><button class="opt">D. Gốc đứng đầu</button></div>
+            <p class="cq__ex">Mọi nút bên trái nhỏ hơn gốc và được in trước gốc, mọi nút bên phải lớn hơn và in sau.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">04</span>Tìm kiếm trên BST n nút, trường hợp xấu nhất là?</p>
+            <div class="cq__opts"><button class="opt">A. O(1)</button><button class="opt">B. O(log n)</button><button class="opt">C. O(n log n)</button><button class="opt">D. O(n)</button></div>
+            <p class="cq__ex">Chèn dãy đã sắp xếp làm cây thành "que" cao n − 1, khi đó tìm phải đi qua cả n nút. O(log n) chỉ đúng khi cây cân đối.</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">05</span>Xóa nút có hai con mà con phải không phải lá (case 5), giá trị thay thế lấy từ đâu?</p>
+            <div class="cq__opts"><button class="opt">A. Con trái trực tiếp</button><button class="opt">B. Nút lớn nhất của cả cây</button><button class="opt">C. Nút nhỏ nhất của cây con phải</button><button class="opt">D. Nút cha</button></div>
+            <p class="cq__ex">Nút nhỏ nhất bên phải lớn hơn mọi nút bên trái và nhỏ hơn phần còn lại bên phải, nên giữ đúng luật BST.</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">06</span>Level 3 của một cây nhị phân chứa tối đa bao nhiêu nút?</p>
+            <div class="cq__opts"><button class="opt">A. 3</button><button class="opt">B. 8</button><button class="opt">C. 7</button><button class="opt">D. 15</button></div>
+            <p class="cq__ex">Level k có tối đa 2<sup>k</sup> nút: 2³ = 8, như level 3 của cây 1.1 (8 … 15). 15 là tổng số nút tối đa của cây cao 3.</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">07</span>Vì sao hàm giải phóng cây phải duyệt LRN?</p>
+            <div class="cq__opts"><button class="opt">A. Phải giải phóng hai con trước, vì sau khi free cha thì không đọc được con trỏ left/right nữa</button><button class="opt">B. LRN nhanh hơn NLR</button><button class="opt">C. free chỉ nhận nút lá</button><button class="opt">D. Không có lý do, cách nào cũng được</button></div>
+            <p class="cq__ex">free cha trước rồi đọc node->left là dùng vùng nhớ đã giải phóng (hành vi không xác định). Cả ba cách duyệt đều O(n), nên B sai.</p></div>
+
+          <p class="cq-score"><span aria-live="polite">Chưa trả lời câu nào</span></p>
+
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Trắc nghiệm</p>
+            <details><summary>Câu 6: sao không phải 7?</summary><div class="ans"><p>7 = 1 + 2 + 4 là tổng số nút tối đa của level 0 tới 2 (cây cao 2). Câu hỏi là riêng level 3: mỗi level nhân đôi số nút tối đa của level trước, 1, 2, 4, <strong>8</strong>.</p></div></details>
+            <details><summary>Cây AVL và đỏ–đen có phải học code không?</summary><div class="ans"><p>Slide DSA10 chỉ giới thiệu AVL, đỏ–đen và Huffman ở mức khái niệm (là gì, dùng ở đâu); phần thực hành chỉ có cây nhị phân và BST. Nắm được "chúng là BST tự cân bằng để giữ O(log n)" là đủ cho câu hỏi lý thuyết.</p></div></details>
+            <details><summary>Ôn xong 10 chương, nên làm gì tiếp?</summary><div class="ans"><p>Làm lại phần "Câu hỏi tự kiểm tra" ở trang chủ, rồi xem lại bảng Big O để so các cấu trúc: mảng, danh sách liên kết, stack/queue, BST. Hay ra thi nhất là đếm bước và chạy tay, nên hãy tự chạy tay một lần trên giấy rồi so với các khung chạy tay của website.</p></div></details>
+          </div>
+        </section>

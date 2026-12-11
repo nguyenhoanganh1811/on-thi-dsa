@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DSA Ôn thi — Cấu trúc dữ liệu &amp; Giải thuật</title>
+  <meta name="description" content="Ôn thi cuối kì Cấu trúc dữ liệu & Giải thuật: 10 chương giải thích chi tiết, code C, mô phỏng trực quan, bảng Big O, lộ trình ôn tập và câu hỏi tự luyện.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DSA Ôn thi">
+  <meta property="og:title" content="DSA Ôn thi — Cấu trúc dữ liệu &amp; Giải thuật">
+  <meta property="og:description" content="10 chương giải thích chi tiết bằng C, mô phỏng chạy tay, bảng Big O, 2 đề thi thử có bấm giờ và cheatsheet để in.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='9' r='3.5'/%3E%3Ccircle cx='9' cy='22' r='3.5'/%3E%3Ccircle cx='23' cy='22' r='3.5'/%3E%3C/g%3E%3Cpath d='M16 9 9 22M16 9l7 13' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="./" aria-label="DSA Ôn thi — trang chủ">
+        <svg class="brand__mark" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M13 6.5 6.5 19M13 6.5 19.5 19" stroke="#fff" stroke-width="1.6" fill="none"/>
+          <circle cx="13" cy="6.5" r="3.6" fill="#fff"/>
+          <circle cx="6.5" cy="19" r="3.6" fill="#fff"/>
+          <circle cx="19.5" cy="19" r="3.6" fill="#fff"/>
+        </svg>
+        <span>
+          <span class="brand__name">DSA Ôn thi</span>
+          <span class="brand__sub">Cuối kì · 2026</span>
+        </span>
+      </a>
+      <div class="site-header__actions">
+        <a class="btn btn--primary" href="#chuong">Bắt đầu ôn tập</a>
+        <button class="icon-btn" id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Mở menu">
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= Menu ================= -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Danh mục và tìm kiếm">
+    <label class="sr-only" for="menu-search">Tìm chương</label>
+    <input class="menu__search" id="menu-search" type="search" placeholder="Tìm chương, thuật toán… (Ctrl K)" autocomplete="off">
+    <p class="menu__label">Các chương</p>
+    <ul class="menu__list">
+      <li data-keywords="array read search insert delete doc chen xoa"><a href="chuong/mang.html"><span class="num">01</span>Mảng</a></li>
+      <li data-keywords="binary search ordered array mang co thu tu linear"><a href="chuong/tim-kiem-nhi-phan.html"><span class="num">02</span>Tìm kiếm nhị phân</a></li>
+      <li data-keywords="big o do phuc tap complexity dem buoc"><a href="chuong/big-o.html"><span class="num">03</span>Big O</a></li>
+      <li data-keywords="bubble sort noi bot sap xep"><a href="chuong/bubble-sort.html"><span class="num">04</span>Bubble sort</a></li>
+      <li data-keywords="selection insertion sort sap xep chon chen"><a href="chuong/sap-xep.html"><span class="num">05</span>Thuật toán sắp xếp</a></li>
+      <li data-keywords="stack queue ngan xep hang doi lifo fifo push pop"><a href="chuong/stack-queue.html"><span class="num">06</span>Stack &amp; Queue</a></li>
+      <li data-keywords="recursion de quy base case call stack"><a href="chuong/de-quy.html"><span class="num">07</span>Đệ quy</a></li>
+      <li data-keywords="quick sort partition pivot phan hoach"><a href="chuong/quick-sort.html"><span class="num">08</span>Quick sort</a></li>
+      <li data-keywords="linked list node con tro danh sach lien ket"><a href="chuong/danh-sach-lien-ket.html"><span class="num">09</span>Danh sách liên kết</a></li>
+      <li data-keywords="binary tree bst cay nhi phan inorder preorder postorder"><a href="chuong/cay-nhi-phan.html"><span class="num">10</span>Cây nhị phân</a></li>
+    </ul>
+    <p class="menu__empty">Không tìm thấy chương phù hợp.</p>
+    <p class="menu__label">Công cụ ôn tập</p>
+    <ul class="menu__list">
+      <li><a href="#thu-ngay"><span class="num">→</span>Mô phỏng tìm kiếm nhị phân</a></li>
+      <li><a href="#big-o"><span class="num">→</span>Bảng độ phức tạp</a></li>
+      <li><a href="#lo-trinh"><span class="num">→</span>Lộ trình ôn thi</a></li>
+      <li><a href="#quiz"><span class="num">→</span>Câu hỏi tự luyện</a></li>
+      <li><a href="de-thi-thu.html"><span class="num">✎</span>Đề thi thử có bấm giờ</a></li>
+      <li><a href="cheatsheet.html"><span class="num">≡</span>Cheatsheet (in được)</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero__canvas hero__canvas--back" aria-hidden="true"></canvas>
+      <h1 class="hero__title" id="hero-title">
+        <span class="sr-only">Cấu trúc dữ liệu &amp; giải thuật — ôn thi cuối kì</span>
+        <svg viewBox="0 0 1000 600" aria-hidden="true">
+          <defs>
+            <path id="arc1" d="M 70 430 A 500 360 0 0 1 930 430"/>
+            <path id="arc2" d="M 250 560 A 330 230 0 0 1 750 560"/>
+          </defs>
+          <text class="l1"><textPath href="#arc1" startOffset="50%" text-anchor="middle">Cấu trúc dữ liệu</textPath></text>
+          <text class="l2"><textPath href="#arc2" startOffset="50%" text-anchor="middle">&amp; giải thuật</textPath></text>
+        </svg>
+      </h1>
+      <canvas class="hero__canvas hero__canvas--front" aria-hidden="true"></canvas>
+
+      <div class="hero__content">
+        <p class="hero__lede">Mười chương ôn thi cuối kì, giải thích tận gốc — kèm code C, mô phỏng và câu hỏi tự luyện.</p>
+        <nav aria-label="Các chương">
+          <ul class="hero__nav">
+            <li><a href="chuong/mang.html" data-slug="mang">Mảng</a></li>
+            <li><a href="chuong/tim-kiem-nhi-phan.html" data-slug="tim-kiem-nhi-phan">Tìm kiếm nhị phân</a></li>
+            <li><a href="chuong/big-o.html" data-slug="big-o">Big O</a></li>
+            <li><a href="chuong/bubble-sort.html" data-slug="bubble-sort">Bubble sort</a></li>
+            <li><a href="chuong/sap-xep.html" data-slug="sap-xep">Thuật toán sắp xếp</a></li>
+            <li><a href="chuong/stack-queue.html" data-slug="stack-queue">Stack &amp; Queue</a></li>
+            <li><a href="chuong/de-quy.html" data-slug="de-quy">Đệ quy</a></li>
+            <li><a href="chuong/quick-sort.html" data-slug="quick-sort">Quick sort</a></li>
+            <li><a href="chuong/danh-sach-lien-ket.html" data-slug="danh-sach-lien-ket">Danh sách liên kết</a></li>
+            <li><a href="chuong/cay-nhi-phan.html" data-slug="cay-nhi-phan">Cây nhị phân</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================= Carousel ================= -->
+    <section class="section" id="noi-bat" aria-labelledby="noi-bat-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Mô phỏng trực quan</p>
+            <h2 class="h-display" id="noi-bat-title">Xem thuật toán <em>chuyển động</em></h2>
+          </div>
+          <p>Mỗi thẻ là một thuật toán đang chạy thật, từng bước một. Nhìn cách dữ liệu thay đổi trước, đọc code sau — nhớ lâu hơn nhiều so với học thuộc.</p>
+        </div>
+      </div>
+
+      <div class="carousel reveal" role="region" aria-roledescription="carousel" aria-label="Thuật toán nổi bật">
+        <div class="carousel__track" tabindex="0">
+          <article class="slide" data-viz="binary-search" aria-roledescription="slide" aria-label="1 trên 6">
+            <div class="slide__viz"><span class="slide__tag">Chương 02</span><canvas aria-hidden="true"></canvas><p class="slide__status" aria-live="off"></p></div>
+            <div class="slide__body">
+              <h3 class="slide__title">Tìm kiếm nhị phân</h3>
+              <p class="slide__desc">Trên mảng có thứ tự, mỗi lượt so sánh với phần tử giữa và loại bỏ một nửa vùng tìm kiếm.</p>
+              <div class="slide__meta"><span class="pill">O(log n)</span><a class="btn btn--ghost" href="chuong/tim-kiem-nhi-phan.html">Học chương này <span class="arrow" aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+          <article class="slide" data-viz="bubble-sort" aria-roledescription="slide" aria-label="2 trên 6">
+            <div class="slide__viz"><span class="slide__tag">Chương 04</span><canvas aria-hidden="true"></canvas><p class="slide__status" aria-live="off"></p></div>
+            <div class="slide__body">
+              <h3 class="slide__title">Bubble sort</h3>
+              <p class="slide__desc">So sánh từng cặp kề nhau, đổi chỗ nếu sai thứ tự. Sau mỗi lượt, phần tử lớn nhất "nổi" về cuối mảng.</p>
+              <div class="slide__meta"><span class="pill">O(n²)</span><a class="btn btn--ghost" href="chuong/bubble-sort.html">Học chương này <span class="arrow" aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+          <article class="slide" data-viz="quick-sort" aria-roledescription="slide" aria-label="3 trên 6">
+            <div class="slide__viz"><span class="slide__tag">Chương 08</span><canvas aria-hidden="true"></canvas><p class="slide__status" aria-live="off"></p></div>
+            <div class="slide__body">
+              <h3 class="slide__title">Quick sort</h3>
+              <p class="slide__desc">Chọn pivot, phân hoạch: nhỏ hơn sang trái, lớn hơn sang phải — rồi đệ quy trên từng nửa.</p>
+              <div class="slide__meta"><span class="pill">O(n log n) · xấu nhất O(n²)</span><a class="btn btn--ghost" href="chuong/quick-sort.html">Học chương này <span class="arrow" aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+          <article class="slide" data-viz="stack-queue" aria-roledescription="slide" aria-label="4 trên 6">
+            <div class="slide__viz"><span class="slide__tag">Chương 06</span><canvas aria-hidden="true"></canvas><p class="slide__status" aria-live="off"></p></div>
+            <div class="slide__body">
+              <h3 class="slide__title">Stack &amp; Queue</h3>
+              <p class="slide__desc">Cùng một chuỗi thao tác, hai kết quả khác nhau: Stack lấy phần tử vào sau cùng, Queue lấy phần tử vào đầu tiên.</p>
+              <div class="slide__meta"><span class="pill">push / pop O(1)</span><a class="btn btn--ghost" href="chuong/stack-queue.html">Học chương này <span class="arrow" aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+          <article class="slide" data-viz="linked-list" aria-roledescription="slide" aria-label="5 trên 6">
+            <div class="slide__viz"><span class="slide__tag">Chương 09</span><canvas aria-hidden="true"></canvas><p class="slide__status" aria-live="off"></p></div>
+            <div class="slide__body">
+              <h3 class="slide__title">Danh sách liên kết</h3>
+              <p class="slide__desc">Duyệt bằng con trỏ curr, chèn và xóa chỉ bằng cách nối lại con trỏ next — không phải dời phần tử.</p>
+              <div class="slide__meta"><span class="pill">tìm O(n) · chèn đầu O(1)</span><a class="btn btn--ghost" href="chuong/danh-sach-lien-ket.html">Học chương này <span class="arrow" aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+          <article class="slide" data-viz="bst" aria-roledescription="slide" aria-label="6 trên 6">
+            <div class="slide__viz"><span class="slide__tag">Chương 10</span><canvas aria-hidden="true"></canvas><p class="slide__status" aria-live="off"></p></div>
+            <div class="slide__body">
+              <h3 class="slide__title">Cây nhị phân tìm kiếm</h3>
+              <p class="slide__desc">Trái nhỏ hơn, phải lớn hơn. Duyệt inorder (Trái → Gốc → Phải) cho ra dãy đã sắp xếp.</p>
+              <div class="slide__meta"><span class="pill">trung bình O(log n)</span><a class="btn btn--ghost" href="chuong/cay-nhi-phan.html">Học chương này <span class="arrow" aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+        </div>
+        <div class="carousel__controls">
+          <button class="round-btn" id="car-prev" type="button" aria-label="Thuật toán trước">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </button>
+          <span class="carousel__count" aria-live="polite">01 / 06</span>
+          <button class="round-btn" id="car-next" type="button" aria-label="Thuật toán tiếp theo">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Chapters ================= -->
+    <section class="section" id="chuong" aria-labelledby="chuong-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Nội dung ôn tập</p>
+            <h2 class="h-display" id="chuong-title">Mười chương, <em>một mạch</em></h2>
+          </div>
+          <div>
+            <p>Thứ tự bám sát bài giảng trên lớp. Mỗi chương gồm tóm tắt 30 giây, giải thích, code C có chú thích, chạy tay từng bước, độ phức tạp, bẫy hay gặp và bài tập.</p>
+            <div class="progress-summary"><span id="progress-text">Đã học 0/10 chương</span><span class="progress-bar" aria-hidden="true"><span id="progress-fill"></span></span></div>
+          </div>
+        </div>
+
+        <ol class="chapters">
+          <li class="chapter reveal">
+            <span class="chapter__num">01</span>
+            <div class="chapter__body">
+              <h3 class="chapter__title"><a href="chuong/mang.html">Mảng</a></h3>
+              <div class="chapter__info">
+                <p class="chapter__desc">Bốn thao tác cơ bản — đọc, tìm kiếm, chèn, xóa — và cách đếm số bước của từng thao tác.</p>
+                <div class="chapter__tags"><span class="pill">đọc O(1)</span><span class="pill">chèn O(n)</span></div>
+              </div>
+            </div>
+            <div class="chapter__side"><button class="check" type="button" data-check="mang" data-name="Mảng" aria-pressed="false">✓</button><span class="chapter__arrow" aria-hidden="true">→</span></div>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">02</span>
+            <div class="chapter__body">
+              <h3 class="chapter__title"><a href="chuong/tim-kiem-nhi-phan.html">Tìm kiếm nhị phân</a></h3>
+              <div class="chapter__info">
+                <p class="chapter__desc">Mảng có thứ tự: chèn giữ thứ tự, linear search cải tiến, binary search và so sánh số bước.</p>
+                <div class="chapter__tags"><span class="pill">O(log n)</span><span class="pill">ordered array</span></div>
+              </div>
+            </div>
+            <div class="chapter__side"><button class="check" type="button" data-check="tim-kiem-nhi-phan" data-name="Tìm kiếm nhị phân" aria-pressed="false">✓</button><span class="chapter__arrow" aria-hidden="true">→</span></div>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">03</span>
+            <div class="chapter__body">
+              <h3 class="chapter__title"><a href="chuong/big-o.html">Big O</a></h3>
+              <div class="chapter__info">
+                <p class="chapter__desc">Đo tốc độ tăng của số bước khi n lớn dần; bỏ hằng số; phân biệt O(1), O(log n), O(n), O(n²).</p>
+                <div class="chapter__tags"><span class="pill">upper bound</span><span class="pill">đếm bước</span></div>
+              </div>
+            </div>
+            <div class="chapter__side"><button class="check" type="button" data-check="big-o" data-name="Big O" aria-pressed="false">✓</button><span class="chapter__arrow" aria-hidden="true">→</span></div>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">04</span>
+            <div class="chapter__body">
+              <h3 class="chapter__title"><a href="chuong/bubble-sort.html">Bubble sort</a></h3>
+              <div class="chapter__info">
+                <p class="chapter__desc">Các lượt duyệt "nổi bọt", đếm số phép so sánh và hoán đổi, vì sao là O(n²).</p>
+                <div class="chapter__tags"><span class="pill">O(n²)</span><span class="pill">ổn định</span></div>
+              </div>
+            </div>
+            <div class="chapter__side"><button class="check" type="button" data-check="bubble-sort" data-name="Bubble sort" aria-pressed="false">✓</button><span class="chapter__arrow" aria-hidden="true">→</span></div>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">05</span>
+            <div class="chapter__body">
+              <h3 class="chapter__title"><a href="chuong/sap-xep.html">Thuật toán sắp xếp</a></h3>
+              <div class="chapter__info">
+                <p class="chapter__desc">Selection sort và Insertion sort: cách chạy tay, số bước trong trường hợp tốt và xấu nhất.</p>
+                <div class="chapter__tags"><span class="pill">selection</span><span class="pill">insertion</span></div>
+              </div>
+            </div>
+            <div class="chapter__side"><button class="check" type="button" data-check="sap-xep" data-name="Thuật toán sắp xếp" aria-pressed="false">✓</button><span class="chapter__arrow" aria-hidden="true">→</span></div>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">06</span>
+            <div class="chapter__body">
+              <h3 class="chapter__title"><a href="chuong/stack-queue.html">Stack &amp; Queue</a></h3>
+              <div class="chapter__info">
+                <p class="chapter__desc">Ngăn xếp LIFO và hàng đợi FIFO, cài đặt bằng mảng, các thao tác và ứng dụng.</p>
+                <div class="chapter__tags"><span class="pill">LIFO</span><span class="pill">FIFO</span></div>
+              </div>
+            </div>
+            <div class="chapter__side"><button class="check" type="button" data-check="stack-queue" data-name="Stack và Queue" aria-pressed="false">✓</button><span class="chapter__arrow" aria-hidden="true">→</span></div>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">07</span>
+            <div class="chapter__body">
+              <h3 class="chapter__title"><a href="chuong/de-quy.html">Đệ quy</a></h3>
+              <div class="chapter__info">
+                <p class="chapter__desc">Điều kiện dừng, lời gọi đệ quy, cây lời gọi và call stack — kèm cách phân tích 4 bước.</p>
+                <div class="chapter__tags"><span class="pill">base case</span><span class="pill">call stack</span></div>
+              </div>
+            </div>
+            <div class="chapter__side"><button class="check" type="button" data-check="de-quy" data-name="Đệ quy" aria-pressed="false">✓</button><span class="chapter__arrow" aria-hidden="true">→</span></div>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">08</span>
+            <div class="chapter__body">
+              <h3 class="chapter__title"><a href="chuong/quick-sort.html">Quick sort</a></h3>
+              <div class="chapter__info">
+                <p class="chapter__desc">Phân hoạch quanh pivot, đệ quy hai nửa; vì sao trung bình nhanh nhưng xấu nhất vẫn O(n²).</p>
+                <div class="chapter__tags"><span class="pill">partition</span><span class="pill">O(n log n)</span></div>
+              </div>
+            </div>
+            <div class="chapter__side"><button class="check" type="button" data-check="quick-sort" data-name="Quick sort" aria-pressed="false">✓</button><span class="chapter__arrow" aria-hidden="true">→</span></div>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">09</span>
+            <div class="chapter__body">
+              <h3 class="chapter__title"><a href="chuong/danh-sach-lien-ket.html">Danh sách liên kết</a></h3>
+              <div class="chapter__info">
+                <p class="chapter__desc">struct Node và con trỏ next: đọc, tìm, chèn, xóa, cấp phát và giải phóng bộ nhớ.</p>
+                <div class="chapter__tags"><span class="pill">malloc / free</span><span class="pill">node-based</span></div>
+              </div>
+            </div>
+            <div class="chapter__side"><button class="check" type="button" data-check="danh-sach-lien-ket" data-name="Danh sách liên kết" aria-pressed="false">✓</button><span class="chapter__arrow" aria-hidden="true">→</span></div>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">10</span>
+            <div class="chapter__body">
+              <h3 class="chapter__title"><a href="chuong/cay-nhi-phan.html">Cây nhị phân</a></h3>
+              <div class="chapter__info">
+                <p class="chapter__desc">Node có con trái và con phải; các cách duyệt cây; cây nhị phân tìm kiếm: tìm, chèn, xóa.</p>
+                <div class="chapter__tags"><span class="pill">BST</span><span class="pill">inorder</span></div>
+              </div>
+            </div>
+            <div class="chapter__side"><button class="check" type="button" data-check="cay-nhi-phan" data-name="Cây nhị phân" aria-pressed="false">✓</button><span class="chapter__arrow" aria-hidden="true">→</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Binary search demo ================= -->
+    <section class="section" id="thu-ngay" aria-labelledby="thu-ngay-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Thử ngay</p>
+            <h2 class="h-display" id="thu-ngay-title">Chạy tay <em>tìm kiếm nhị phân</em></h2>
+          </div>
+          <p>Nhập giá trị cần tìm rồi bấm từng bước. Dòng code đang chạy được tô sáng, các biến low, mid, high cập nhật theo thời gian thực — đúng như khi bạn trace trên giấy.</p>
+        </div>
+
+        <div class="demo reveal" id="bs-demo">
+          <div class="demo__stage">
+            <div class="demo__form">
+              <label for="bs-target">Tìm x =</label>
+              <input class="field" id="bs-target" type="number" value="58" inputmode="numeric">
+              <button class="btn btn--secondary" id="bs-random" type="button">Ngẫu nhiên</button>
+              <span style="flex:1"></span>
+              <button class="btn btn--secondary" id="bs-prev" type="button">← Bước trước</button>
+              <button class="btn btn--primary" id="bs-next" type="button">Bước tiếp →</button>
+              <button class="btn btn--secondary" id="bs-play" type="button">Chạy tự động</button>
+              <button class="btn btn--secondary" id="bs-reset" type="button">Làm lại</button>
+            </div>
+            <div class="array" aria-hidden="true"></div>
+            <div class="demo__info">
+              <span>low <b id="bs-low">0</b></span>
+              <span>mid <b id="bs-mid">—</b></span>
+              <span>high <b id="bs-high">15</b></span>
+              <span>số lượt so sánh <b id="bs-cmp">0</b></span>
+              <span>bước <b id="bs-step">1/1</b></span>
+            </div>
+            <p class="demo__msg" aria-live="polite"></p>
+          </div>
+          <div class="demo__grid">
+            <div class="demo__code">
+<pre class="code" aria-label="Mã C hàm binarySearch"><code><span class="ln"><span class="tok-t">int</span> <span class="tok-f">binarySearch</span>(<span class="tok-t">int</span> a[], <span class="tok-t">int</span> n, <span class="tok-t">int</span> x) {</span><span class="ln">    <span class="tok-t">int</span> low = <span class="tok-n">0</span>, high = n - <span class="tok-n">1</span>;</span><span class="ln">    <span class="tok-k">while</span> (low &lt;= high) {</span><span class="ln">        <span class="tok-t">int</span> mid = low + (high - low) / <span class="tok-n">2</span>; <span class="tok-c">// tránh tràn số</span></span><span class="ln">        <span class="tok-k">if</span> (a[mid] == x) <span class="tok-k">return</span> mid;     <span class="tok-c">// tìm thấy</span></span><span class="ln">        <span class="tok-k">if</span> (a[mid] &lt; x) low = mid + <span class="tok-n">1</span>;   <span class="tok-c">// bỏ nửa trái</span></span><span class="ln">        <span class="tok-k">else</span> high = mid - <span class="tok-n">1</span>;             <span class="tok-c">// bỏ nửa phải</span></span><span class="ln">    }</span><span class="ln">    <span class="tok-k">return</span> -<span class="tok-n">1</span>;                           <span class="tok-c">// không có x</span></span><span class="ln">}</span></code></pre>
+            </div>
+            <div class="demo__notes">
+              <h3>Nhớ khi đi thi</h3>
+              <p><strong style="color:var(--text)">Điều kiện tiên quyết:</strong> mảng phải được sắp xếp. Áp dụng lên mảng chưa sắp xếp sẽ cho kết quả sai.</p>
+              <p><strong style="color:var(--text)">Điều kiện lặp là <code>low &lt;= high</code>,</strong> không phải <code>&lt;</code> — thiếu dấu bằng sẽ bỏ sót trường hợp vùng tìm kiếm còn đúng một phần tử.</p>
+              <p><strong style="color:var(--text)">Số lượt tối đa ≈ log₂n + 1.</strong> Mảng 16 phần tử cần tối đa 5 lượt; mảng gấp đôi chỉ cần thêm 1 lượt.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Big O tables ================= -->
+    <section class="section" id="big-o" aria-labelledby="big-o-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Bảng tra cứu</p>
+            <h2 class="h-display" id="big-o-title">Độ phức tạp, <em>một trang</em></h2>
+          </div>
+          <p>Mọi con số bạn cần học thuộc trước giờ thi. Màu càng nóng, thuật toán càng chậm khi n lớn.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="tabs" role="tablist" aria-label="Loại bảng">
+            <button class="tab" role="tab" id="tab-algo" aria-controls="panel-algo" aria-selected="true">Thuật toán</button>
+            <button class="tab" role="tab" id="tab-ds" aria-controls="panel-ds" aria-selected="false" tabindex="-1">Cấu trúc dữ liệu</button>
+          </div>
+
+          <div class="table-wrap" id="panel-algo" role="tabpanel" aria-labelledby="tab-algo">
+            <table class="table">
+              <thead><tr><th scope="col">Thuật toán</th><th scope="col">Tốt nhất</th><th scope="col">Trung bình</th><th scope="col">Xấu nhất</th><th scope="col">Bộ nhớ phụ</th></tr></thead>
+              <tbody>
+                <tr><td>Linear search<small>Duyệt lần lượt từng phần tử</small></td><td><span class="o o--1">O(1)</span></td><td><span class="o o--n">O(n)</span></td><td><span class="o o--n">O(n)</span></td><td><span class="o o--1">O(1)</span></td></tr>
+                <tr><td>Binary search<small>Chỉ dùng cho mảng đã sắp xếp</small></td><td><span class="o o--1">O(1)</span></td><td><span class="o o--log">O(log n)</span></td><td><span class="o o--log">O(log n)</span></td><td><span class="o o--1">O(1)</span></td></tr>
+                <tr><td>Bubble sort<small>Tốt nhất O(n) nếu dừng sớm khi một lượt không có hoán đổi</small></td><td><span class="o o--n">O(n)</span></td><td><span class="o o--n2">O(n²)</span></td><td><span class="o o--n2">O(n²)</span></td><td><span class="o o--1">O(1)</span></td></tr>
+                <tr><td>Selection sort<small>Luôn duyệt hết phần chưa sắp xếp để tìm min</small></td><td><span class="o o--n2">O(n²)</span></td><td><span class="o o--n2">O(n²)</span></td><td><span class="o o--n2">O(n²)</span></td><td><span class="o o--1">O(1)</span></td></tr>
+                <tr><td>Insertion sort<small>Rất nhanh với mảng gần như đã sắp xếp</small></td><td><span class="o o--n">O(n)</span></td><td><span class="o o--n2">O(n²)</span></td><td><span class="o o--n2">O(n²)</span></td><td><span class="o o--1">O(1)</span></td></tr>
+                <tr><td>Quick sort<small>Xấu nhất khi pivot luôn là min/max</small></td><td><span class="o o--nlog">O(n log n)</span></td><td><span class="o o--nlog">O(n log n)</span></td><td><span class="o o--n2">O(n²)</span></td><td><span class="o o--log">O(log n)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap" id="panel-ds" role="tabpanel" aria-labelledby="tab-ds" hidden>
+            <table class="table">
+              <thead><tr><th scope="col">Cấu trúc</th><th scope="col">Đọc / truy cập</th><th scope="col">Tìm kiếm</th><th scope="col">Chèn</th><th scope="col">Xóa</th></tr></thead>
+              <tbody>
+                <tr><td>Mảng<small>Chèn/xóa ở cuối chỉ O(1)</small></td><td><span class="o o--1">O(1)</span></td><td><span class="o o--n">O(n)</span></td><td><span class="o o--n">O(n)</span></td><td><span class="o o--n">O(n)</span></td></tr>
+                <tr><td>Mảng có thứ tự<small>Chèn phải tìm vị trí rồi dời phần tử</small></td><td><span class="o o--1">O(1)</span></td><td><span class="o o--log">O(log n)</span></td><td><span class="o o--n">O(n)</span></td><td><span class="o o--n">O(n)</span></td></tr>
+                <tr><td>Stack<small>Chỉ thao tác ở đỉnh</small></td><td><span class="o o--1">O(1)</span> đỉnh</td><td><span class="o o--n">O(n)</span></td><td><span class="o o--1">O(1)</span> push</td><td><span class="o o--1">O(1)</span> pop</td></tr>
+                <tr><td>Queue<small>Vào ở rear, ra ở front</small></td><td><span class="o o--1">O(1)</span> front</td><td><span class="o o--n">O(n)</span></td><td><span class="o o--1">O(1)</span> enqueue</td><td><span class="o o--1">O(1)</span> dequeue</td></tr>
+                <tr><td>Danh sách liên kết<small>Chèn/xóa ở đầu chỉ O(1)</small></td><td><span class="o o--n">O(n)</span></td><td><span class="o o--n">O(n)</span></td><td><span class="o o--n">O(n)</span></td><td><span class="o o--n">O(n)</span></td></tr>
+                <tr><td>Cây nhị phân tìm kiếm<small>Xấu nhất O(n) khi cây suy biến thành "đường thẳng"</small></td><td>—</td><td><span class="o o--log">O(log n)</span></td><td><span class="o o--log">O(log n)</span></td><td><span class="o o--log">O(log n)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="legend" aria-label="Chú thích màu">
+            <span class="o o--1">O(1) hằng số</span><span class="o o--log">O(log n) logarit</span><span class="o o--n">O(n) tuyến tính</span><span class="o o--nlog">O(n log n)</span><span class="o o--n2">O(n²) bình phương</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Roadmap ================= -->
+    <section class="section" id="lo-trinh" aria-labelledby="lo-trinh-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Lộ trình</p>
+            <h2 class="h-display" id="lo-trinh-title">Còn bao nhiêu ngày <em>đến kì thi?</em></h2>
+          </div>
+          <p>Chọn số ngày bạn còn lại — lộ trình chia sẵn khối lượng mỗi ngày, ưu tiên phần hay ra thi trước.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="tabs" role="tablist" aria-label="Số ngày còn lại">
+            <button class="tab" role="tab" id="tab-3" aria-controls="plan-3" aria-selected="false" tabindex="-1">3 ngày</button>
+            <button class="tab" role="tab" id="tab-7" aria-controls="plan-7" aria-selected="true">7 ngày</button>
+            <button class="tab" role="tab" id="tab-14" aria-controls="plan-14" aria-selected="false" tabindex="-1">14 ngày</button>
+          </div>
+
+          <ol class="plan" id="plan-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+            <li><span class="plan__day">Ngày 1</span><p class="plan__what">Mảng, mảng có thứ tự, Binary search, Big O</p><p class="plan__how">Viết lại 4 thao tác trên mảng và hàm binarySearch không nhìn tài liệu; tự đếm số bước.</p></li>
+            <li><span class="plan__day">Ngày 2</span><p class="plan__what">Bubble, Selection, Insertion, Quick sort</p><p class="plan__how">Chạy tay mỗi thuật toán trên một mảng 6 phần tử, ghi trạng thái sau từng lượt.</p></li>
+            <li><span class="plan__day">Ngày 3</span><p class="plan__what">Stack &amp; Queue, Đệ quy, Danh sách liên kết, Cây nhị phân</p><p class="plan__how">Vẽ con trỏ khi chèn/xóa node; buổi tối làm một đề thi thử có bấm giờ.</p></li>
+          </ol>
+
+          <ol class="plan" id="plan-7" role="tabpanel" aria-labelledby="tab-7">
+            <li><span class="plan__day">Ngày 1</span><p class="plan__what">Mảng &amp; Big O</p><p class="plan__how">Đọc, tìm, chèn, xóa; đếm bước trường hợp xấu nhất; phân biệt O(1), O(n), O(n²).</p></li>
+            <li><span class="plan__day">Ngày 2</span><p class="plan__what">Mảng có thứ tự &amp; Binary search</p><p class="plan__how">Chèn giữ thứ tự, linear search cải tiến, binary search; dùng mô phỏng ở trên để tự kiểm tra.</p></li>
+            <li><span class="plan__day">Ngày 3</span><p class="plan__what">Bubble, Selection, Insertion sort</p><p class="plan__how">Chạy tay, đếm số phép so sánh và hoán đổi; so sánh trường hợp tốt và xấu nhất.</p></li>
+            <li><span class="plan__day">Ngày 4</span><p class="plan__what">Đệ quy &amp; Quick sort</p><p class="plan__how">Vẽ cây lời gọi cho giai thừa, Fibonacci; phân hoạch quanh pivot từng bước.</p></li>
+            <li><span class="plan__day">Ngày 5</span><p class="plan__what">Stack &amp; Queue</p><p class="plan__how">Cài đặt bằng mảng với top / front / rear; xử lý trường hợp rỗng và đầy.</p></li>
+            <li><span class="plan__day">Ngày 6</span><p class="plan__what">Danh sách liên kết &amp; Cây nhị phân</p><p class="plan__how">Chèn/xóa node ở đầu, giữa, cuối; duyệt preorder, inorder, postorder; tìm và chèn trên BST.</p></li>
+            <li><span class="plan__day">Ngày 7</span><p class="plan__what">Tổng ôn &amp; đề thi thử</p><p class="plan__how">Làm đề có bấm giờ, xem lại bảng độ phức tạp và các mục "Bẫy hay gặp" của từng chương.</p></li>
+          </ol>
+
+          <ol class="plan" id="plan-14" role="tabpanel" aria-labelledby="tab-14" hidden>
+            <li><span class="plan__day">Ngày 1–2</span><p class="plan__what">Mảng &amp; Big O</p><p class="plan__how">Nắm chắc cách đếm bước — nền tảng cho mọi chương sau.</p></li>
+            <li><span class="plan__day">Ngày 3–4</span><p class="plan__what">Mảng có thứ tự &amp; Binary search</p><p class="plan__how">Code lại cả phiên bản lặp và đệ quy của binary search.</p></li>
+            <li><span class="plan__day">Ngày 5–6</span><p class="plan__what">Bubble, Selection, Insertion sort</p><p class="plan__how">Mỗi thuật toán làm 3 bài chạy tay với mảng khác nhau (ngẫu nhiên, đã sắp xếp, sắp xếp ngược).</p></li>
+            <li><span class="plan__day">Ngày 7</span><p class="plan__what">Stack &amp; Queue</p><p class="plan__how">Cài đặt, ứng dụng kiểm tra dấu ngoặc, đảo chuỗi.</p></li>
+            <li><span class="plan__day">Ngày 8–9</span><p class="plan__what">Đệ quy &amp; Quick sort</p><p class="plan__how">Viết đệ quy theo 4 bước; phân tích vì sao Quick sort xấu nhất là O(n²).</p></li>
+            <li><span class="plan__day">Ngày 10–11</span><p class="plan__what">Danh sách liên kết</p><p class="plan__how">Toàn bộ thao tác với con trỏ, malloc / free, xử lý danh sách rỗng.</p></li>
+            <li><span class="plan__day">Ngày 12</span><p class="plan__what">Cây nhị phân</p><p class="plan__how">Duyệt cây, BST: tìm, chèn, xóa (lá, một con, hai con).</p></li>
+            <li><span class="plan__day">Ngày 13–14</span><p class="plan__what">Đề thi thử &amp; sửa lỗi</p><p class="plan__how">Hai đề bấm giờ; ghi lại lỗi sai và ôn lại đúng chương đó.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Quiz ================= -->
+    <section class="section" id="quiz" aria-labelledby="quiz-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Tự kiểm tra</p>
+            <h2 class="h-display" id="quiz-title">Sáu câu, <em>năm phút</em></h2>
+          </div>
+          <p>Trả lời nhanh để biết chương nào cần ôn thêm. Mỗi câu có giải thích ngay sau khi chọn.</p>
+        </div>
+        <div class="quiz"></div>
+        <p class="quiz__score" id="quiz-score" aria-live="polite">Chưa trả lời câu nào</p>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta reveal">
+          <p class="eyebrow" style="color:rgba(255,255,255,.75)">Đêm trước kì thi</p>
+          <h2 class="h-display" id="cta-title">Chỉ còn một tối? <em>Bắt đầu từ đây.</em></h2>
+          <p>Làm một đề thi thử có bấm giờ, đọc cheatsheet một trang, rồi mở chương bạn sai nhiều nhất.</p>
+          <div class="cta__actions">
+            <a class="btn btn--primary" href="de-thi-thu.html">Làm đề thi thử</a>
+            <a class="btn btn--secondary" href="cheatsheet.html">Mở cheatsheet</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p style="margin:0">DSA Ôn thi — tài liệu ôn tập do sinh viên tự soạn, bám theo nội dung môn Thực hành CTDL &amp; GT.</p>
+      <nav aria-label="Liên kết cuối trang">
+        <a href="#chuong">Các chương</a>
+        <a href="#big-o">Big O</a>
+        <a href="#lo-trinh">Lộ trình</a>
+        <a href="#quiz">Tự kiểm tra</a>
+        <a href="de-thi-thu.html">Đề thi thử</a>
+        <a href="cheatsheet.html">Cheatsheet</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/hero.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

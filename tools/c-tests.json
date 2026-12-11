@@ -1,0 +1,1126 @@
+{
+  "binary_search_recursive.c": [
+    {
+      "in": "",
+      "out": "Vi tri cua 3: 2\nVi tri cua 10: -1"
+    }
+  ],
+  "bai1_insert.c": [
+    {
+      "in": "6\n-1 3 12 27 36 100\n4\n",
+      "out": "-1 3 4 12 27 36 100"
+    },
+    {
+      "in": "8\n1 2 3 3 4 9 15 22\n3\n",
+      "out": "1 2 3 3 3 4 9 15 22"
+    },
+    {
+      "in": "9\n-17 -16 -10 3 9 10 126 130 290\n-100\n",
+      "out": "-100 -17 -16 -10 3 9 10 126 130 290"
+    },
+    {
+      "in": "3\n1 2 3\n99\n",
+      "out": "1 2 3 99"
+    }
+  ],
+  "bai2_linear.c": [
+    {
+      "in": "6\n-1 3 12 27 36 100\n12\n",
+      "out": "2"
+    },
+    {
+      "in": "8\n1 2 3 3 4 9 15 22\n3\n",
+      "out": "2"
+    },
+    {
+      "in": "9\n-17 -16 -10 3 9 10 126 130 290\n291\n",
+      "out": "Not found!"
+    }
+  ],
+  "bai3_binary.c": [
+    {
+      "in": "6\n-1 3 12 27 36 100\n12\n",
+      "out": "2"
+    },
+    {
+      "in": "8\n1 2 3 3 4 9 15 22\n3\n",
+      "out": "3"
+    },
+    {
+      "in": "9\n-17 -16 -10 3 9 10 126 130 290\n291\n",
+      "out": "Not found!"
+    },
+    {
+      "in": "9\n1 2 3 4 5 6 7 8 9\n9\n",
+      "out": "8"
+    },
+    {
+      "in": "1\n5\n5\n",
+      "out": "0"
+    }
+  ],
+  "bai4_counting.c": [
+    {
+      "in": "6\n-1 3 12 27 36 100\n12\n",
+      "out": "stepLinear = 3\nstepBinary = 1"
+    },
+    {
+      "in": "8\n1 2 3 3 4 9 15 22\n3\n",
+      "out": "stepLinear = 3\nstepBinary = 1"
+    },
+    {
+      "in": "9\n-17 -16 -10 3 9 10 126 130 290\n11\n",
+      "out": "stepLinear = 7\nstepBinary = 3",
+      "note": "slide ghi stepBinary = 4 (khác quy ước đếm) - xem FAQ bai 4"
+    }
+  ],
+  "venha1_float.c": [
+    {
+      "in": "6\n-1.5 3 12.25 27 36 100\n4.5\n",
+      "out": "-1.50 3.00 4.50 12.25 27.00 36.00 100.00\nLinear: 2\nBinary: 2"
+    }
+  ],
+  "venha2_string.c": [
+    {
+      "in": "abcdfgh\nf\n",
+      "out": "Chuoi da sap xep tang dan.\nLinear search: 4\nBinary search: 4"
+    },
+    {
+      "in": "aabbbcd\nb\n",
+      "out": "Chuoi da sap xep tang dan.\nLinear search: 2\nBinary search: 3"
+    },
+    {
+      "in": "hello\nl\n",
+      "out": "Chuoi chua sap xep tang dan."
+    }
+  ],
+  "venha3_missing.c": [
+    {
+      "in": "bcdefghijklmnopqrstuvwxyz\n",
+      "out": "a at 0 is missing!\nabcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "in": "abcdefghiklmnopqrstuvwxyz\n",
+      "out": "j at 9 is missing!\nabcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "in": "abcdefghijklmnopqrstuvwxy\n",
+      "out": "z at 25 is missing!\nabcdefghijklmnopqrstuvwxyz"
+    }
+  ],
+  "mang_khai_bao.c": [
+    {
+      "in": "",
+      "out": "sum1 = 90, sum2 = 166\n0 1 2 3 4\n  1.0  2.0  3.0  4.0\n  5.0  6.0  7.0  8.0\n  9.0 10.0 11.0 12.0\ntable[1][2] = 7.0"
+    }
+  ],
+  "mang_thao_tac.c": [
+    {
+      "in": "",
+      "out": "a[3] = 8\nTim 8: chi so 3\nTim 5: chi so -1\n1 3 -8 0 2 1 2 3 8\n1 3 -8 0 8 2 1 2 3\n1 3 -8 0 1 2 3"
+    }
+  ],
+  "mang_bai1_search.c": [
+    {
+      "in": "3\n2 -3 7\n7\n",
+      "out": "Found 7 at 2"
+    },
+    {
+      "in": "6\n1 1 1 1 2 1\n1\n",
+      "out": "Found 1 at 0"
+    },
+    {
+      "in": "9\n1 2 2 4 2 1 4 -4 9\n-4\n",
+      "out": "Found -4 at 7"
+    },
+    {
+      "in": "9\n0 1 1 0 1 1 0 1 0\n2\n",
+      "out": "Not found!"
+    }
+  ],
+  "mang_bai2_insert.c": [
+    {
+      "in": "5\n3 1 5 7 4\n8\n2\n",
+      "out": "3 1 8 5 7 4"
+    },
+    {
+      "in": "7\n1 2 3 4 5 6 -7\n-8\n3\n",
+      "out": "1 2 3 -8 4 5 6 -7"
+    },
+    {
+      "in": "9\n1 2 2 4 2 1 4 -4 9\n10\n9\n",
+      "out": "1 2 2 4 2 1 4 -4 9 10"
+    },
+    {
+      "in": "4\n-2 5 12 -3\n0\n0\n",
+      "out": "0 -2 5 12 -3"
+    }
+  ],
+  "mang_bai3_delete.c": [
+    {
+      "in": "5\n1 4 3 7 5\n2\n",
+      "out": "1 4 7 5"
+    },
+    {
+      "in": "7\n1 2 3 4 5 6 -7\n4\n",
+      "out": "1 2 3 4 6 -7"
+    },
+    {
+      "in": "9\n1 2 2 4 2 1 4 -4 9\n8\n",
+      "out": "1 2 2 4 2 1 4 -4"
+    },
+    {
+      "in": "4\n-2 5 12 -3\n0\n",
+      "out": "5 12 -3"
+    }
+  ],
+  "mang_hw1_nearest.c": [
+    {
+      "in": "6\n-1.02\n0\n1.24\n1.32\n-2.12\n3.23\n1\n",
+      "out": "1.24 at index 2 nearest to 1"
+    }
+  ],
+  "mang_hw2_char.c": [
+    {
+      "in": "DataStructureAndAlgorithm\nA\n",
+      "out": "Found A at 1"
+    },
+    {
+      "in": "MmMmMmmM\nm\n",
+      "out": "Found m at 0"
+    },
+    {
+      "in": "BinarySearch\nT\n",
+      "out": "Not found!",
+      "note": "slide: PhamNhungLam (doi chuoi co ten nguoi)"
+    }
+  ],
+  "mang_hw3_serial.c": [
+    {
+      "in": "4\n8\n01sd203a\n98kay780\nN1h2u3ng\ndsa2026x\ndsa2026x\n",
+      "out": "Found dsa2026x at 3",
+      "note": "doi chuoi co ten nguoi"
+    },
+    {
+      "in": "5\n3\n2k3\n2k4\n2k2\n3j3\n2k2\n2k2\n",
+      "out": "Found 2k2 at 2"
+    }
+  ],
+  "mang_hw4_insert_char.c": [
+    {
+      "in": "DataStructureAndAlgorithm\nA 3\n",
+      "out": "DatAaStructureAndAlgorithm"
+    },
+    {
+      "in": "MmMmMmmM\nm 0\n",
+      "out": "mMmMmMmmM"
+    },
+    {
+      "in": "thCTDL&G\nT 8\n",
+      "out": "thCTDL&GT"
+    }
+  ],
+  "mang_hw5_insert_str.c": [
+    {
+      "in": "3 4\nabcd\nmnop\nefgh\n1\nijkl\n",
+      "out": "abcd ijkl mnop efgh"
+    },
+    {
+      "in": "9 10\n00applepie\n01vnuhcmus\n02sunshine\n03starfish\n04rainbows\n05shjkadkj\n06thctdlgt\n0716TTHusm\n0922KDLusm\n8\n0822TTHusm\n",
+      "out": "00applepie 01vnuhcmus 02sunshine 03starfish 04rainbows 05shjkadkj 06thctdlgt 0716TTHusm 0822TTHusm 0922KDLusm"
+    }
+  ],
+  "mang_hw6_insert_multi.c": [
+    {
+      "in": "5\n2.2 -3.0 19.12 -10.22 9.0\n3\n3.0 1\n-2.5 3\n0.0 4\n",
+      "out": "2.2 3.0 -3.0 19.12 -2.5 -10.22 0.0 9.0"
+    },
+    {
+      "in": "10\n0.2 0.3 0.5 0.7 0.8 1.0 1.2 1.3 1.4 1.6\n7\n0.1 0\n0.4 2\n0.6 3\n0.9 5\n1.1 6\n1.5 9\n1.7 10\n",
+      "out": "0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5 1.6 1.7"
+    }
+  ],
+  "mang_hw7_applepie.c": [
+    {
+      "in": "2\n01dkshgbkb\n02kshdkjhk\n2\n03jkashjhj\n00djhkfdhf\n",
+      "out": "00djhkfdhf\n01dkshgbkb\n02kshdkjhk\n03jkashjhj"
+    },
+    {
+      "in": "6\n01vnuhcmus\n03starfish\n04rainbows\n05shjkadkj\n0716TTHusm\n0922KDLusm\n4\n02sunshine\n00applepie\n0822TTHusm\n06thctdlgt\n",
+      "out": "00applepie\n01vnuhcmus\n02sunshine\n03starfish\n04rainbows\n05shjkadkj\n06thctdlgt\n0716TTHusm\n0822TTHusm\n0922KDLusm"
+    }
+  ],
+  "mang_hw8_delete_char.c": [
+    {
+      "in": "DataStructureAndAlgorithm\n3\n",
+      "out": "DatStructureAndAlgorithm"
+    },
+    {
+      "in": "MmMmMmmM\n7\n",
+      "out": "MmMmMmm"
+    },
+    {
+      "in": "thCTDL&GT\n8\n",
+      "out": "thCTDL&G"
+    }
+  ],
+  "mang_hw9_mines.c": [
+    {
+      "in": "3\n1.4 2.74\n-2.3 9.2\n0.5 -0.5\n-2.3 9.2\n",
+      "out": "1.4 2.74\n0.5 -0.5\nDelete -2.3 9.2 at 1"
+    },
+    {
+      "in": "5\n-0.87878 1.274\n76.498 -10.938793\n8237.20 3873.2\n76.34 9.676\n8237.20 3873.2\n8237.20 3873.2\n",
+      "out": "-0.87878 1.274\n76.498 -10.938793\n76.34 9.676\nDelete 8237.20 3873.2 at 2, 4"
+    },
+    {
+      "in": "4\n1 1\n2 2\n3 3\n4 4\n5 5\n",
+      "out": "1 1\n2 2\n3 3\n4 4\nCan not delete 5 5 from the array!"
+    }
+  ],
+  "mang_hw10_1_poison.c": [
+    {
+      "in": "gdfjhhghjhgdgsfjhhag\n1\nhhg\n",
+      "out": "1 hhg 4"
+    },
+    {
+      "in": "hdsa2023u872hdsa2023hs726ctdlctdlgfd7w7sgd89a7dsa76s82ctdl2023j92jcdt2\n2\nctdl\ndsa2023\n",
+      "out": "3 ctdl 25, 29, 54\n2 dsa2023 1, 13",
+      "note": "slide ghi 14, 18, 43 (lech 11) - xem FAQ"
+    },
+    {
+      "in": "89324y7w9ui3jbwediugd78uawihdioyqwt8eh1298ey89128uyeiugqwhbdoijwq89dhawuidhn98qwdj9832897jkwhdhsa\n3\ntrojan\nbotnet\nrootkit\n",
+      "out": "0 trojan\n0 botnet\n0 rootkit",
+      "note": "doi ten nguoi thanh ten ma doc"
+    }
+  ],
+  "mang_hw10_2_clean.c": [
+    {
+      "in": "gdfjhhghjhgdgsfjhhag\n1\nhhg\n",
+      "out": "gdfjhjhgdgsfjhhag"
+    },
+    {
+      "in": "hdsa2023u872hdsa2023hs726ctdlctdlgfd7w7sgd89a7dsa76s82ctdl2023j92jcdt2\n2\nctdl\ndsa2023\n",
+      "out": "hu872hhs726gfd7w7sgd89a7dsa76s822023j92jcdt2"
+    },
+    {
+      "in": "89324y7w9ui3jbwediugd78uawihdioyqwt8eh1298ey89128uyeiugqwhbdoijwq89dhawuidhn98qwdj9832897jkwhdhsa\n3\ntrojan\nbotnet\nrootkit\n",
+      "out": "89324y7w9ui3jbwediugd78uawihdioyqwt8eh1298ey89128uyeiugqwhbdoijwq89dhawuidhn98qwdj9832897jkwhdhsa"
+    }
+  ],
+  "mang_hw10_3_mutate.c": [
+    {
+      "in": "gdfjhhghjhgdgsfjhhag\n1\nhhg\n",
+      "out": "gdfjhihighhjhgdgsfjhhag"
+    },
+    {
+      "in": "hdsa2023u872hdsa2023hs726ctdlctdlgfd7w7sgd89a7dsa76s82ctdl2023j92jcdt2\n2\nctdl\ndsa2023\n",
+      "out": "hdestab23012334u872hdestab23012334hs726cdtudelmcdtudelmgfd7w7sgd89a7dsa76s82cdtudelm2023j92jcdt2"
+    },
+    {
+      "in": "89324y7w9ui3jbwediugd78uawihdioyqwt8eh1298ey89128uyeiugqwhbdoijwq89dhawuidhn98qwdj9832897jkwhdhsa\n3\ntrojan\nbotnet\nrootkit\n",
+      "out": "89324y7w9ui3jbwediugd78uawihdioyqwt8eh1298ey89128uyeiugqwhbdoijwq89dhawuidhn98qwdj9832897jkwhdhsa"
+    }
+  ],
+  "bigo_dem_buoc.c": [
+    {
+      "in": "",
+      "out": "     n   O(1)  O(logn)     O(n)     O(n^2)\n     8      1        3        8         64\n    16      1        4       16        256\n  1024      1       10     1024    1048576\n  4096      1       12     4096   16777216"
+    }
+  ],
+  "bigo_ham_ho_tro.c": [
+    {
+      "in": "",
+      "match": [
+        "^Mang ngau nhien: (-?\\d+ ){9}-?\\d+$",
+        "^Sau swap: x = 7, y = 3$",
+        "^Trung binh cua 1 2 3 4: 2\\.50$"
+      ]
+    }
+  ],
+  "bigo_lop1_linear.c": [
+    {
+      "in": "",
+      "match": [
+        "Trung binh \\(k = 100\\): \\d\\.\\d\\d",
+        "Trung binh \\(k = 10000\\): 5\\.[3-6]\\d"
+      ],
+      "note": "ly thuyet 5.5"
+    }
+  ],
+  "bigo_lop2_binary.c": [
+    {
+      "in": "",
+      "match": [
+        "Trung binh \\(k = 10000\\): 2\\.(8[5-9]|9[0-5])"
+      ],
+      "note": "ly thuyet 2.9"
+    }
+  ],
+  "bigo_lop3_insert.c": [
+    {
+      "in": "",
+      "match": [
+        "Trung binh \\(k = 10000\\): 6\\.[4-6]\\d"
+      ],
+      "note": "ly thuyet 6.5"
+    }
+  ],
+  "bigo_lop4_delete.c": [
+    {
+      "in": "",
+      "match": [
+        "Trung binh \\(k = 10000\\): 4\\.[4-6]\\d"
+      ],
+      "note": "ly thuyet 4.5"
+    }
+  ],
+  "bigo_hw1_minindex.c": [
+    {
+      "in": "",
+      "out": "minIndex = 3 (comps = 11)\n=== 100 lan chay, n = 10 ===\ncomps = 9: 100 lan\nTrung binh: 9.00\n=== 1000 lan chay, n = 10 ===\ncomps = 9: 1000 lan\nTrung binh: 9.00"
+    }
+  ],
+  "bigo_hw2_scores.c": [
+    {
+      "in": "",
+      "match": [
+        "da sap xep dung: co",
+        "Trung binh comparison \\(n = 40\\): 780\\.00",
+        "^\\s+160\\s+12720\\s+0\\.497$"
+      ]
+    }
+  ],
+  "bigo_hw3_bubble.c": [
+    {
+      "in": "",
+      "match": [
+        "n =  20, 10000 lan: comps TB =\\s+190\\.00",
+        "n = 100,  1000 lan: comps TB =\\s+4950\\.00"
+      ]
+    }
+  ],
+  "bigo_hw4_expired.c": [
+    {
+      "in": "",
+      "match": [
+        "Hai cach con lai cung so nam: co",
+        "caseA: so sanh TB = 100\\.0,",
+        "caseB: so sanh TB = 50\\d\\d\\.\\d"
+      ]
+    }
+  ],
+  "bigo_hw5_negsum.c": [
+    {
+      "in": "",
+      "match": [
+        "tong am = -8, so phep gan = 3",
+        "Trung binh: [45]\\.\\d{3}"
+      ]
+    }
+  ],
+  "bigo_hw6_maxproduct.c": [
+    {
+      "in": "",
+      "match": [
+        "max = 12, steps = 6",
+        "N = 50: steps = 1225",
+        "Trung binh assigns: 1\\.[3-7]\\d\\d"
+      ]
+    }
+  ],
+  "bigo_hw7_ascending.c": [
+    {
+      "in": "",
+      "out": "2354: khong, 1 phep so sanh\n2323: khong, 2 phep so sanh\n3345: tang dan, 3 phep so sanh\nTong so phep so sanh: 15930\nTrung binh (1000..9999): 1.7700"
+    }
+  ],
+  "bigo_hw8_shell.c": [
+    {
+      "in": "",
+      "out": "d = 10: assigns = 20, shifts =  6\nd =  5: assigns = 30, shifts =  7\nd =  2: assigns = 36, shifts = 20\nd =  1: assigns = 38, shifts =  5\nTong: assigns = 124, shifts = 38\n0 1 2 3 3 4 8 9 10 12 17 18 21 21 23 29 34 37 44 88"
+    }
+  ],
+  "bubble_demo.c": [
+    {
+      "in": "",
+      "out": "Sau luot 1: 2 4 1 3 7\nSau luot 2: 2 1 3 4 7\nSau luot 3: 1 2 3 4 7\nSau luot 4: 1 2 3 4 7"
+    }
+  ],
+  "bubble_bai1.c": [
+    {
+      "in": "5\n6 5 4 3 3\n",
+      "out": "3 3 4 5 6"
+    },
+    {
+      "in": "10\n58 51 9 68 48 83 74 27 57 18\n",
+      "out": "9 18 27 48 51 57 58 68 74 83"
+    },
+    {
+      "in": "20\n-50 40 2 10 126 -59 -34 130 -48 -4 64 -51 -36 134 5 105 6 -23 14 72\n",
+      "out": "-59 -51 -50 -48 -36 -34 -23 -4 2 5 6 10 14 40 64 72 105 126 130 134"
+    },
+    {
+      "in": "50\n-72 235 264 197 244 174 316 208 64 222 -12 103 100 -138 -146 106 -83 200 205 13 8 317 95 -11 -115 -75 95 -139 179 146 -105 109 31 161 309 -75 337 275 135 -97 148 273 156 250 286 161 6 205 -137 214\n",
+      "out": "-146 -139 -138 -137 -115 -105 -97 -83 -75 -75 -72 -12 -11 6 8 13 31 64 95 95 100 103 106 109 135 146 148 156 161 161 174 179 197 200 205 205 208 214 222 235 244 250 264 273 275 286 309 316 317 337"
+    }
+  ],
+  "bubble_bai1_random.c": [
+    {
+      "in": "30\n",
+      "match": [
+        "^Sau:\\s+(-?\\d+ ){29}-?\\d+$",
+        "Da sap xep tang dan: co"
+      ]
+    }
+  ],
+  "bubble_bai2_count.c": [
+    {
+      "in": "",
+      "match": [
+        "=== k = 10000 ===\\nObservation",
+        "^swaps\\s+\\|( +\\d+){5} \\| 2[12]\\.\\d\\d$"
+      ],
+      "note": "swaps TB ly thuyet n(n-1)/4 = 22.5"
+    }
+  ],
+  "bubble_hw1_float.c": [
+    {
+      "in": "6\n3.5 -1.25 2 0 -7.75 2\n",
+      "out": "-7.75 -1.25 0 2 2 3.5",
+      "note": "test tu soan"
+    }
+  ],
+  "bubble_hw1_string.c": [
+    {
+      "in": "30\n",
+      "match": [
+        "^DataStructure -> DSaacerrtttuu$",
+        "^Sap xep:\\s+[A-Za-z]{30}$",
+        "^Tang dan: co$"
+      ]
+    }
+  ],
+  "bubble_hw1_triple.c": [
+    {
+      "in": "3\n1 1 1\n0 0 0\n2 0 -1\n",
+      "out": "(2, 0, -1)  F = -1\n(0, 0, 0)  F = 0\n(1, 1, 1)  F = 2",
+      "note": "test tu soan"
+    }
+  ],
+  "bubble_hw2_similarity.c": [
+    {
+      "in": "",
+      "match": [
+        "^Phuong an 1: 5 3 1 8$",
+        "^Phuong an 2: 1 3 5 8$",
+        "^Phuong an 2: so sanh TB = 49\\d\\d"
+      ]
+    }
+  ],
+  "sort_selection_demo.c": [
+    {
+      "in": "",
+      "out": "Sau luot 1: 1 2 7 4 3\nSau luot 2: 1 2 7 4 3\nSau luot 3: 1 2 3 4 7\nSau luot 4: 1 2 3 4 7"
+    }
+  ],
+  "sort_insertion_demo.c": [
+    {
+      "in": "",
+      "out": "Buoc 1: 2 4 7 1 3\nBuoc 2: 2 4 7 1 3\nBuoc 3: 1 2 4 7 3\nBuoc 4: 1 2 3 4 7"
+    }
+  ],
+  "sort_bai1_selection.c": [
+    {
+      "in": "5\n6 5 4 3 3\n",
+      "match": [
+        "^3 3 4 5 6\\s*$",
+        "^Da sap xep tang dan: co$"
+      ]
+    },
+    {
+      "in": "10\n58 51 9 68 48 83 74 27 57 18\n",
+      "match": [
+        "^9 18 27 48 51 57 58 68 74 83\\s*$",
+        "^Da sap xep tang dan: co$"
+      ],
+      "note": "test tu soan"
+    }
+  ],
+  "sort_bai2_selection_count.c": [
+    {
+      "in": "",
+      "match": [
+        "^comps = 45, swaps = [0-9]$",
+        "=== k = 100000 ===\\ncomps TB = 45\\.00, swaps TB = 7\\.0\\d"
+      ],
+      "note": "swaps TB ly thuyet n - H_n = 7.07"
+    }
+  ],
+  "sort_bai3_insertion.c": [
+    {
+      "in": "",
+      "out": "Mang ban dau: 12 11 13 5 6\nBuoc 1: 11 12 13 5 6   (comps = 1, shifts = 1)\nBuoc 2: 11 12 13 5 6   (comps = 1, shifts = 0)\nBuoc 3: 5 11 12 13 6   (comps = 3, shifts = 3)\nBuoc 4: 5 6 11 12 13   (comps = 4, shifts = 3)\nMang sau khi sap xep: 5 6 11 12 13\nTong: comps = 9, shifts = 7"
+    }
+  ],
+  "sort_bai4_compare.c": [
+    {
+      "in": "",
+      "match": [
+        "^k = 100000 \\| selection: comps 45\\.00, swaps 7\\.0\\d, tong 52\\.0\\d \\| insertion: comps 29\\.[3-8]\\d, shifts 22\\.[3-7]\\d",
+        "^gia tri \\| swaps \\| shifts$"
+      ]
+    }
+  ],
+  "sort_ex1_count.c": [
+    {
+      "in": "",
+      "out": "Mang: 3 1 8 2 6 5 3 9 1 0\nbubbleSort   : comps = 45, swaps  = 25, steps = 70\nselectionSort: comps = 45, swaps  =  6, steps = 51\ninsertionSort: comps = 32, shifts = 25, steps = 57\nKet qua: 0 1 1 2 3 3 5 6 8 9"
+    }
+  ],
+  "sort_ex2_desc.c": [
+    {
+      "in": "",
+      "match": [
+        "^Mang goc : 3 1 8 2 6 5 3 9 1 0\\s*\\nbubble   : 9 8 6 5 3 3 2 1 1 0\\s*\\nselection: 9 8 6 5 3 3 2 1 1 0\\s*\\ninsertion: 9 8 6 5 3 3 2 1 1 0\\s*\\nGiam dan: co",
+        "Giam dan: co[\\s\\S]*Giam dan: co"
+      ]
+    }
+  ],
+  "sort_ex3_stats.c": [
+    {
+      "in": "",
+      "match": [
+        "^ 10 \\| bubble     \\|",
+        "^    \\| selection  \\|  4950\\.0 \\|",
+        "^    \\| insertion  \\|  2[45]\\d\\d\\.\\d \\|"
+      ]
+    }
+  ],
+  "sq_stack_demo.c": [
+    {
+      "in": "",
+      "out": "Stack: -5 2 4 (top = 2)\nStack: -5 2 4 3 (top = 3)\npop: 3\npop: 4\nStack: -5 2 (top = 1)\npeek: 2\nisEmpty: false"
+    }
+  ],
+  "sq_queue_demo.c": [
+    {
+      "in": "",
+      "out": "Queue: -5 2 4 (head = 0, tail = 2)\nQueue: -5 2 4 3 (head = 0, tail = 3)\nget: -5\nQueue: 2 4 3 (head = 1, tail = 3)\nfront: 2"
+    }
+  ],
+  "sq_cqueue_demo.c": [
+    {
+      "in": "",
+      "out": "Queue: 1 2 3 4 (head = 0, tail = 3, count = 4)\nput 5: Queue is full\nget: 1\nput 5: ok\nQueue: 2 3 4 5 (head = 1, tail = 0, count = 4)\nrear: 5"
+    }
+  ],
+  "sq_bai1_stack.c": [
+    {
+      "in": "",
+      "match": [
+        "^Stack: 1 -2 3 -4 5  <- top = 4$",
+        "^push -6:\\s*\\nStack is full\\.",
+        "^pop 0: 5$",
+        "^pop 4: 1\\nStack: \\(rong\\)$"
+      ]
+    }
+  ],
+  "sq_bai2_queue.c": [
+    {
+      "in": "",
+      "match": [
+        "^Queue: 1 -2 3 -4 5  head = 0, tail = 4$",
+        "^put -6:\\s*\\nQueue is full\\.",
+        "^get 0: 1$",
+        "^get 4: 5\\nQueue: \\(rong\\)  head = 5, tail = 4$"
+      ]
+    }
+  ],
+  "sq_bai3_cqueue.c": [
+    {
+      "in": "",
+      "match": [
+        "^Put\\(9\\)\\n  Queue: -5 2 4 -3 1 0 9  \\| head = 0, tail = 6$",
+        "^Put\\(8\\)\\n  Queue: 0 9 8  \\| head = 5, tail = 0$",
+        "^Get -> 8\\n  Queue: 4 -3  \\| head = 1, tail = 2\\s*$"
+      ]
+    }
+  ],
+  "sq_hw1_reverse.c": [
+    {
+      "in": "abcdef\n",
+      "out": "Cach 1 (mang) : fedcba\nCach 2 (stack): fedcba"
+    },
+    {
+      "in": "123456\n",
+      "out": "Cach 1 (mang) : 654321\nCach 2 (stack): 654321"
+    },
+    {
+      "in": "cautrucdulieu\n",
+      "out": "Cach 1 (mang) : ueiludcurtuac\nCach 2 (stack): ueiludcurtuac"
+    }
+  ],
+  "sq_hw2_paren.c": [
+    {
+      "in": "[(2+3)*4}+3\n",
+      "out": "Error at 8\n[(2+3)*4]+3"
+    },
+    {
+      "in": "{-1+2*[3+5*(1-3]:2}-2)\n",
+      "out": "Error at 15, 18, 21\n{-1+2*[3+5*(1-3):2]-2}"
+    },
+    {
+      "in": "(1+2)*3+(4*5)\n",
+      "out": "No error."
+    }
+  ],
+  "sq_hw3_postfix.c": [
+    {
+      "in": "2+3*4-5\n",
+      "out": "234*+5-\nResult = 9"
+    },
+    {
+      "in": "9+8-7*6/2\n",
+      "out": "98+76*2/-\nResult = -4"
+    },
+    {
+      "in": "1*2+3*4-5*6/5*3/9+6/3*5\n",
+      "out": "12*34*+56*5/3*9/-63/5*+\nResult = 22"
+    }
+  ],
+  "sq_hw4_registration.c": [
+    {
+      "in": "",
+      "match": [
+        "^Dang ky 102: bi tu choi",
+        "^Hang doi \\(3 nguoi\\): 101 103 104$",
+        "^Huy 999: khong tim thay$",
+        "^Hang doi \\(3 nguoi\\): 103 104 105$",
+        "^Hang doi \\(0 nguoi\\):\\s*$"
+      ]
+    }
+  ],
+  "sq_hw5_bridge.c": [
+    {
+      "in": "2\n4\n1 2 5 4\n",
+      "out": "6\n5->4->2->1\nTong: 6"
+    },
+    {
+      "in": "1\n3\n3 1 2\n",
+      "out": "6\n3->2->1\nTong: 6"
+    },
+    {
+      "in": "3\n5\n7 2 5 3 4\n",
+      "out": "7\n7->5->4->3->2\nTong: 7"
+    }
+  ],
+  "sq_hw6_wifi.c": [
+    {
+      "in": "",
+      "match": [
+        "^Thiet bi 3: tang 0 day, xep hang cho$",
+        "^Thiet bi 9: CHAN",
+        "^  -> thiet bi 3 \\(dang cho\\) duoc ket noi AP 0 tang 0$",
+        "^Thiet bi 2 roi toa nha$"
+      ]
+    }
+  ],
+  "dq_factorial.c": [
+    {
+      "in": "",
+      "match": [
+        "^Calculate factorial\\(7\\)\\.$",
+        "^            factorial\\(1\\) = 1   <- BASE CASE$",
+        "^Result: factorial\\(7\\) = 5040$",
+        "^Kiem tra ham cua slide: factorial\\(10\\) = 3628800$"
+      ]
+    }
+  ],
+  "dq_lop1_sum.c": [
+    {
+      "in": "5\n3 -1 4 1 5\n",
+      "out": "sum = 12"
+    },
+    {
+      "in": "1\n-7\n",
+      "out": "sum = -7"
+    },
+    {
+      "in": "4\n10 20 30 40\n",
+      "out": "sum = 100"
+    }
+  ],
+  "dq_lop2_sums.c": [
+    {
+      "in": "1\n",
+      "out": "S1(1) = 1.000000\nS2(1) = 0.500000\nS3(1) = 0.500000\nf(1) = 3"
+    },
+    {
+      "in": "5\n",
+      "out": "S1(5) = 2.283333\nS2(5) = 1.141667\nS3(5) = 3.550000\nf(5) = -729"
+    },
+    {
+      "in": "10\n",
+      "out": "S1(10) = 2.928968\nS2(10) = 1.464484\nS3(10) = 7.980123\nf(10) = -472392"
+    }
+  ],
+  "dq_hw1_analyze.c": [
+    {
+      "in": "",
+      "match": [
+        "^ 1 \\|    1    1 \\|    1\\.0    1\\.0 \\|    1    1 \\|      2      2$",
+        "^ 7 \\|   64   64 \\|  140\\.0  140\\.0 \\|   13   13 \\|    324    324$",
+        "^ 8 \\|  128  128 \\|  204\\.0  204\\.0 \\|   21   21 \\|   5832   5832$"
+      ]
+    }
+  ],
+  "dq_hw2_print.c": [
+    {
+      "in": "5\n3 -1 4 1 5\n",
+      "out": "3 -1 4 1 5\n5 1 4 -1 3"
+    },
+    {
+      "in": "1\n9\n",
+      "out": "9\n9"
+    }
+  ],
+  "dq_hw2_linear.c": [
+    {
+      "in": "6\n-1 3 12 27 36 100\n12\n",
+      "out": "2"
+    },
+    {
+      "in": "5\n7 3 3 9 3\n3\n",
+      "out": "1"
+    },
+    {
+      "in": "3\n1 2 3\n9\n",
+      "out": "Not found!"
+    }
+  ],
+  "dq_hw2_binary.c": [
+    {
+      "in": "6\n-1 3 12 27 36 100\n12\n",
+      "out": "2"
+    },
+    {
+      "in": "9\n-17 -16 -10 3 9 10 126 130 290\n290\n",
+      "out": "8"
+    },
+    {
+      "in": "9\n-17 -16 -10 3 9 10 126 130 290\n291\n",
+      "out": "Not found!"
+    },
+    {
+      "in": "1\n5\n5\n",
+      "out": "0"
+    }
+  ],
+  "dq_hw2_stackqueue.c": [
+    {
+      "in": "",
+      "out": "Stack pop: 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1\nQueue get: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20\nCon lai: stack rong, queue rong"
+    }
+  ],
+  "dq_hw3_cards.c": [
+    {
+      "in": "1\n",
+      "match": [
+        "^Bo vao hop: ([0-9]+ )*1\\s*$",
+        "^Kiem tra bang vong lap: khop$",
+        "^Hop rong: co$"
+      ]
+    },
+    {
+      "in": "42\n",
+      "match": [
+        "^Kiem tra bang vong lap: khop$"
+      ]
+    }
+  ],
+  "qs_lop1_partition.c": [
+    {
+      "in": "",
+      "match": [
+        "^   -> 1 3 5 8 7\\s*\\n   tra ve left = 2$",
+        "^   -> 0 2 3 4 5 6 8 9\\s*\\n   tra ve left = 3$",
+        "^   -> 1 7 6 5 4 3 2 8\\s*\\n   tra ve left = 0$",
+        "^  Lan 7 \\(doan \\[3\\.\\.4\\], pivot = 4\\): 1 2 3 4 5 6 7 8\\s*$",
+        "^Tong so lan goi partition: 7 \\(them 6 lan sau lan dau\\)$"
+      ]
+    }
+  ],
+  "qs_lop2_quicksort.c": [
+    {
+      "in": "11\n3 1 2 -4 5 10 6 -4 11 9 -2\n",
+      "out": "-4 -4 -2 1 5 10 6 3 11 9 2\n-4 -4\n1 2 10 6 3 11 9 5\n3 5 10 11 9 6\n6 11 9 10\n9 10 11\n\nMang sau khi sap xep:\n-4 -4 -2 1 2 3 5 6 9 10 11"
+    },
+    {
+      "in": "1\n7\n",
+      "out": "\nMang sau khi sap xep:\n7"
+    },
+    {
+      "in": "5\n5 5 5 5 5\n",
+      "match": [
+        "^5 5 5 5 5$"
+      ]
+    }
+  ],
+  "qs_lop2_lomuto.c": [
+    {
+      "in": "11\n3 1 2 -4 5 10 6 -4 11 9 -2\n",
+      "out": "-4 -4 -2 3 5 10 6 1 11 9 2\n-4 -4\n1 2 10 6 3 11 9 5\n3 5 10 11 9 6\n6 11 9 10\n9 10 11\n\nMang sau khi sap xep:\n-4 -4 -2 1 2 3 5 6 9 10 11"
+    }
+  ],
+  "qs_hw1_counts.c": [
+    {
+      "in": "",
+      "match": [
+        "^Mang Practice 2 \\(n = 11\\): counts = 6$",
+        "^k = 10000: counts trung binh = 6\\.[2-4]\\d\\d$"
+      ]
+    }
+  ],
+  "qs_hw2_compare.c": [
+    {
+      "in": "",
+      "match": [
+        "^a\\. ngau nhien nho \\(n = 5\\)\\n  thuat toan \\| comps \\| moves \\| steps\\n  bubble     \\|     9 \\|     4 \\|    13\\n  selection  \\|    10 \\|     2 \\|    12\\n  insertion  \\|     7 \\|     4 \\|    11\\n  quick      \\|     7 \\|     2 \\|     9$",
+        "^  quick      \\|    49 \\|     5 \\|    54$",
+        "^  quick      \\|   147 \\|     2 \\|   149$"
+      ]
+    }
+  ],
+  "ll_basic.c": [
+    {
+      "in": "",
+      "out": "Ban dau:        8 -> 12 -> 19 -> NULL\ninsertHead(7):  7 -> 8 -> 12 -> 19 -> NULL\ninsertTail(7):  8 -> 12 -> 19 -> 7 -> NULL\nchen 7 sau 12:  8 -> 12 -> 7 -> 19 -> NULL\ndeleteHead:     12 -> 19 -> NULL\ndeleteTail:     8 -> 12 -> NULL\nxoa 12 (giua):  8 -> 19 -> NULL\nsearch(19): co\nsearch(12): khong\nSau freeList:   NULL\n"
+    }
+  ],
+  "ll_lop1.c": [
+    {
+      "in": "",
+      "match": [
+        "^Node address: [0-9A-Fa-fx]+ \\| data = 9\\| next node address = ",
+        "^Node address: [0-9A-Fa-fx]+ \\| data = 8\\| next node address = ",
+        "^Node address: [0-9A-Fa-fx]+ \\| data = 7\\| next node address = ",
+        "^Node address: [0-9A-Fa-fx]+ \\| data = 6\\| next node address = ",
+        "^Node address: [0-9A-Fa-fx]+ \\| data = 5\\| next node address = ",
+        "^Node address: [0-9A-Fa-fx]+ \\| data = 4\\| next node address = ",
+        "^Node address: [0-9A-Fa-fx]+ \\| data = 3\\| next node address = ",
+        "^Node address: [0-9A-Fa-fx]+ \\| data = 2\\| next node address = ",
+        "^Node address: [0-9A-Fa-fx]+ \\| data = 1\\| next node address = ",
+        "^Node address: [0-9A-Fa-fx]+ \\| data = 0\\| next node address = ",
+        "data = 0\\| next node address = (0+|\\(nil\\))$",
+        "^Sau khi them 15 vao dau: 15 9 8 7 6 5 4 3 2 1 0$",
+        "^Sau khi xoa phan tu dau: 9 8 7 6 5 4 3 2 1 0$"
+      ]
+    }
+  ],
+  "ll_lop2.c": [
+    {
+      "in": "",
+      "out": "1.  2 12 9 0 11 3 4 8\n2a. 19 2 12 9 0 11 3 4 8\n2b. 19 2 12 9 0 11 3 4 8 -3\n3a. 2 12 9 0 11 3 4 8 -3\n3b. 2 12 9 0 11 3 4 8\n"
+    }
+  ],
+  "ll_hw1.c": [
+    {
+      "in": "6\n2 3 4 5 6 7\ni 2 1\n",
+      "out": "2 1 3 4 5 6 7\n"
+    },
+    {
+      "in": "6\n2 3 4 5 6 7\nd 2\n",
+      "out": "2 4 5 6 7\n"
+    },
+    {
+      "in": "3\n1 2 3\ni 1 0\ni 5 9\ni 7 4\nd 5\nd 1\nd 9\nd 3\nd 1\nd 1\nd 1\n",
+      "out": "0 1 2 3\n0 1 2 3 9\nVi tri 7 khong hop le\n0 1 2 3\n1 2 3\nVi tri 9 khong hop le\n1 2\n2\n\nVi tri 1 khong hop le\n"
+    }
+  ],
+  "ll_hw4.c": [
+    {
+      "in": "6\n2 3 4 5 6 7\ni 2 1\n",
+      "out": "2 1 3 4 5 6 7\n"
+    },
+    {
+      "in": "6\n2 3 4 5 6 7\nd 2\n",
+      "out": "2 4 5 6 7\n"
+    },
+    {
+      "in": "3\n1 2 3\ni 1 0\ni 5 9\ni 7 4\nd 5\nd 1\nd 9\nd 3\nd 1\nd 1\nd 1\n",
+      "out": "0 1 2 3\n0 1 2 3 9\nVi tri 7 khong hop le\n0 1 2 3\n1 2 3\nVi tri 9 khong hop le\n1 2\n2\n\nVi tri 1 khong hop le\n"
+    }
+  ],
+  "ll_hw2.c": [
+    {
+      "in": "5\n4 9 1 9 6\n6\n1 3 5 7 9 11\n4\n1 6 11 7\n",
+      "out": "insert 4: 4\ninsert 9: 9 4\ninsert 1: 9 4 1\ninsert 9: 9 9 4 1\ninsert 6: 9 9 6 4 1\ndelete 1: 3 5 7 9 11\nKhong co 6\ndelete 6: 3 5 7 9 11\ndelete 11: 3 5 7 9\ndelete 7: 3 5 9\n"
+    }
+  ],
+  "ll_hw3_stack.c": [
+    {
+      "in": "",
+      "out": "Stack (dinh -> day): -1 5 3  [size = 3]\npop -> -1\npeek -> 5\nStack (dinh -> day): 8 5 3  [size = 3]\npop -> 8\npop -> 5\npop -> 3\nStack rong, khong pop duoc\n"
+    }
+  ],
+  "ll_hw3_queue.c": [
+    {
+      "in": "",
+      "out": "Queue (dau -> cuoi): 7 -5 4  [size = 3]\nget -> 7\nfront -> -5\nQueue (dau -> cuoi): -5 4 9  [size = 3]\nget -> -5\nget -> 4\nget -> 9\nQueue rong, khong get duoc\nQueue (dau -> cuoi): 1  [size = 1]\n"
+    }
+  ],
+  "ll_hw5_hotel.c": [
+    {
+      "in": "",
+      "match": [
+        "^Ban dau: 120 phong trong \\(tang tret: 10\\)$",
+        "^Doan 10: 10 khach, truong doan B o P0\\.\\d+$",
+        "^Tang  0  [0-9]{10}##$",
+        "^Doan 3 \\(9 khach\\): B\\[P0\\.\\d+\\]",
+        "^P\\d+\\.\\d+: khong phai phong truong doan$",
+        "^Phong trong sau khi khach le tra phong: 3$",
+        "^Doan 3 \\(11 khach\\):.* X\\[P\\d+\\.\\d+\\] Z\\[P\\d+\\.\\d+\\]$",
+        "^P0\\.\\d+ la truong doan, khong tach rieng duoc$",
+        "^Doan 3 \\(10 khach\\)",
+        "^Doan 3 check-out:( P\\d+\\.\\d+){10}$",
+        "^So phong con trong: 0$",
+        "^So phong con trong: 11$"
+      ]
+    }
+  ],
+  "ll_tl_reverse.c": [
+    {
+      "in": "5\n8 12 19 7 3\n",
+      "out": "So node: 5\nDao nguoc: 3 7 19 12 8\n"
+    },
+    {
+      "in": "1\n42\n",
+      "out": "So node: 1\nDao nguoc: 42\n"
+    },
+    {
+      "in": "0\n",
+      "out": "So node: 0\nDao nguoc:\n"
+    }
+  ],
+  "bt_practice2.c": [
+    {
+      "in": "",
+      "out": "Cay 1.1.1\n  NLR (print): 4 2 1 3 6 5 7\n  LNR        : 1 2 3 4 5 6 7\n  LRN        : 1 3 2 5 7 6 4\nCay 1.1.2\n  NLR (print): 8 3 1 6 4 7 10 14 13\n  LNR        : 1 3 4 6 7 8 10 13 14\n  LRN        : 1 4 7 6 3 13 14 10 8\nCay 1.1.3\n  NLR (print): 50 25 10 4 11 33 40 75 56 52 61 89 82 95\n  LNR        : 4 10 11 25 33 40 50 52 56 61 75 82 89 95\n  LRN        : 4 11 10 40 33 25 52 61 56 82 95 89 75 50"
+    }
+  ],
+  "bt_practice4.c": [
+    {
+      "in": "",
+      "out": "delete(35)\n  case 1: khong tim thay 35\n  NLR: 50 25 10 4 11 33 40 75 56 52 61 89 82 95\n  LNR: 4 10 11 25 33 40 50 52 56 61 75 82 89 95\ndelete(61)\n  case 2: 61 la nut la -> cat khoi cha\n  NLR: 50 25 10 4 11 33 40 75 56 52 89 82 95\n  LNR: 4 10 11 25 33 40 50 52 56 75 82 89 95\ndelete(33)\n  case 3: 33 co 1 con (40) -> noi cha voi con\n  NLR: 50 25 10 4 11 40 75 56 52 89 82 95\n  LNR: 4 10 11 25 40 50 52 56 75 82 89 95\ndelete(89)\n  case 4: 89 co 2 con, con phai 95 la la -> chep 95 len, xoa la\n  NLR: 50 25 10 4 11 40 75 56 52 95 82\n  LNR: 4 10 11 25 40 50 52 56 75 82 95\ndelete(75)\n  case 5: 75 co 2 con, con phai khong la la -> thay bang 82 (nho nhat ben phai)\n  NLR: 50 25 10 4 11 40 82 56 52 95\n  LNR: 4 10 11 25 40 50 52 56 82 95"
+    }
+  ],
+  "bt_hw1.c": [
+    {
+      "in": "",
+      "out": "===== Cay 1.1 =====\n                  15\n            7\n                  14\n      3\n                  13\n            6\n                  12\n1\n                  11\n            5\n                  10\n      2\n                  9\n            4\n                  8\n  level 0: 1\n  level 1: 2 3\n  level 2: 4 5 6 7\n  level 3: 8 9 10 11 12 13 14 15\n===== Cay 1.2 =====\n      76\n                  72\n                        67\n            54\n50\n            23\n                  19\n      17\n                  14\n                        12\n            9\n  level 0: 50\n  level 1: 17 76\n  level 2: 9 23 54\n  level 3: 14 19 72\n  level 4: 12 67\n===== Cay 1.3 =====\n                  35\n            30\n      26\n            20\n15\n                  14\n            12\n      11\n                  9\n            8\n                  6\n  level 0: 15\n  level 1: 11 26\n  level 2: 8 12 20 30\n  level 3: 6 9 14 35\n===== Cay 1.4 =====\n                  2\n            16\n                        4\n                  15\n                        9\n      10\n            11\n3\n            5\n                  6\n      1\n            13\n  level 0: 3\n  level 1: 1 10\n  level 2: 13 5 11 16\n  level 3: 6 15 2\n  level 4: 9 4"
+    }
+  ],
+  "bt_hw2.c": [
+    {
+      "in": "",
+      "out": "===== Cay 1.1 (khong phai BST) =====\n2.1 Tim 25: khong co trong cay\n2.2 Xoa 12: da xoa\n2.3 Chen 23: da chen vao cho trong dau tien theo tang\n2.4 Level 3: 8 9 10 11 15 13 14 23\n    Cay sau 2.2 va 2.3:\n  level 0: 1\n  level 1: 2 3\n  level 2: 4 5 6 7\n  level 3: 8 9 10 11 15 13 14 23\n===== Cay 1.2 (la BST) =====\n2.1 Tim 25: khong co trong cay\n2.2 Xoa 12: da xoa\n2.3 Chen 23: 23 da co trong cay, khong chen trung\n2.4 Level 3: 14 19 72\n    Cay sau 2.2 va 2.3:\n  level 0: 50\n  level 1: 17 76\n  level 2: 9 23 54\n  level 3: 14 19 72\n  level 4: 67\n===== Cay 1.3 (la BST) =====\n2.1 Tim 25: khong co trong cay\n2.2 Xoa 12: da xoa\n2.3 Chen 23: da chen theo luat BST\n2.4 Level 3: 6 9 23 35\n    Cay sau 2.2 va 2.3:\n  level 0: 15\n  level 1: 11 26\n  level 2: 8 14 20 30\n  level 3: 6 9 23 35\n===== Cay 1.4 (khong phai BST) =====\n2.1 Tim 25: khong co trong cay\n2.2 Xoa 12: khong co 12 de xoa\n2.3 Chen 23: da chen vao cho trong dau tien theo tang\n2.4 Level 3: 23 6 15 2\n    Cay sau 2.2 va 2.3:\n  level 0: 3\n  level 1: 1 10\n  level 2: 13 5 11 16\n  level 3: 23 6 15 2\n  level 4: 9 4"
+    }
+  ],
+  "bt_hw3.c": [
+    {
+      "in": "",
+      "out": "===== Cay 1.1 =====\n3.1 Nhanh ngan nhat co 4 nut\n3.2 Level nhieu nut nhat (8 nut): 3\n3.3 Tong cac nut co 1 con = 0\n3.4 Hieu = 0 - 0 = 0\n3.5 Nut gan 0 nhat (lech 1): 1\n===== Cay 1.2 =====\n3.1 Nhanh ngan nhat co 4 nut\n3.2 Level nhieu nut nhat (3 nut): 2 3\n3.3 Tong cac nut co 1 con = 248\n3.4 Hieu = 248 - 185 = 63\n3.5 Nut gan 63 nhat (lech 4): 67\n===== Cay 1.3 =====\n3.1 Nhanh ngan nhat co 3 nut\n3.2 Level nhieu nut nhat (4 nut): 2 3\n3.3 Tong cac nut co 1 con = 42\n3.4 Hieu = 42 - 0 = 42\n3.5 Nut gan 42 nhat (lech 7): 35\n===== Cay 1.4 =====\n3.1 Nhanh ngan nhat co 3 nut\n3.2 Level nhieu nut nhat (4 nut): 2\n3.3 Tong cac nut co 1 con = 5\n3.4 Hieu = 5 - 5 = 0\n3.5 Nut gan 0 nhat (lech 1): 1"
+    }
+  ],
+  "bt_tl_count.c": [
+    {
+      "in": "",
+      "out": "So nut   : 9\nSo la    : 4\nChieu cao: 3\nNho nhat : 1"
+    }
+  ],
+  "bt_practice3.c": [
+    {
+      "in": "",
+      "match": [
+        "^3\\.1 val = 75: tim thay tai dia chi [0-9A-Fa-fx]+ \\| data = 75, con trai = 56, con phai = 89$",
+        "^3\\.2 val = 89: tim thay tai dia chi [0-9A-Fa-fx]+ \\| data = 89, con trai = 82, con phai = 95$",
+        "^3\\.3 val = 33: tim thay tai dia chi [0-9A-Fa-fx]+ \\| data = 33, con trai = NULL, con phai = 40$",
+        "^3\\.4 val = 61: tim thay tai dia chi [0-9A-Fa-fx]+ \\| data = 61, con trai = NULL, con phai = NULL$",
+        "^3\\.5 val = 35: khong tim thay -> search tra ve NULL$"
+      ]
+    }
+  ],
+  "de1_b1.c": [
+    {
+      "in": "8\n42 17 88 5 63 29 71 50\n3\n63 5 40\n",
+      "out": "Mang sau khi sap xep: 5 17 29 42 50 63 71 88\nSo sanh: 17, doi cho: 12\nTim 63: vi tri 5, 2 buoc\nTim 5: vi tri 0, 3 buoc\nTim 40: khong co (-1), 3 buoc"
+    },
+    {
+      "in": "1\n7\n2\n7 8\n",
+      "out": "Mang sau khi sap xep: 7\nSo sanh: 0, doi cho: 0\nTim 7: vi tri 0, 1 buoc\nTim 8: khong co (-1), 1 buoc"
+    }
+  ],
+  "de1_b2.c": [
+    {
+      "in": "A 3\nA 7\nF 1\nA 9\nP\nD 7\nD 4\nR\nP\nD 9\nD 1\nD 3\nP\nA 5\nP\nQ\n",
+      "out": "1 -> 3 -> 7 -> 9 -> NULL (4 node)\nKhong co 4\n9 -> 3 -> 1 -> NULL (3 node)\nNULL (0 node)\n5 -> NULL (1 node)"
+    },
+    {
+      "in": "P\nR\nD 1\nF 2\nF 2\nD 2\nP\nQ\n",
+      "out": "NULL (0 node)\nKhong co 1\n2 -> NULL (1 node)"
+    }
+  ],
+  "de1_b3.c": [
+    {
+      "in": "10\n45 20 70 10 30 60 90 25 35 65\n20\n",
+      "out": "LNR: 10 20 25 30 35 45 60 65 70 90\nNLR: 45 20 10 30 25 35 70 60 65 90\nChieu cao: 3, so la: 5\n20 o level 1\nNLR sau khi xoa 20: 45 25 10 30 35 70 60 65 90"
+    },
+    {
+      "in": "5\n1 2 3 4 5\n9\n",
+      "out": "LNR: 1 2 3 4 5\nNLR: 1 2 3 4 5\nChieu cao: 4, so la: 1\n9 khong co trong cay"
+    },
+    {
+      "in": "3\n8 3 8\n8\n",
+      "out": "LNR: 3 8\nNLR: 8 3\nChieu cao: 1, so la: 1\n8 o level 0\nNLR sau khi xoa 8: 3"
+    }
+  ],
+  "de2_b1.c": [
+    {
+      "in": "6\n5 1 4 2 8 0\n3\n",
+      "out": "Luot 1: 1 4 2 5 0 8\nLuot 2: 1 2 4 0 5 8\nLuot 3: 1 2 0 4 5 8\nLuot 4: 1 0 2 4 5 8\nLuot 5: 0 1 2 4 5 8\nTong so lan hoan doi: 9\nChen 3 vao vi tri 3: 0 1 2 3 4 5 8"
+    },
+    {
+      "in": "4\n1 2 3 4\n9\n",
+      "out": "Luot 1: 1 2 3 4\nTong so lan hoan doi: 0\nChen 9 vao vi tri 4: 1 2 3 4 9"
+    },
+    {
+      "in": "3\n2 2 1\n2\n",
+      "out": "Luot 1: 2 1 2\nLuot 2: 1 2 2\nTong so lan hoan doi: 2\nChen 2 vao vi tri 3: 1 2 2 2"
+    }
+  ],
+  "de2_b2.c": [
+    {
+      "in": "13\nracecar\n",
+      "out": "Nhi phan cua 13: 1101\n\"racecar\" la chuoi doi xung"
+    },
+    {
+      "in": "0\nab\n",
+      "out": "Nhi phan cua 0: 0\n\"ab\" khong la chuoi doi xung"
+    },
+    {
+      "in": "1024\nabba\n",
+      "out": "Nhi phan cua 1024: 10000000000\n\"abba\" la chuoi doi xung"
+    }
+  ],
+  "de2_b3.c": [
+    {
+      "in": "8\n27 3 41 15 8 33 20 12\n33\n",
+      "out": "Pivot 12 -> vi tri 2: 8 3 12 15 27 33 20 41\nPivot 3 -> vi tri 0: 3 8 12 15 27 33 20 41\nPivot 41 -> vi tri 7: 3 8 12 15 27 33 20 41\nPivot 20 -> vi tri 4: 3 8 12 15 20 33 27 41\nPivot 27 -> vi tri 5: 3 8 12 15 20 27 33 41\nSau khi sap xep: 3 8 12 15 20 27 33 41\nSo lan partition: 5\nTim 33: vi tri 6, 3 loi goi"
+    },
+    {
+      "in": "5\n5 5 5 5 5\n7\n",
+      "out": "Pivot 5 -> vi tri 3: 5 5 5 5 5\nPivot 5 -> vi tri 1: 5 5 5 5 5\nSau khi sap xep: 5 5 5 5 5\nSo lan partition: 2\nTim 7: vi tri -1, 4 loi goi"
+    }
+  ]
+}

@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<!-- File được sinh bởi tools/make-chapter.py từ content/big-o.html — sửa nội dung ở content/, rồi chạy lại script. -->
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chương 03 · Big O — DSA Ôn thi</title>
+  <meta name="description" content="Big O notation: định nghĩa, cách đếm số bước (so sánh, gán, dời, vòng lặp), các lớp O(1), O(log n), O(n), O(n log n), O(n²), thí nghiệm thống kê bằng C với mảng ngẫu nhiên, bảng tần số, bài tập tại lớp, bài về nhà và giải đáp thắc mắc.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Ôn thi">
+  <meta property="og:title" content="Chương 03 · Big O — DSA Ôn thi">
+  <meta property="og:description" content="Big O notation: định nghĩa, cách đếm số bước (so sánh, gán, dời, vòng lặp), các lớp O(1), O(log n), O(n), O(n log n), O(n²), thí nghiệm thống kê bằng C với mảng ngẫu nhiên, bảng tần số, bài tập tại lớp, bài về nhà và giải đáp thắc mắc.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='9' r='3.5'/%3E%3Ccircle cx='9' cy='22' r='3.5'/%3E%3Ccircle cx='23' cy='22' r='3.5'/%3E%3C/g%3E%3Cpath d='M16 9 9 22M16 9l7 13' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/chapter.css">
+</head>
+<body class="">
+  <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html" aria-label="DSA Ôn thi — trang chủ">
+        <svg class="brand__mark" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M13 6.5 6.5 19M13 6.5 19.5 19" stroke="#fff" stroke-width="1.6" fill="none"/>
+          <circle cx="13" cy="6.5" r="3.6" fill="#fff"/><circle cx="6.5" cy="19" r="3.6" fill="#fff"/><circle cx="19.5" cy="19" r="3.6" fill="#fff"/>
+        </svg>
+        <span><span class="brand__name">DSA Ôn thi</span><span class="brand__sub">Cuối kì · 2026</span></span>
+      </a>
+      <div class="site-header__actions">
+        <a class="btn btn--primary" href="#bai-tap-lop">Làm bài tập</a>
+        <button class="icon-btn" id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Mở menu"><span class="menu-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Danh mục và tìm kiếm">
+    <label class="sr-only" for="menu-search">Tìm chương</label>
+    <input class="menu__search" id="menu-search" type="search" placeholder="Tìm chương, thuật toán… (Ctrl K)" autocomplete="off">
+    <p class="menu__label">Các chương</p>
+    <ul class="menu__list">
+      <li data-keywords="array read search insert delete doc chen xoa"><a href="mang.html"><span class="num">01</span>Mảng</a></li>
+      <li data-keywords="binary search ordered array mang co thu tu linear"><a href="tim-kiem-nhi-phan.html"><span class="num">02</span>Tìm kiếm nhị phân</a></li>
+      <li data-keywords="big o do phuc tap complexity dem buoc"><a href="big-o.html"><span class="num">03</span>Big O</a></li>
+      <li data-keywords="bubble sort noi bot sap xep"><a href="bubble-sort.html"><span class="num">04</span>Bubble sort</a></li>
+      <li data-keywords="selection insertion sort sap xep chon chen"><a href="sap-xep.html"><span class="num">05</span>Thuật toán sắp xếp</a></li>
+      <li data-keywords="stack queue ngan xep hang doi lifo fifo push pop"><a href="stack-queue.html"><span class="num">06</span>Stack &amp; Queue</a></li>
+      <li data-keywords="recursion de quy base case call stack"><a href="de-quy.html"><span class="num">07</span>Đệ quy</a></li>
+      <li data-keywords="quick sort partition pivot phan hoach"><a href="quick-sort.html"><span class="num">08</span>Quick sort</a></li>
+      <li data-keywords="linked list node con tro danh sach lien ket"><a href="danh-sach-lien-ket.html"><span class="num">09</span>Danh sách liên kết</a></li>
+      <li data-keywords="binary tree bst cay nhi phan inorder preorder postorder"><a href="cay-nhi-phan.html"><span class="num">10</span>Cây nhị phân</a></li>
+      <li data-keywords="de thi thu exam bam gio"><a href="../de-thi-thu.html"><span class="num">✎</span>Đề thi thử</a></li>
+      <li data-keywords="cheatsheet tom tat in"><a href="../cheatsheet.html"><span class="num">≡</span>Cheatsheet</a></li>
+    </ul>
+    <p class="menu__empty">Không tìm thấy chương phù hợp.</p>
+    <p class="menu__label">Trong chương này</p>
+    <ul class="menu__list">
+      <li><a href="#dem-buoc"><span class="num">→</span>Cách đếm số bước</a></li>
+      <li><a href="#bai-tap-lop"><span class="num">→</span>Bài tập tại lớp</a></li>
+      <li><a href="#bai-ve-nha"><span class="num">→</span>Bài tập về nhà</a></li>
+      <li><a href="#trac-nghiem"><span class="num">→</span>Trắc nghiệm</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero ch-hero" aria-labelledby="ch-title">
+      <canvas class="hero__canvas hero__canvas--back" aria-hidden="true"></canvas>
+      <canvas class="hero__canvas hero__canvas--front" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <ol class="crumbs" aria-label="Đường dẫn">
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li><a href="../index.html#chuong">Các chương</a></li>
+          <li aria-current="page">Chương 03</li>
+        </ol>
+        <h1 class="ch-title" id="ch-title">Big <em>O</em></h1>
+        <div class="ch-meta">
+          <span>Chương 03 · Tuần 03</span>
+          <span>Đọc khoảng 40 phút</span>
+          <span>4 bài tại lớp · 8 bài về nhà</span>
+          <span>Code C đã chạy đúng test case</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="lesson" id="noi-dung">
+      <nav class="lesson__nav" aria-label="Các chương">
+        <div class="sticky">
+          <p class="side-label">Các chương</p>
+          <ol>
+            <li><a href="mang.html" data-slug="mang"><span class="num" data-num="01">01</span>Mảng</a></li>
+            <li><a href="tim-kiem-nhi-phan.html" data-slug="tim-kiem-nhi-phan"><span class="num" data-num="02">02</span>Tìm kiếm nhị phân</a></li>
+            <li><a href="big-o.html" data-slug="big-o" aria-current="page"><span class="num" data-num="03">03</span>Big O</a></li>
+            <li><a href="bubble-sort.html" data-slug="bubble-sort"><span class="num" data-num="04">04</span>Bubble sort</a></li>
+            <li><a href="sap-xep.html" data-slug="sap-xep"><span class="num" data-num="05">05</span>Thuật toán sắp xếp</a></li>
+            <li><a href="stack-queue.html" data-slug="stack-queue"><span class="num" data-num="06">06</span>Stack &amp; Queue</a></li>
+            <li><a href="de-quy.html" data-slug="de-quy"><span class="num" data-num="07">07</span>Đệ quy</a></li>
+            <li><a href="quick-sort.html" data-slug="quick-sort"><span class="num" data-num="08">08</span>Quick sort</a></li>
+            <li><a href="danh-sach-lien-ket.html" data-slug="danh-sach-lien-ket"><span class="num" data-num="09">09</span>Danh sách liên kết</a></li>
+            <li><a href="cay-nhi-phan.html" data-slug="cay-nhi-phan"><span class="num" data-num="10">10</span>Cây nhị phân</a></li>
+          </ol>
+        </div>
+      </nav>
+
+      <article class="article">
+        <details class="toc-mobile"><summary>Mục lục trang</summary><ol></ol></details>
+
+        <!-- ========== 01 Tóm tắt ========== -->
+        <section id="tom-tat">
+          <h2 data-toc="Tóm tắt 30 giây"><span class="sec">01</span>Tóm tắt 30 giây</h2>
+          <div class="tldr">
+            <ol>
+              <li><span><strong>Big O</strong> đo <strong>tốc độ tăng</strong> của số bước (thời gian) hoặc bộ nhớ khi kích thước đầu vào <code>n</code> tăng lên — không đo số giây.</span></li>
+              <li><span>Big O là <strong>giới hạn trên (upper bound)</strong>: thường nói về <strong>trường hợp xấu nhất</strong>. Bỏ hằng số, chỉ giữ số hạng tăng nhanh nhất: <code>3n² + 5n + 2</code> → <strong>O(n²)</strong>.</span></li>
+              <li><span>Nhận dạng nhanh: không vòng lặp → <strong>O(1)</strong>; mỗi bước chia đôi → <strong>O(log n)</strong>; một vòng lặp n lần → <strong>O(n)</strong>; hai vòng lồng nhau → <strong>O(n²)</strong>.</span></li>
+              <li><span>Thứ tự từ nhanh đến chậm: <code>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ) &lt; O(n!)</code>.</span></li>
+              <li><span>Bài thực hành: thêm tham số con trỏ (<code>int *comps</code>) để <strong>đếm bước</strong>, chạy k lần trên mảng ngẫu nhiên, lập <strong>bảng tần số</strong> và tính <strong>trung bình</strong>.</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 02 Big O là gì ========== -->
+        <section id="big-o-la-gi">
+          <h2 data-toc="Big O là gì?"><span class="sec">02</span>Big O notation là gì?</h2>
+          <p class="lead">Theo slide: <strong>Big O</strong> được dùng để đánh giá và so sánh hiệu năng của các thuật toán dựa trên <strong>tốc độ tăng</strong> của thời gian chạy hoặc không gian bộ nhớ <strong>khi kích thước đầu vào tăng lên</strong>.</p>
+          <ul>
+            <li>Ta xem xét thuật toán khi kích thước đầu vào <strong>tiến tới vô hạn</strong> — với 10 phần tử thì thuật toán nào cũng nhanh; khác biệt chỉ lộ ra khi n rất lớn.</li>
+            <li>Big O đại diện cho một <strong>giới hạn trên (upper bound)</strong>: thuật toán không bao giờ tệ hơn mức đó.</li>
+            <li>Chỉ quan tâm tốc độ tăng <strong>tương đối</strong>, <strong>bỏ qua các hằng số</strong> và các yếu tố nhỏ khác.</li>
+            <li>Ký hiệu <code>O(f(n))</code>: <code>f(n)</code> là hàm mô tả sự tăng của thời gian chạy (hoặc bộ nhớ) theo kích thước đầu vào <code>n</code>.</li>
+          </ul>
+
+          <div class="callout callout--info"><span class="callout__label">Vì sao không đo bằng giây?</span><p>Cùng một chương trình, máy mạnh chạy 0,1 giây, máy yếu chạy 1 giây; chạy lúc máy đang mở 30 tab Chrome lại khác. Số giây phụ thuộc phần cứng. <strong>Số bước</strong> thì chỉ phụ thuộc vào thuật toán và n — nên mới so sánh được hai thuật toán một cách công bằng. Đây là cách tiếp cận của giáo trình Wengrow và của slide: đếm bước.</p></div>
+
+          <h3 id="cac-ham">Các hàm thường gặp</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Big O</th><th>Tên gọi</th><th>Ý nghĩa (theo slide)</th><th>Ví dụ trong môn</th></tr></thead>
+              <tbody>
+                <tr><td class="mono hit">O(1)</td><td>Hằng số</td><td>Thời gian chạy không đổi, không phụ thuộc kích thước đầu vào.</td><td>Đọc <code>a[i]</code>, chèn cuối mảng, push/pop stack</td></tr>
+                <tr><td class="mono hit">O(log n)</td><td>Logarit</td><td>Thời gian tăng theo logarit cơ số 2 của n.</td><td>Binary search</td></tr>
+                <tr><td class="mono">O(n)</td><td>Tuyến tính</td><td>Thời gian tăng tuyến tính với n.</td><td>Linear search, chèn/xóa giữa mảng</td></tr>
+                <tr><td class="mono">O(n log n)</td><td>n log n</td><td>Tăng theo tích của n và log₂n.</td><td>Quick sort (trung bình)</td></tr>
+                <tr><td class="mono">O(n²)</td><td>Bình phương</td><td>Hai vòng lặp lồng nhau trên n phần tử.</td><td>Bubble, selection, insertion sort</td></tr>
+                <tr><td class="mono">O(2ⁿ), O(n!)</td><td>Hàm mũ, giai thừa</td><td>Tăng bùng nổ, chỉ chạy nổi với n rất nhỏ.</td><td>Thử mọi tập con, mọi hoán vị</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Kéo thử n để thấy các hàm "bỏ xa nhau" nhanh đến mức nào (thanh vẽ theo thang logarit, mỗi vạch chia gấp 10 lần):</p>
+          <div class="calc" data-calc="growth">
+            <div class="calc__row">
+              <label for="growth-n">Kích thước đầu vào n =</label>
+              <input class="field" id="growth-n" type="text" inputmode="numeric" value="20">
+              <button class="btn btn--secondary" type="button" data-n="10" style="height:36px">10</button>
+              <button class="btn btn--secondary" type="button" data-n="20" style="height:36px">20</button>
+              <button class="btn btn--secondary" type="button" data-n="40" style="height:36px">40</button>
+              <button class="btn btn--secondary" type="button" data-n="1000" style="height:36px">1000</button>
+              <button class="btn btn--secondary" type="button" data-n="1000000" style="height:36px">1 triệu</button>
+            </div>
+            <div class="calc__bars">
+              <div class="calc__bar"><span>O(1)</span><span class="calc__track"><span class="calc__fill" data-bar="o1" style="background:var(--accent)"></span></span><span class="calc__num" data-out="o1"></span></div>
+              <div class="calc__bar"><span>O(log n)</span><span class="calc__track"><span class="calc__fill" data-bar="log" style="background:var(--accent)"></span></span><span class="calc__num" data-out="log"></span></div>
+              <div class="calc__bar"><span>O(n)</span><span class="calc__track"><span class="calc__fill" data-bar="n" style="background:var(--accent-2)"></span></span><span class="calc__num" data-out="n"></span></div>
+              <div class="calc__bar"><span>O(n log n)</span><span class="calc__track"><span class="calc__fill" data-bar="nlog" style="background:var(--accent-2)"></span></span><span class="calc__num" data-out="nlog"></span></div>
+              <div class="calc__bar"><span>O(n²)</span><span class="calc__track"><span class="calc__fill" data-bar="n2" style="background:var(--viz-swap)"></span></span><span class="calc__num" data-out="n2"></span></div>
+              <div class="calc__bar"><span>O(2ⁿ)</span><span class="calc__track"><span class="calc__fill" data-bar="exp" style="background:var(--danger)"></span></span><span class="calc__num" data-out="exp"></span></div>
+            </div>
+            <p style="margin:0;font-size:.875rem;color:var(--text-muted)" data-out="ratio" aria-live="polite"></p>
+          </div>
+
+          <h4>Ví dụ thực tế cho từng lớp Big O</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🥤</span><h4>O(1) — lấy cốc nước trên bàn</h4><p>Bàn có 1 cốc hay 100 đồ vật, bạn biết cốc nằm đâu thì với tay một lần. Mở ứng dụng ngân hàng xem số dư cũng vậy: không phụ thuộc bạn có bao nhiêu giao dịch.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📖</span><h4>O(log n) — tra từ điển giấy</h4><p>Từ điển 1000 trang hay 2000 trang thì bạn chỉ lật thêm một lần. Đoán số 1–100 tối đa 7 lần, 1–1 triệu tối đa 20 lần.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📋</span><h4>O(n) — điểm danh cả lớp</h4><p>Lớp 40 người gọi 40 tên, lớp 80 người gọi 80 tên. Số người gấp đôi thì thời gian gấp đôi. Đếm tiền từng tờ cũng thế.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🤝</span><h4>O(n²) — cả lớp bắt tay nhau</h4><p>Mỗi người bắt tay mọi người khác: 40 người là 780 cái bắt tay, 80 người là 3160 — gấp đôi người thì <strong>gấp bốn</strong> công sức. Đúng con số 780 bạn sẽ gặp ở bài về nhà 2.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗂️</span><h4>O(n log n) — xếp bài theo chia đôi</h4><p>Chia xấp bài làm hai, mỗi người xếp một nửa rồi trộn lại; mỗi nửa lại chia tiếp. Đây là cách các thuật toán sắp xếp nhanh (quick sort, chương 08) hoạt động.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🔐</span><h4>O(2ⁿ) — dò mật khẩu</h4><p>Mật khẩu n bit có 2ⁿ khả năng. Thêm 1 bit là gấp đôi thời gian dò. Đây là lý do mật khẩu dài an toàn hơn hẳn mật khẩu ngắn.</p></div>
+          </div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Rút gọn Big O</h4><span class="exercise__level">3 phút</span></div>
+            <div class="exercise__body">
+              <p>Viết Big O của các số bước sau: (a) <code>3n + 7</code>; (b) <code>n²/2 + 100n</code>; (c) <code>500</code>; (d) <code>log₂n + n</code>; (e) <code>n(n − 1)/2</code>; (f) <code>2n·log₂n + 3n</code>.</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) O(n) — bỏ hằng số 3 và 7. (b) O(n²) — n² tăng nhanh hơn 100n. (c) O(1) — không phụ thuộc n. (d) O(n). (e) <code>n²/2 − n/2</code> → O(n²). (f) O(n log n).</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Bỏ hằng số thì thuật toán 100n và thuật toán n là "như nhau" sao? Rõ ràng một cái chậm gấp 100 lần!</summary><div class="ans"><p>Với cùng một n thì đúng là chậm hơn 100 lần. Nhưng Big O trả lời câu hỏi khác: <em>khi n tăng thì số bước tăng theo kiểu nào?</em> Cả hai đều tăng tuyến tính (n gấp đôi → bước gấp đôi). Còn n² thì dù có hệ số nhỏ như <code>n²/100</code>, đến n = 10.000 nó vẫn vượt <code>100n</code>, và càng về sau càng bỏ xa. Big O để phân biệt những khác biệt <strong>về bản chất</strong> như vậy.</p></div></details>
+            <details><summary>log n trong Big O là log cơ số mấy?</summary><div class="ans"><p>Slide và giáo trình dùng <strong>log cơ số 2</strong> (vì mỗi bước chia đôi). Trong Big O, cơ số không quan trọng: <code>log₁₀n = log₂n / log₂10</code>, chỉ khác một hằng số, mà hằng số thì bị bỏ.</p></div></details>
+            <details><summary>Big O có dùng cho bộ nhớ không?</summary><div class="ans"><p>Có — slide ghi "thời gian chạy <strong>hoặc không gian bộ nhớ</strong>". Ví dụ đảo ngược mảng tại chỗ dùng thêm O(1) bộ nhớ; tạo mảng kết quả mới n phần tử dùng thêm O(n). Đề thường hỏi thời gian, thỉnh thoảng hỏi thêm bộ nhớ.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 03 Đếm bước ========== -->
+        <section id="dem-buoc">
+          <h2 data-toc="Cách đếm số bước"><span class="sec">03</span>Cách đếm số bước của thuật toán</h2>
+          <p class="lead">Trong môn này, "một bước" là một thao tác cơ bản được nêu rõ trong đề: <strong>phép so sánh</strong> (comparison), <strong>phép gán</strong> (assignment), <strong>phép dời</strong> (shift), hoặc <strong>một vòng lặp</strong> (loop). Đọc kỹ đề đếm loại nào rồi mới đếm.</p>
+
+          <h3 id="quy-tac">Bốn quy tắc</h3>
+          <ol>
+            <li><strong>Đếm theo n.</strong> Viết số bước thành một biểu thức của n, ví dụ "linear search tốn tối đa <code>n</code> phép so sánh".</li>
+            <li><strong>Xét trường hợp xấu nhất</strong> (trừ khi đề hỏi tốt nhất / trung bình). Linear search: tốt nhất 1 bước, xấu nhất n bước → O(n).</li>
+            <li><strong>Bỏ hằng số:</strong> <code>2n + 3</code> → O(n); <code>n/2</code> → O(n).</li>
+            <li><strong>Giữ số hạng tăng nhanh nhất:</strong> <code>n² + n + 1</code> → O(n²).</li>
+          </ol>
+
+          <h3 id="mau-vong-lap">Nhận dạng qua cấu trúc vòng lặp</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Cấu trúc</th><th>Đoạn code</th><th>Số bước</th><th>Big O</th></tr></thead>
+              <tbody>
+                <tr><td>Không vòng lặp</td><td class="mono">x = a[i] + 1;</td><td>1</td><td class="mono">O(1)</td></tr>
+                <tr><td>Chia đôi mỗi lần</td><td class="mono">while (n &gt; 1) n /= 2;</td><td>⌊log₂n⌋</td><td class="mono">O(log n)</td></tr>
+                <tr><td>Một vòng n lần</td><td class="mono">for (i = 0; i &lt; n; i++)</td><td>n</td><td class="mono">O(n)</td></tr>
+                <tr><td>Hai vòng nối tiếp</td><td class="mono">for(..n..) {} for(..n..) {}</td><td>2n</td><td class="mono">O(n)</td></tr>
+                <tr><td>Hai vòng lồng nhau</td><td class="mono">for(..n..) for(..n..)</td><td>n²</td><td class="mono">O(n²)</td></tr>
+                <tr><td>Lồng, vòng trong phụ thuộc i</td><td class="mono">for (i..n) for (j = i+1; j &lt; n; j++)</td><td>n(n−1)/2</td><td class="mono">O(n²)</td></tr>
+                <tr><td>Vòng ngoài n, vòng trong chia đôi</td><td class="mono">for(..n..) for (j = n; j &gt; 1; j /= 2)</td><td>n·log₂n</td><td class="mono">O(n log n)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout--exam"><span class="callout__label">Hay ra thi</span><p>Dòng "lồng, vòng trong phụ thuộc i": <code>(n−1) + (n−2) + … + 1 + 0 = n(n−1)/2</code>. Đây là số phép so sánh <strong>chính xác</strong> của bubble sort (bản trong slide) và selection sort. Với n = 10 là 45, n = 20 là 190, n = 40 là 780 — thuộc lòng vài con số này để kiểm tra nhanh kết quả chương trình.</p></div>
+
+          <p>Chương trình đếm bước của 4 kiểu vòng lặp — nhìn cột O(n²) bùng nổ so với O(log n):</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">bigo_dem_buoc.c</span></div>
+<pre data-lang="c" data-check="bigo_dem_buoc.c"><code>#include &lt;stdio.h&gt;
+
+/* Đếm số bước của 4 kiểu vòng lặp hay gặp, với kích thước đầu vào n */
+
+/* O(1): không có vòng lặp phụ thuộc n */
+long long constantSteps(int n) {
+    (void)n;                 // n không ảnh hưởng số bước
+    return 1;
+}
+
+/* O(log n): mỗi lần chia đôi n (giống binary search) */
+long long logSteps(int n) {
+    long long steps = 0;
+    while (n &gt; 1) {
+        n /= 2;
+        steps++;
+    }
+    return steps;
+}
+
+/* O(n): một vòng lặp chạy n lần (giống linear search) */
+long long linearSteps(int n) {
+    long long steps = 0;
+    for (int i = 0; i &lt; n; i++) {
+        steps++;
+    }
+    return steps;
+}
+
+/* O(n^2): hai vòng lặp lồng nhau, mỗi vòng n lần */
+long long quadraticSteps(int n) {
+    long long steps = 0;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            steps++;
+        }
+    }
+    return steps;
+}
+
+int main() {
+    int sizes[] = {8, 16, 1024, 4096};
+    printf("%6s %6s %8s %8s %10s\n", "n", "O(1)", "O(logn)", "O(n)", "O(n^2)");
+    for (int k = 0; k &lt; 4; k++) {
+        int n = sizes[k];
+        printf("%6d %6lld %8lld %8lld %10lld\n", n, constantSteps(n), logSteps(n),
+               linearSteps(n), quadraticSteps(n));
+    }
+    return 0;
+}</code></pre>
+          </div>
+          <div class="output">     n   O(1)  O(logn)     O(n)     O(n^2)
+     8      1        3        8         64
+    16      1        4       16        256
+  1024      1       10     1024    1048576
+  4096      1       12     4096   16777216</div>
+
+          <h3 id="tot-xau-tb">Tốt nhất, xấu nhất, trung bình</h3>
+          <p>Lấy linear search trên mảng 10 phần tử, <code>value</code> là một phần tử có trong mảng:</p>
+          <ul>
+            <li><strong>Tốt nhất:</strong> value ở <code>arr[0]</code> → 1 phép so sánh.</li>
+            <li><strong>Xấu nhất:</strong> value ở <code>arr[9]</code> → 10 phép so sánh.</li>
+            <li><strong>Trung bình:</strong> nếu value ở mỗi vị trí với khả năng như nhau thì trung bình là <code>(1 + 2 + … + 10) / 10 = 5,5</code>. Tổng quát: <code>(n + 1) / 2</code> → vẫn O(n).</li>
+          </ul>
+          <p>Bài tập tại lớp chính là <strong>kiểm chứng bằng thực nghiệm</strong> các con số này: chạy hàng nghìn lần với dữ liệu ngẫu nhiên và xem trung bình có tiến về 5,5 không.</p>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Đếm bước của đoạn code</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Mỗi đoạn dưới đây thực hiện câu lệnh <code>s++</code> bao nhiêu lần (theo n)? Big O là gì?</p>
+              <div class="codeblock">
+                <div class="codeblock__bar"><span class="codeblock__name">4 đoạn code</span></div>
+<pre data-lang="c"><code>/* (a) */ for (int i = 0; i &lt; n; i += 2) s++;
+/* (b) */ for (int i = 0; i &lt; n; i++) for (int j = 0; j &lt; 5; j++) s++;
+/* (c) */ for (int i = 1; i &lt; n; i *= 2) s++;
+/* (d) */ for (int i = 0; i &lt; n; i++) for (int j = 0; j &lt; i; j++) s++;</code></pre>
+              </div>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) <code>n/2</code> lần (làm tròn lên) → <strong>O(n)</strong>. Bước nhảy 2 chỉ là hằng số.</p>
+                <p>(b) <code>5n</code> lần → <strong>O(n)</strong>. Vòng trong chạy cố định 5 lần, không phụ thuộc n.</p>
+                <p>(c) i = 1, 2, 4, 8, … &lt; n → khoảng <code>log₂n</code> lần → <strong>O(log n)</strong>.</p>
+                <p>(d) <code>0 + 1 + … + (n−1) = n(n−1)/2</code> lần → <strong>O(n²)</strong>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Hai vòng lồng nhau có phải luôn là O(n²) không?</summary><div class="ans"><p><strong>Không.</strong> Phải xem mỗi vòng chạy bao nhiêu lần. Đoạn (b) ở trên có hai vòng lồng nhưng vòng trong chỉ chạy 5 lần → O(n). Vòng trong chia đôi → O(n log n). Chỉ khi cả hai vòng đều chạy tỉ lệ với n thì mới là O(n²).</p></div></details>
+            <details><summary>Đề bảo đếm "số bước", mình đếm cả <code>i++</code> và <code>i &lt; n</code> có sai không?</summary><div class="ans"><p>Không sai, nhưng phải <strong>nói rõ quy ước</strong> và đếm nhất quán. Bài tập của slide luôn chỉ rõ loại bước: "đếm số bước SO SÁNH", "đếm số bước GÁN", "đếm số vòng LOOPS". Khi đề đã nói, chỉ đếm đúng loại đó — đếm thêm sẽ ra số khác đáp án. Dù đếm kiểu nào, Big O vẫn giống nhau.</p></div></details>
+            <details><summary>Vì sao xét trường hợp xấu nhất mà không phải trung bình?</summary><div class="ans"><p>Xấu nhất là <strong>lời hứa an toàn</strong>: "không bao giờ chậm hơn mức này". Một ứng dụng ngân hàng cần biết lúc tệ nhất nó chạy bao lâu. Trung bình thì cần giả định về dữ liệu (ngẫu nhiên đều?) nên khó dùng hơn. Tuy vậy, có thuật toán trung bình tốt nhưng xấu nhất tệ (quick sort: trung bình O(n log n), xấu nhất O(n²)) — khi đó người ta nói cả hai.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 04 Thực nghiệm ========== -->
+        <section id="thuc-nghiem">
+          <h2 data-toc="Thí nghiệm thống kê bằng C"><span class="sec">04</span>Thí nghiệm thống kê bằng C</h2>
+          <p class="lead">Mọi bài tập của chương theo cùng một khuôn: <strong>sinh dữ liệu ngẫu nhiên → chạy thuật toán có biến đếm → lặp lại k lần → lập bảng tần số và tính trung bình</strong>. Nắm khuôn này là làm được cả 12 bài.</p>
+
+          <h3 id="ham-ho-tro">Các hàm hỗ trợ của slide</h3>
+          <p>Slide cung cấp sẵn các hàm dưới đây (gom lại trong một chương trình chạy được):</p>
+          <ul>
+            <li><code>initializeArray(arr, n, min, max)</code> — sinh mảng ngẫu nhiên trong <code>[min, max]</code> bằng <code>min + rand() % (max - min + 1)</code>.</li>
+            <li><code>srand((unsigned)time(&amp;t))</code> — gọi <strong>một lần</strong> ở đầu <code>main</code> để mỗi lần chạy ra bộ số khác nhau.</li>
+            <li><code>swap(int *x, int *y)</code> — đổi chỗ hai biến; <code>average(arr, n)</code> — trung bình cộng.</li>
+            <li><code>linearSearch</code>, <code>binarySearch</code>, <code>insertArray</code>, <code>deleteArray</code> — đã học ở chương 01, 02.</li>
+          </ul>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">bigo_ham_ho_tro.c</span></div>
+<pre data-lang="c" data-check="bigo_ham_ho_tro.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define SIZE 100
+
+/* Sinh n số nguyên ngẫu nhiên trong đoạn [min, max] */
+void initializeArray(int arr[], int n, int min, int max) {
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = min + rand() % (max - min + 1);   // rand() % k cho số trong [0, k-1]
+    }
+}
+
+/* Đổi chỗ hai giá trị qua con trỏ */
+void swap(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
+/* Trung bình cộng các phần tử của mảng */
+float average(int arr[], int n) {
+    float sum = 0;
+    for (int i = 0; i &lt; n; i++) {
+        sum += arr[i];
+    }
+    return sum / n;
+}
+
+/* In mảng trên một dòng */
+void printArray(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+int main() {
+    int arr[SIZE];
+    int n = 10, min = -1000, max = 1000;
+
+    srand((unsigned)time(NULL));         // mỗi lần chạy một bộ số khác nhau
+    initializeArray(arr, n, min, max);   // sinh mảng
+    printf("Mang ngau nhien: ");
+    printArray(arr, n);
+
+    int x = 3, y = 7;
+    swap(&amp;x, &amp;y);
+    printf("Sau swap: x = %d, y = %d\n", x, y);
+
+    int b[4] = {1, 2, 3, 4};
+    printf("Trung binh cua 1 2 3 4: %.2f\n", average(b, 4));
+    return 0;
+}</code></pre>
+          </div>
+          <div class="output">Mang ngau nhien: 354 457 -850 -623 220 888 -892 -497 620 -941
+Sau swap: x = 7, y = 3
+Trung binh cua 1 2 3 4: 2.50</div>
+          <p class="mono" style="font-size:.8125rem;color:var(--text-muted)">(Dòng đầu khác nhau mỗi lần chạy.)</p>
+
+          <h3 id="bien-dem">Thêm biến đếm vào hàm</h3>
+          <p>Slide yêu cầu sửa hàm thành dạng <code>void linearSearch(int arr[], int n, int value, int *comps)</code>. Tham số <code>int *comps</code> là <strong>con trỏ</strong> để hàm "trả thêm" số bước về cho <code>main</code> — cùng lý do với <code>int *n</code> ở chương 01:</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">mẫu đếm bước</span></div>
+<pre data-lang="c" data-hl="2,4"><code>void linearSearch(int arr[], int n, int value, int *comps) {
+    *comps = 0;                          // reset bộ đếm mỗi lần gọi
+    for (int i = 0; i &lt; n; i++) {
+        (*comps)++;                      // đếm ĐÚNG chỗ phép so sánh xảy ra
+        if (arr[i] == value) return;
+    }
+}
+/* gọi hàm */
+int comps;
+linearSearch(arr, n, value, &amp;comps);   // có dấu &amp;</code></pre>
+          </div>
+
+          <h3 id="bang-tan-so">Bảng tần số và trung bình</h3>
+          <p><strong>Bảng tần số</strong> cho biết mỗi giá trị số bước xuất hiện bao nhiêu lần trong k lần thí nghiệm. Cách làm trong C: mảng <code>freq</code> với <code>freq[c]</code> = số lần tốn đúng <code>c</code> bước.</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">mẫu thí nghiệm</span></div>
+<pre data-lang="c"><code>int freq[N + 1] = {0};                  // tất cả bằng 0
+long long total = 0;
+for (int t = 0; t &lt; k; t++) {
+    initializeArray(arr, N, -1000, 1000);
+    int value = arr[rand() % N];         // chọn ngẫu nhiên một phần tử có sẵn
+    int comps;
+    linearSearch(arr, N, value, &amp;comps);
+    freq[comps]++;                       // cộng vào bảng tần số
+    total += comps;
+}
+printf("Trung binh: %.2f\n", (double)total / k);   // ép kiểu để chia số thực</code></pre>
+          </div>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🎲</span><h4>Tung xúc xắc nhiều lần</h4><p>Tung 10 lần thì trung bình có thể là 2,8 hay 4,1. Tung 10.000 lần thì trung bình rất gần 3,5. Thí nghiệm k = 100, 1000, 10000 trong bài là để thấy đúng hiện tượng này.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📈</span><h4>Đo hiệu năng phần mềm thật</h4><p>Kỹ sư chạy một chức năng hàng nghìn lần với dữ liệu giả lập rồi xem phân bố thời gian (bảng tần số) để biết trường hợp chậm xảy ra thường hay hiếm.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗳️</span><h4>Khảo sát, thăm dò ý kiến</h4><p>Hỏi càng nhiều người thì kết quả càng ổn định — cùng nguyên lý "mẫu lớn thì trung bình gần giá trị thật".</p></div>
+          </div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Dự đoán trước khi chạy</h4><span class="exercise__level">3 phút</span></div>
+            <div class="exercise__body">
+              <p>Mảng n = 10 phần tử. Chọn ngẫu nhiên một chỉ số <code>index</code> từ 0 đến 9 rồi <strong>xóa</strong> phần tử đó. Số phép gán <code>arr[i] = arr[i+1]</code> nhỏ nhất, lớn nhất, trung bình là bao nhiêu?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>Số phép gán = <code>n − 1 − index = 9 − index</code>. Nhỏ nhất 0 (xóa cuối), lớn nhất 9 (xóa đầu), trung bình <code>(0 + 1 + … + 9) / 10 = 4,5</code>. Bài tại lớp 4 sẽ cho ra trung bình xấp xỉ 4,5.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Chạy nhiều lần mà mảng ngẫu nhiên lần nào cũng giống hệt nhau?</summary><div class="ans"><p>Bạn quên <code>srand((unsigned)time(NULL));</code>. Không có dòng này, <code>rand()</code> luôn bắt đầu từ cùng một "hạt giống" nên dãy số giống nhau mỗi lần chạy. Ngược lại, nếu gọi <code>srand</code> <strong>bên trong vòng lặp</strong> thì các lần thí nghiệm trong cùng một giây lại ra cùng một mảng — chỉ gọi một lần ở đầu <code>main</code>.</p></div></details>
+            <details><summary>Trung bình in ra là số nguyên (5.00) dù tổng là 5431?</summary><div class="ans"><p><code>total / k</code> với hai số nguyên là <strong>chia nguyên</strong>: 5431 / 1000 = 5. Ép kiểu một vế sang số thực: <code>(double)total / k</code> → 5.431.</p></div></details>
+            <details><summary>Kết quả của mình khác với bạn cùng lớp, ai đúng?</summary><div class="ans"><p>Dữ liệu ngẫu nhiên nên bảng tần số mỗi lần chạy mỗi khác — cả hai đều đúng nếu trung bình gần giá trị lý thuyết (với k = 10000 thường lệch dưới 0,1). Khi nộp bài, chụp/ghi lại output thật của bạn, như slide yêu cầu "ghi kết quả xuất ra vào cuối bài làm".</p></div></details>
+            <details><summary><code>rand() % 2001</code> có thật sự "đều" không?</summary><div class="ans"><p>Gần đều. Trên Visual Studio, <code>rand()</code> chỉ trả về 0..32767 nên một số giá trị xuất hiện nhiều hơn một chút, nhưng sai lệch rất nhỏ, không ảnh hưởng bài tập của môn.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 05 Tổng hợp ========== -->
+        <section id="tong-hop">
+          <h2 data-toc="Big O các thao tác đã học"><span class="sec">05</span>Big O của các thao tác đã học</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Thao tác</th><th>Đếm gì</th><th>Xấu nhất (n phần tử)</th><th>Trung bình</th><th>Big O</th></tr></thead>
+              <tbody>
+                <tr><td>Read <code>a[i]</code></td><td>bước</td><td>1</td><td>1</td><td class="mono">O(1)</td></tr>
+                <tr><td>Linear search</td><td>so sánh</td><td>n</td><td>(n + 1)/2 nếu có trong mảng</td><td class="mono">O(n)</td></tr>
+                <tr><td>Binary search</td><td>vòng lặp</td><td>⌊log₂n⌋ + 1</td><td>2,9 với n = 10</td><td class="mono">O(log n)</td></tr>
+                <tr><td>Insert tại index</td><td>gán</td><td>n + 1 (index = 0)</td><td>6,5 với n = 10</td><td class="mono">O(n)</td></tr>
+                <tr><td>Delete tại index</td><td>gán</td><td>n − 1 (index = 0)</td><td>4,5 với n = 10</td><td class="mono">O(n)</td></tr>
+                <tr><td>Tìm min (minIndex)</td><td>so sánh</td><td>n − 1</td><td>n − 1 (luôn như nhau)</td><td class="mono">O(n)</td></tr>
+                <tr><td>Selection / bubble sort</td><td>so sánh</td><td>n(n − 1)/2</td><td>n(n − 1)/2</td><td class="mono">O(n²)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Xem lại cách đếm chi tiết: <a href="mang.html#do-phuc-tap">chương 01 — độ phức tạp của mảng</a>, <a href="tim-kiem-nhi-phan.html#so-sanh">chương 02 — linear vs binary search</a>.</p>
+          <div class="callout callout--tip"><span class="callout__label">Mẹo thi</span><p>Khi đề hỏi "Big O của thuật toán X", trả lời đủ 3 ý: <strong>(1)</strong> đếm loại bước nào, <strong>(2)</strong> số bước xấu nhất theo n (ví dụ <code>n(n−1)/2</code>), <strong>(3)</strong> rút gọn ra Big O kèm lý do (bỏ hằng số, giữ n²).</p></div>
+        </section>
+
+        <!-- ========== 06 Bẫy ========== -->
+        <section id="bay">
+          <h2 data-toc="Bẫy hay gặp"><span class="sec">06</span>Bẫy hay gặp khi thi</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lỗi</th><th>Hậu quả</th><th>Cách tránh</th></tr></thead>
+              <tbody>
+                <tr><td>Thấy 2 vòng lặp là kết luận O(n²)</td><td>Sai khi vòng trong chạy hằng số lần hoặc chia đôi.</td><td>Đếm số lần chạy của từng vòng.</td></tr>
+                <tr><td>Ghi O(2n), O(n² + n)</td><td>Chưa rút gọn, bị trừ điểm.</td><td>Bỏ hằng số, giữ số hạng lớn nhất.</td></tr>
+                <tr><td>Quên reset <code>*comps = 0</code></td><td>Bộ đếm cộng dồn qua các lần gọi, trung bình tăng vọt.</td><td>Gán 0 ở đầu hàm (hoặc trước mỗi lần gọi).</td></tr>
+                <tr><td>Viết <code>*comps++</code></td><td>Tăng con trỏ, không tăng giá trị → luôn ra 0.</td><td>Viết <code>(*comps)++</code>.</td></tr>
+                <tr><td>Đếm sai chỗ (ngoài <code>if</code>/trong <code>if</code>)</td><td>Đếm số lần <em>đúng</em> thay vì số lần <em>so sánh</em>.</td><td>Đặt lệnh đếm ngay trước phép so sánh.</td></tr>
+                <tr><td>Chia nguyên khi tính trung bình</td><td>5.431 thành 5.</td><td><code>(double)total / k</code>.</td></tr>
+                <tr><td>Binary search trên mảng ngẫu nhiên chưa sắp xếp</td><td>Tìm không thấy phần tử có trong mảng.</td><td>Sắp xếp trước hoặc sinh mảng tăng dần.</td></tr>
+                <tr><td>Gọi <code>srand</code> trong vòng lặp</td><td>Nhiều lần thí nghiệm dùng cùng một mảng.</td><td>Chỉ gọi một lần đầu <code>main</code>.</td></tr>
+                <tr><td>Đặt tên hàm <code>delete</code></td><td>Lỗi biên dịch nếu file là <code>.cpp</code> (từ khóa C++).</td><td>Lưu file <code>.c</code> hoặc đặt tên <code>deleteArray</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 07 Bài tập tại lớp ========== -->
+        <section id="bai-tap-lop">
+          <h2 data-toc="Bài tập tại lớp"><span class="sec">07</span>Bài tập tại lớp</h2>
+          <p>Bốn bài "kiểm nghiệm các thuật toán đã học ở chương 1 và chương 2". Cả bốn có chung yêu cầu: mảng kích cỡ cố định <strong>n = 10</strong>, giá trị phần tử trong <strong>[−1000; 1000]</strong>, thí nghiệm <strong>k = 100, 1000, 10000</strong> lần, lập <strong>bảng tần số</strong> và tính <strong>trung bình cộng</strong> số bước.</p>
+          <div class="callout callout--info"><span class="callout__label">Kiểm tra lời giải</span><p>Vì dữ liệu ngẫu nhiên, công cụ kiểm tra của trang chạy mỗi chương trình và xác nhận trung bình với k = 10000 nằm sát giá trị lý thuyết (ví dụ 5,5 ± 0,15). Output dưới mỗi bài là một lần chạy thật.</p></div>
+
+          <!-- Bài 1 -->
+          <div class="exercise" id="bt-lop-1">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 1</span><h3 class="exercise__title" id="bt1" data-toc="Bài 1 · Linear search">Đếm số bước SO SÁNH của Linear Search</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Viết chương trình C đếm số bước <strong>SO SÁNH</strong> trong thuật toán Linear Search. Lập bảng tần số và tính trung bình cộng số bước so sánh khi thực hiện trên mảng n = 10 sinh ngẫu nhiên, với <code>value</code> là một trong những phần tử của mảng (chọn ngẫu nhiên chỉ số), thí nghiệm k lần. Khai báo hàm:</p>
+              <p class="mono" style="text-align:center">void linearSearch(int arr[], int n, int value, int *comps)</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Value nằm ở chỉ số <code>idx</code> thì tốn <code>idx + 1</code> phép so sánh. Chỉ số được chọn đều từ 0..9 nên bảng tần số gần như đều (mỗi giá trị 1..10 khoảng 10%) và trung bình lý thuyết là <strong>5,5</strong>.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_lop1_linear.c</span></div>
+<pre data-lang="c" data-check="bigo_lop1_linear.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define N 10            // kích thước mảng cố định
+#define MINV -1000
+#define MAXV 1000
+
+/* Sinh n số nguyên ngẫu nhiên trong đoạn [min, max] */
+void initializeArray(int arr[], int n, int min, int max) {
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = min + rand() % (max - min + 1);
+    }
+}
+
+/* Linear search có đếm số bước SO SÁNH arr[i] == value.
+   *comps nhận số lần so sánh của lần tìm này. */
+void linearSearch(int arr[], int n, int value, int *comps) {
+    *comps = 0;
+    for (int i = 0; i &lt; n; i++) {
+        (*comps)++;                     // mỗi lần xét arr[i] là 1 phép so sánh
+        if (arr[i] == value) return;    // tìm thấy: dừng
+    }
+}
+
+/* Làm thí nghiệm k lần, in bảng tần số và trung bình cộng số bước */
+void experiment(int k) {
+    int arr[N];
+    int freq[N + 1] = {0};              // freq[c] = số lần thí nghiệm tốn c phép so sánh
+    long long total = 0;
+
+    for (int t = 0; t &lt; k; t++) {
+        initializeArray(arr, N, MINV, MAXV);
+        int value = arr[rand() % N];    // value là một phần tử có sẵn, chỉ số ngẫu nhiên
+        int comps;
+        linearSearch(arr, N, value, &amp;comps);
+        freq[comps]++;
+        total += comps;
+    }
+
+    printf("=== k = %d ===\n", k);
+    printf("comps | so lan | tan suat\n");
+    for (int c = 1; c &lt;= N; c++) {
+        printf("%5d | %6d | %6.2f%%\n", c, freq[c], 100.0 * freq[c] / k);
+    }
+    printf("Trung binh (k = %d): %.2f\n\n", k, (double)total / k);
+}
+
+int main() {
+    srand((unsigned)time(NULL));
+    experiment(100);
+    experiment(1000);
+    experiment(10000);
+    return 0;
+}</code></pre></div>
+                <div class="output">=== k = 10000 ===
+comps | so lan | tan suat
+    1 |   1025 |  10.25%
+    2 |    995 |   9.95%
+    3 |   1022 |  10.22%
+    4 |   1003 |  10.03%
+    5 |   1024 |  10.24%
+    6 |    999 |   9.99%
+    7 |    991 |   9.91%
+    8 |   1056 |  10.56%
+    9 |    966 |   9.66%
+   10 |    919 |   9.19%
+Trung binh (k = 10000): 5.45</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 1</p>
+            <details><summary>Với k = 100 trung bình ra 5.43, k = 1000 ra 5.31 — có sai không?</summary><div class="ans"><p>Không sai. k nhỏ thì kết quả dao động nhiều; k càng lớn càng gần 5,5. Đó chính là nhận xét mà bài tập muốn bạn rút ra khi so sánh ba giá trị k.</p></div></details>
+            <details><summary>Mảng có hai phần tử trùng giá trị thì sao?</summary><div class="ans"><p>Linear search dừng ở phần tử <strong>đầu tiên</strong> bằng value, nên số so sánh có thể ít hơn <code>idx + 1</code>. Với giá trị trong [−1000; 1000] và chỉ 10 phần tử, trùng nhau rất hiếm — đó là lý do trung bình thực nghiệm thường nhỉnh dưới 5,5 một chút.</p></div></details>
+            <details><summary>Hàm trả về <code>void</code> thì làm sao biết tìm thấy ở đâu?</summary><div class="ans"><p>Bài này chỉ cần số bước, nên slide đổi kiểu trả về thành <code>void</code>. Nếu vẫn muốn chỉ số, giữ kiểu <code>int</code> và thêm tham số <code>int *comps</code> — cả hai cách đều được.</p></div></details>
+          </div>
+
+          <!-- Bài 2 -->
+          <div class="exercise" id="bt-lop-2">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 2</span><h3 class="exercise__title" id="bt2" data-toc="Bài 2 · Binary search">Đếm số vòng LOOPS của Binary Search</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Viết chương trình C đếm số bước thực hiện vòng lặp <strong>LOOPS</strong> trong thuật toán Binary Search. Lập bảng tần số và tính trung bình số LOOPS trên mảng n = 10 sinh ngẫu nhiên, value là một phần tử của mảng (chỉ số ngẫu nhiên), k lần. Khai báo hàm:</p>
+              <p class="mono" style="text-align:center">void binarySearch(int arr[], int n, int value, int *loops)</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Binary search cần mảng <strong>tăng dần</strong>. Cách nhanh: sinh mảng tăng dần ngay từ đầu — phần tử sau bằng phần tử trước cộng một số ngẫu nhiên dương.</p>
+                <p>Lý thuyết với n = 10: chỉ số 4 tìm thấy sau 1 vòng; chỉ số 1, 7 sau 2 vòng; 0, 2, 5, 8 sau 3 vòng; 3, 6, 9 sau 4 vòng. Trung bình <code>(1·1 + 2·2 + 3·4 + 4·3) / 10 = 2,9</code>. Bảng tần số kỳ vọng: 10% / 20% / 40% / 30%.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_lop2_binary.c</span></div>
+<pre data-lang="c" data-check="bigo_lop2_binary.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define N 10
+#define MINV -1000
+
+/* Binary search chỉ dùng được trên mảng TĂNG DẦN.
+   Sinh mảng tăng dần ngẫu nhiên: mỗi phần tử lớn hơn phần tử trước 1..200,
+   phần tử đầu từ -1000 → mọi giá trị vẫn nằm trong [-1000, 1000]. */
+void initializeSortedArray(int arr[], int n) {
+    arr[0] = MINV + rand() % 200;
+    for (int i = 1; i &lt; n; i++) {
+        arr[i] = arr[i - 1] + 1 + rand() % 200;
+    }
+}
+
+/* Binary search có đếm số vòng lặp LOOPS */
+void binarySearch(int arr[], int n, int value, int *loops) {
+    int lower_bound = 0, upper_bound = n - 1;
+    *loops = 0;
+    while (lower_bound &lt;= upper_bound) {
+        (*loops)++;                                      // thêm 1 vòng lặp
+        int midpoint = (upper_bound + lower_bound) / 2;
+        if (value &lt; arr[midpoint]) upper_bound = midpoint - 1;
+        else if (value &gt; arr[midpoint]) lower_bound = midpoint + 1;
+        else return;                                     // tìm thấy
+    }
+}
+
+/* Thí nghiệm k lần, in bảng tần số và trung bình số vòng lặp */
+void experiment(int k) {
+    int arr[N];
+    int freq[N + 1] = {0};
+    long long total = 0;
+
+    for (int t = 0; t &lt; k; t++) {
+        initializeSortedArray(arr, N);
+        int value = arr[rand() % N];      // value có trong mảng
+        int loops;
+        binarySearch(arr, N, value, &amp;loops);
+        freq[loops]++;
+        total += loops;
+    }
+
+    printf("=== k = %d ===\n", k);
+    printf("loops | so lan | tan suat\n");
+    for (int c = 1; c &lt;= 4; c++) {        // n = 10 thì tối đa 4 vòng lặp
+        printf("%5d | %6d | %6.2f%%\n", c, freq[c], 100.0 * freq[c] / k);
+    }
+    printf("Trung binh (k = %d): %.2f\n\n", k, (double)total / k);
+}
+
+int main() {
+    srand((unsigned)time(NULL));
+    experiment(100);
+    experiment(1000);
+    experiment(10000);
+    return 0;
+}</code></pre></div>
+                <div class="output">=== k = 10000 ===
+loops | so lan | tan suat
+    1 |   1005 |  10.05%
+    2 |   2077 |  20.77%
+    3 |   3953 |  39.53%
+    4 |   2965 |  29.65%
+Trung binh (k = 10000): 2.89</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 2</p>
+            <details><summary>Slide chỉ nói "mảng sinh ngẫu nhiên", sao lời giải lại sinh mảng tăng dần?</summary><div class="ans"><p>Binary search trên mảng chưa sắp xếp cho kết quả sai (có thể không tìm thấy phần tử có trong mảng), nên số vòng lặp đếm được vô nghĩa. Bạn có thể sinh ngẫu nhiên rồi sắp xếp (dùng sort ở chương 04–05), hoặc sinh trực tiếp mảng tăng dần như lời giải — kết quả đếm như nhau.</p></div></details>
+            <details><summary>Vì sao tối đa chỉ 4 vòng với n = 10?</summary><div class="ans"><p>Tối đa <code>⌊log₂10⌋ + 1 = 3 + 1 = 4</code> vòng. Mỗi vòng loại khoảng một nửa: 10 → 5 → 2 → 1.</p></div></details>
+            <details><summary>Đặt <code>(*loops)++</code> ở đâu cho đúng?</summary><div class="ans"><p>Ngay đầu thân <code>while</code>, trước khi tính <code>midpoint</code> — mỗi lần vào vòng lặp đếm 1. Đặt sau <code>return</code> thì vòng cuối (lần tìm thấy) không được đếm, trung bình sẽ ra 1,9 thay vì 2,9.</p></div></details>
+          </div>
+
+          <!-- Bài 3 -->
+          <div class="exercise" id="bt-lop-3">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 3</span><h3 class="exercise__title" id="bt3" data-toc="Bài 3 · Insertion">Đếm số bước GÁN của Insert</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Viết chương trình C đếm số bước <strong>GÁN</strong> trong thuật toán Insert. Mảng n = 10 sinh ngẫu nhiên, value cần chèn và chỉ số cần chèn cũng sinh ngẫu nhiên (chỉ số từ 0 đến n − 1), thí nghiệm k lần. Khai báo hàm:</p>
+              <p class="mono" style="text-align:center">void insert(int arr[], int* n, int value, int index, int *assignment)</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Đếm các phép gán vào phần tử mảng: <code>10 − index</code> lần dời + 1 lần gán <code>arr[index] = value</code> = <code>11 − index</code>. Index đều từ 0..9 → từ 2 đến 11 phép gán, trung bình <strong>6,5</strong>.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_lop3_insert.c</span></div>
+<pre data-lang="c" data-check="bigo_lop3_insert.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define N 10
+#define SIZE 20
+#define MINV -1000
+#define MAXV 1000
+
+/* Sinh n số nguyên ngẫu nhiên trong đoạn [min, max] */
+void initializeArray(int arr[], int n, int min, int max) {
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = min + rand() % (max - min + 1);
+    }
+}
+
+/* Hàm insert của slide (mục 2), thêm *assignment đếm số phép GÁN
+   vào phần tử mảng: các lần dời arr[i] = arr[i-1] và lần gán arr[index] = value. */
+void insert(int arr[], int *n, int value, int index, int *assignment) {
+    *assignment = 0;
+    if (index &lt; 0 || index &gt; *n) return;
+    (*n)++;
+    for (int i = *n - 1; i &gt; index; i--) {
+        arr[i] = arr[i - 1];
+        (*assignment)++;
+    }
+    arr[index] = value;
+    (*assignment)++;
+}
+
+/* Thí nghiệm k lần: mỗi lần sinh mảng mới, chèn value ngẫu nhiên vào chỉ số ngẫu nhiên 0..n-1 */
+void experiment(int k) {
+    int arr[SIZE];
+    int freq[N + 2] = {0};
+    long long total = 0;
+
+    for (int t = 0; t &lt; k; t++) {
+        int n = N;
+        initializeArray(arr, n, MINV, MAXV);
+        int value = MINV + rand() % (MAXV - MINV + 1);
+        int index = rand() % N;
+        int assignment;
+        insert(arr, &amp;n, value, index, &amp;assignment);
+        freq[assignment]++;
+        total += assignment;
+    }
+
+    printf("=== k = %d ===\n", k);
+    printf("gan | so lan | tan suat\n");
+    for (int c = 2; c &lt;= N + 1; c++) {      // index = 9 → 2 phép gán, index = 0 → 11
+        printf("%3d | %6d | %6.2f%%\n", c, freq[c], 100.0 * freq[c] / k);
+    }
+    printf("Trung binh (k = %d): %.2f\n\n", k, (double)total / k);
+}
+
+int main() {
+    srand((unsigned)time(NULL));
+    experiment(100);
+    experiment(1000);
+    experiment(10000);
+    return 0;
+}</code></pre></div>
+                <div class="output">=== k = 10000 ===
+gan | so lan | tan suat
+  2 |    998 |   9.98%
+  3 |   1057 |  10.57%
+  4 |    985 |   9.85%
+  5 |    988 |   9.88%
+  6 |   1002 |  10.02%
+  7 |   1018 |  10.18%
+  8 |   1013 |  10.13%
+  9 |    959 |   9.59%
+ 10 |   1007 |  10.07%
+ 11 |    973 |   9.73%
+Trung binh (k = 10000): 6.47</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 3</p>
+            <details><summary>Có đếm <code>(*n)++</code> là một phép gán không?</summary><div class="ans"><p>Lời giải chỉ đếm phép gán vào <strong>phần tử mảng</strong> (giống quy ước slide nêu rõ ở bài về nhà 8). Nếu bạn đếm thêm <code>(*n)++</code> thì mọi giá trị tăng 1, trung bình thành 7,5 — vẫn được, miễn ghi rõ quy ước. Big O không đổi: O(n).</p></div></details>
+            <details><summary>Đề ghi "value cần chèn là k" — k là gì?</summary><div class="ans"><p>Câu chữ trong slide hơi lẫn: k là <strong>số lần thí nghiệm</strong> (100, 1000, 10000). Value cần chèn chỉ là một số ngẫu nhiên, không ảnh hưởng số phép gán — số gán chỉ phụ thuộc <code>index</code>.</p></div></details>
+            <details><summary>Mỗi lần thí nghiệm có phải sinh mảng mới không?</summary><div class="ans"><p>Nên sinh mảng mới (và đặt lại <code>n = 10</code>). Nếu dùng tiếp mảng cũ, sau mỗi lần chèn n tăng thêm 1 và sẽ vượt kích thước mảng sau vài lần.</p></div></details>
+          </div>
+
+          <!-- Bài 4 -->
+          <div class="exercise" id="bt-lop-4">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 4</span><h3 class="exercise__title" id="bt4" data-toc="Bài 4 · Deletion">Đếm số bước GÁN của Deletion</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Viết chương trình C đếm số bước <strong>GÁN</strong> trong thuật toán Deletion. Mảng n = 10 sinh ngẫu nhiên, chỉ số cần xóa sinh ngẫu nhiên từ 0 đến n − 1, thí nghiệm k lần. Khai báo hàm (slide):</p>
+              <p class="mono" style="text-align:center">void delete(int arr[], int* n, int index, int *assignment)</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Số phép gán <code>arr[i] = arr[i + 1]</code> là <code>9 − index</code>: từ 0 (xóa cuối) đến 9 (xóa đầu), trung bình <strong>4,5</strong>.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_lop4_delete.c</span></div>
+<pre data-lang="c" data-check="bigo_lop4_delete.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define N 10
+#define MINV -1000
+#define MAXV 1000
+
+/* Sinh n số nguyên ngẫu nhiên trong đoạn [min, max] */
+void initializeArray(int arr[], int n, int min, int max) {
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = min + rand() % (max - min + 1);
+    }
+}
+
+/* Hàm delete của slide, thêm *assignment đếm số phép GÁN arr[i] = arr[i + 1].
+   (Slide đặt tên "delete"; ở đây dùng deleteArray vì "delete" là từ khóa của C++,
+   file .cpp trên Visual Studio sẽ không biên dịch được.) */
+void deleteArray(int arr[], int *n, int index, int *assignment) {
+    *assignment = 0;
+    if (index &lt; 0 || index &gt; *n - 1) return;
+    for (int i = index; i &lt; *n - 1; i++) {
+        arr[i] = arr[i + 1];
+        (*assignment)++;
+    }
+    (*n)--;
+}
+
+/* Thí nghiệm k lần: mỗi lần sinh mảng mới, xóa tại chỉ số ngẫu nhiên 0..n-1 */
+void experiment(int k) {
+    int arr[N];
+    int freq[N] = {0};
+    long long total = 0;
+
+    for (int t = 0; t &lt; k; t++) {
+        int n = N;
+        initializeArray(arr, n, MINV, MAXV);
+        int index = rand() % N;
+        int assignment;
+        deleteArray(arr, &amp;n, index, &amp;assignment);
+        freq[assignment]++;
+        total += assignment;
+    }
+
+    printf("=== k = %d ===\n", k);
+    printf("gan | so lan | tan suat\n");
+    for (int c = 0; c &lt;= N - 1; c++) {      // index = 9 → 0 phép gán, index = 0 → 9
+        printf("%3d | %6d | %6.2f%%\n", c, freq[c], 100.0 * freq[c] / k);
+    }
+    printf("Trung binh (k = %d): %.2f\n\n", k, (double)total / k);
+}
+
+int main() {
+    srand((unsigned)time(NULL));
+    experiment(100);
+    experiment(1000);
+    experiment(10000);
+    return 0;
+}</code></pre></div>
+                <div class="output">=== k = 10000 ===
+gan | so lan | tan suat
+  0 |   1040 |  10.40%
+  1 |    950 |   9.50%
+  2 |    960 |   9.60%
+  3 |   1005 |  10.05%
+  4 |   1002 |  10.02%
+  5 |   1020 |  10.20%
+  6 |   1030 |  10.30%
+  7 |    959 |   9.59%
+  8 |   1040 |  10.40%
+  9 |    994 |   9.94%
+Trung binh (k = 10000): 4.52</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 4</p>
+            <details><summary>Đặt tên hàm là <code>delete</code> thì Visual Studio báo lỗi?</summary><div class="ans"><p>Nếu file của bạn đuôi <code>.cpp</code> (mặc định khi tạo trong Visual Studio), trình biên dịch hiểu là C++, mà <code>delete</code> là từ khóa C++. Đổi đuôi file thành <code>.c</code>, hoặc đặt tên <code>deleteArray</code> như lời giải.</p></div></details>
+            <details><summary>So sánh bài 3 và bài 4: vì sao chèn tốn nhiều gán hơn xóa?</summary><div class="ans"><p>Chèn tại index phải dời <code>10 − index</code> phần tử <strong>và</strong> gán value (thêm 1); xóa chỉ dời <code>9 − index</code> phần tử. Trung bình chênh nhau đúng 2 (6,5 so với 4,5). Cả hai đều O(n).</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 08 Bài về nhà ========== -->
+        <section id="bai-ve-nha">
+          <h2 data-toc="Bài tập về nhà"><span class="sec">08</span>Bài tập về nhà: Big O trong một số thuật toán</h2>
+          <p>Tám bài của slide. Mỗi bài có lời giải chạy được và một lần chạy mẫu. Lưu ý chung của slide: <strong>ghi kết quả xuất ra của chương trình vào cuối bài làm</strong>.</p>
+
+          <!-- HW1 -->
+          <div class="exercise exercise--home" id="bt-nha-1">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 1</span><h3 class="exercise__title" id="hw1" data-toc="VN 1 · minIndex">minIndex</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cho mảng số thực <code>arr</code> kích thước n, các giá trị nằm trong đoạn <code>[−2n; 2n]</code>.</p>
+              <ol>
+                <li>Viết hàm <code>int minIndex(float arr[], int n)</code> trả về <strong>chỉ số nhỏ nhất</strong> của phần tử mang giá trị nhỏ nhất. Ví dụ: <code>8 7 3 1 2 3 2 1 9 1 2 1</code> → trả về <strong>3</strong>.</li>
+                <li>Đếm số lần so sánh trong hàm. Sinh các mảng n = 10 ngẫu nhiên để tính số lần so sánh trung bình và lập bảng tần số sau 100, 1000 lần chạy.</li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Giữ <code>minI = 0</code>, so sánh <code>arr[i] &lt; arr[minI]</code> với i từ 1 đến n − 1. Dùng <code>&lt;</code> chứ không phải <code>&lt;=</code> để giữ chỉ số <em>nhỏ nhất</em> (số 1 ở chỉ số 3, không phải 7, 9 hay 11). Đoán trước: số so sánh luôn là bao nhiêu?</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_hw1_minindex.c</span></div>
+<pre data-lang="c" data-check="bigo_hw1_minindex.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define SIZE 100
+
+/* Sinh n số thực ngẫu nhiên trong đoạn [-2n, 2n] (bước 0.01) */
+void initializeFloatArray(float arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        int x = rand() % (400 * n + 1);          // 0 .. 400n
+        arr[i] = (float)(x - 200 * n) / 100.0f;  // -2n .. 2n
+    }
+}
+
+/* Trả về chỉ số NHỎ NHẤT của phần tử có giá trị nhỏ nhất.
+   *comps đếm số phép so sánh arr[i] &lt; arr[minI]. */
+int minIndex(float arr[], int n, int *comps) {
+    int minI = 0;
+    *comps = 0;
+    for (int i = 1; i &lt; n; i++) {
+        (*comps)++;
+        if (arr[i] &lt; arr[minI]) minI = i;   // dùng &lt; (không phải &lt;=) để giữ chỉ số nhỏ nhất
+    }
+    return minI;
+}
+
+/* Thí nghiệm `runs` lần với mảng n phần tử, in bảng tần số số phép so sánh */
+void experiment(int n, int runs) {
+    float arr[SIZE];
+    int freq[SIZE] = {0};
+    long long total = 0;
+    for (int t = 0; t &lt; runs; t++) {
+        int comps;
+        initializeFloatArray(arr, n);
+        minIndex(arr, n, &amp;comps);
+        freq[comps]++;
+        total += comps;
+    }
+    printf("=== %d lan chay, n = %d ===\n", runs, n);
+    for (int c = 0; c &lt; SIZE; c++) {
+        if (freq[c] &gt; 0) printf("comps = %d: %d lan\n", c, freq[c]);
+    }
+    printf("Trung binh: %.2f\n", (double)total / runs);
+}
+
+int main() {
+    /* Ví dụ của slide */
+    float demo[] = {8, 7, 3, 1, 2, 3, 2, 1, 9, 1, 2, 1};
+    int comps;
+    int idx = minIndex(demo, 12, &amp;comps);   // gọi hàm trước, rồi mới in comps
+    printf("minIndex = %d (comps = %d)\n", idx, comps);
+
+    srand((unsigned)time(NULL));
+    experiment(10, 100);
+    experiment(10, 1000);
+    return 0;
+}</code></pre></div>
+                <div class="output">minIndex = 3 (comps = 11)
+=== 100 lan chay, n = 10 ===
+comps = 9: 100 lan
+Trung binh: 9.00
+=== 1000 lan chay, n = 10 ===
+comps = 9: 1000 lan
+Trung binh: 9.00</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 1</p>
+            <details><summary>Bảng tần số chỉ có một dòng "comps = 9: 100 lần" — chương trình có lỗi không?</summary><div class="ans"><p>Không lỗi — đây là <strong>kết luận quan trọng</strong> của bài. Tìm min phải xem hết mảng dù dữ liệu thế nào, nên số so sánh luôn đúng <code>n − 1 = 9</code>. Tốt nhất = xấu nhất = trung bình → O(n). Khác linear search (có thể dừng sớm).</p></div></details>
+            <details><summary>Nếu đếm thêm phép so sánh <code>i &lt; n</code> của vòng for thì sao?</summary><div class="ans"><p>Thì mỗi lần chạy tốn thêm n phép (9 lần đúng + 1 lần sai), tổng 19 — vẫn là hằng số với n = 10, vẫn O(n). Ghi rõ quy ước là được.</p></div></details>
+          </div>
+
+          <!-- HW2 -->
+          <div class="exercise exercise--home" id="bt-nha-2">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 2</span><h3 class="exercise__title" id="hw2" data-toc="VN 2 · Student's scores">Student's scores</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Hiệu trưởng đưa cho một nhân viên phân tích dữ liệu danh sách điểm giữa kỳ môn Toán: một dãy n số thực trong đoạn <code>[0; 10]</code>, cần sắp xếp tăng dần để vẽ biểu đồ Box and Whisker. Cách làm với mảng <code>arr[]</code> kích thước n:</p>
+              <ul>
+                <li><strong>Bước 1:</strong> Duyệt mảng từ <code>i = 0</code> đến <code>i = n − 1</code>.</li>
+                <li><strong>Bước 2:</strong> Trong các phần tử từ <code>arr[i]</code> đến <code>arr[n−1]</code>, tìm <code>minIndex</code>.</li>
+                <li><strong>Bước 3:</strong> Hoán đổi <code>arr[minIndex]</code> và <code>arr[i]</code> rồi quay về bước 1.</li>
+              </ul>
+              <p><strong>Yêu cầu:</strong> (1) Viết hàm <code>sort</code> theo các bước trên, kiểm tra với mẫu n = 40. (2) Thêm biến đếm số lần so sánh <code>comparison</code>; dùng thống kê ước lượng số comparison trung bình với n = 40. (3*) Ước lượng O(n) của thuật toán bằng thống kê.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Đây chính là <strong>Selection sort</strong> (chương 05). Lượt i tìm min trên <code>n − 1 − i</code> cặp → tổng <code>(n−1) + (n−2) + … + 0 = n(n−1)/2</code> = 780 với n = 40. Để ước lượng Big O, cho n gấp đôi nhiều lần và xem comparison gấp mấy lần: gấp ~4 lần → O(n²).</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_hw2_scores.c</span></div>
+<pre data-lang="c" data-check="bigo_hw2_scores.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define SIZE 200
+
+/* Sinh n điểm thi ngẫu nhiên trong đoạn [0, 10] (làm tròn 0.25) */
+void initializeScores(float arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = (rand() % 41) * 0.25f;
+    }
+}
+
+/* Hoán đổi hai số thực */
+void swapFloat(float *x, float *y) {
+    float t = *x;
+    *x = *y;
+    *y = t;
+}
+
+/* Sắp xếp theo 3 bước của đề:
+   Bước 1: duyệt i = 0 .. n-1
+   Bước 2: tìm minIndex trong arr[i..n-1]
+   Bước 3: swap arr[minIndex] và arr[i]
+   *comparison đếm số phép so sánh giữa hai phần tử. */
+void sort(float arr[], int n, long long *comparison) {
+    *comparison = 0;
+    for (int i = 0; i &lt; n; i++) {
+        int minI = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            (*comparison)++;
+            if (arr[j] &lt; arr[minI]) minI = j;
+        }
+        swapFloat(&amp;arr[minI], &amp;arr[i]);
+    }
+}
+
+/* Kiểm tra mảng đã tăng dần chưa */
+int isSorted(float arr[], int n) {
+    for (int i = 1; i &lt; n; i++) {
+        if (arr[i - 1] &gt; arr[i]) return 0;
+    }
+    return 1;
+}
+
+int main() {
+    float arr[SIZE];
+    long long comparison;
+    srand((unsigned)time(NULL));
+
+    /* Yêu cầu 1: mẫu n = 40 */
+    initializeScores(arr, 40);
+    sort(arr, 40, &amp;comparison);
+    printf("n = 40, da sap xep dung: %s\n", isSorted(arr, 40) ? "co" : "khong");
+    for (int i = 0; i &lt; 40; i++) printf("%.2f ", arr[i]);
+    printf("\n");
+
+    /* Yêu cầu 2: trung bình comparison với n = 40 qua 1000 lần */
+    long long total = 0;
+    for (int t = 0; t &lt; 1000; t++) {
+        initializeScores(arr, 40);
+        sort(arr, 40, &amp;comparison);
+        total += comparison;
+    }
+    printf("Trung binh comparison (n = 40): %.2f\n", (double)total / 1000);
+
+    /* Yêu cầu 3 (*): thay đổi n, xem comparison tăng thế nào */
+    printf("%5s %12s %14s\n", "n", "comparison", "comparison/n^2");
+    for (int n = 20; n &lt;= 160; n *= 2) {
+        initializeScores(arr, n);
+        sort(arr, n, &amp;comparison);
+        printf("%5d %12lld %14.3f\n", n, comparison, (double)comparison / ((double)n * n));
+    }
+    return 0;
+}</code></pre></div>
+                <div class="output">n = 40, da sap xep dung: co
+0.75 1.50 1.75 2.25 2.50 3.00 3.00 3.25 ... 9.75 9.75 10.00
+Trung binh comparison (n = 40): 780.00
+    n   comparison comparison/n^2
+   20          190          0.475
+   40          780          0.487
+   80         3160          0.494
+  160        12720          0.497</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 2</p>
+            <details><summary>Làm sao "ước lượng O(n) bằng thống kê"?</summary><div class="ans"><p>Chạy với nhiều n, chia comparison cho các hàm ứng viên (n, n log n, n²). Hàm nào cho tỉ số <strong>gần như không đổi</strong> thì đó là Big O. Ở đây <code>comparison / n²</code> tiến về 0,5 → comparison ≈ 0,5·n² → <strong>O(n²)</strong>. Cách khác: n gấp đôi → comparison gấp 4 (190 → 780 → 3160).</p></div></details>
+            <details><summary>Vì sao trung bình đúng tròn 780.00, không dao động như bài tại lớp?</summary><div class="ans"><p>Selection sort luôn so sánh đủ mọi cặp bất kể dữ liệu — số comparison không phụ thuộc mảng. Cái thay đổi theo dữ liệu chỉ là số lần hoán đổi có ý nghĩa.</p></div></details>
+          </div>
+
+          <!-- HW3 -->
+          <div class="exercise exercise--home" id="bt-nha-3">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 3</span><h3 class="exercise__title" id="hw3" data-toc="VN 3 · Bubble sort">Bubble sort</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Hàm <code>bubbleSort</code> (code trong slide) sắp xếp mảng tăng dần:</p>
+              <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bubbleSort của slide</span></div>
+<pre data-lang="c"><code>void bubbleSort(int arr[], int n, int *swaps) {
+    *swaps = 0;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = n - 1; j &gt; i; j--) {
+            if (arr[j-1] &gt; arr[j])
+                swap(arr+j-1, arr+j);
+        }
+    }
+}</code></pre></div>
+              <ol>
+                <li>Cài đặt chương trình cho mảng 20 số nguyên ngẫu nhiên, dùng <code>bubbleSort</code> để sắp xếp tăng dần.</li>
+                <li>Đếm số lần so sánh; số lần sinh mảng để khảo sát lần lượt là 10, 20, 50, 100, 1000, 10000. Nhận xét về số comparison trung bình?</li>
+                <li>Làm như yêu cầu 2 với kích cỡ mảng n = 10, 20, …, 100. Nhận xét mối liên hệ giữa n và số comparison trung bình, ước lượng O(n).</li>
+                <li>So sánh O(n) của bubble sort với thuật toán sắp xếp ở bài 2. Rút ra kết luận gì?</li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Code của slide không có điều kiện dừng sớm, nên vòng trong luôn chạy <code>n − 1 − i</code> lần → comparison luôn là <code>n(n−1)/2</code>. Biến <code>swaps</code> trong slide khai báo nhưng chưa được tăng — thêm <code>(*swaps)++</code> sau mỗi lần swap.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_hw3_bubble.c</span></div>
+<pre data-lang="c" data-check="bigo_hw3_bubble.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define SIZE 100
+
+/* Sinh n số nguyên ngẫu nhiên trong đoạn [min, max] */
+void initializeArray(int arr[], int n, int min, int max) {
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = min + rand() % (max - min + 1);
+    }
+}
+
+/* Đổi chỗ hai giá trị qua con trỏ */
+void swap(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
+/* bubbleSort của slide, thêm *comps đếm số lần so sánh arr[j-1] &gt; arr[j] */
+void bubbleSort(int arr[], int n, int *swaps, int *comps) {
+    *swaps = 0;
+    *comps = 0;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = n - 1; j &gt; i; j--) {
+            (*comps)++;
+            if (arr[j - 1] &gt; arr[j]) {
+                swap(arr + j - 1, arr + j);
+                (*swaps)++;
+            }
+        }
+    }
+}
+
+/* Trung bình comps (và swaps) qua `runs` mảng ngẫu nhiên kích thước n */
+void experiment(int n, int runs) {
+    int arr[SIZE], swaps, comps;
+    long long totalC = 0, totalS = 0;
+    for (int t = 0; t &lt; runs; t++) {
+        initializeArray(arr, n, -1000, 1000);
+        bubbleSort(arr, n, &amp;swaps, &amp;comps);
+        totalC += comps;
+        totalS += swaps;
+    }
+    printf("n = %3d, %5d lan: comps TB = %8.2f, swaps TB = %8.2f\n",
+           n, runs, (double)totalC / runs, (double)totalS / runs);
+}
+
+int main() {
+    int arr[SIZE], swaps, comps;
+    srand((unsigned)time(NULL));
+
+    /* Yêu cầu 1: sắp xếp mảng 20 phần tử ngẫu nhiên */
+    initializeArray(arr, 20, -100, 100);
+    bubbleSort(arr, 20, &amp;swaps, &amp;comps);
+    for (int i = 0; i &lt; 20; i++) printf("%d ", arr[i]);
+    printf("\n");
+
+    /* Yêu cầu 2: n = 20, số lần sinh mảng thay đổi */
+    int runs[] = {10, 20, 50, 100, 1000, 10000};
+    for (int r = 0; r &lt; 6; r++) experiment(20, runs[r]);
+
+    /* Yêu cầu 3: kích thước mảng thay đổi */
+    for (int n = 10; n &lt;= 100; n += 10) experiment(n, 1000);
+    return 0;
+}</code></pre></div>
+                <div class="output">-98 -91 -83 -75 -62 -59 -53 -51 -2 16 29 44 51 62 65 67 69 73 85 87
+n =  20,    10 lan: comps TB =   190.00, swaps TB =    92.10
+n =  20, 10000 lan: comps TB =   190.00, swaps TB =    95.01
+n =  10,  1000 lan: comps TB =    45.00, swaps TB =    22.24
+n =  50,  1000 lan: comps TB =  1225.00, swaps TB =   612.49
+n = 100,  1000 lan: comps TB =  4950.00, swaps TB =  2471.88
+(rút gọn)</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 3</p>
+            <details><summary>Nhận xét yêu cầu 2 và 3 nên viết thế nào?</summary><div class="ans"><p>(2) Số comparison trung bình <strong>không đổi</strong> = 190 với mọi số lần khảo sát, vì không phụ thuộc dữ liệu. (3) Comparison = <code>n(n−1)/2</code>: n gấp đôi thì comparison xấp xỉ gấp 4 → <strong>O(n²)</strong>. Số swaps thì dao động, trung bình khoảng <code>n(n−1)/4</code> (một nửa số cặp bị ngược thứ tự).</p></div></details>
+            <details><summary>Yêu cầu 4: bubble sort và selection sort đều O(n²), vậy chúng như nhau?</summary><div class="ans"><p>Cùng O(n²) và cùng số so sánh <code>n(n−1)/2</code>. Khác ở số <strong>hoán đổi</strong>: selection sort chỉ swap tối đa n − 1 lần, bubble sort swap trung bình ~n²/4 lần. Kết luận: cùng Big O chưa chắc nhanh như nhau trong thực tế — muốn so kỹ phải đếm thêm loại bước khác.</p></div></details>
+            <details><summary>Slide ghi "so sánh với thuật toán sắp xếp ở bài 3" — bài nào?</summary><div class="ans"><p>Có lẽ là lỗi đánh số: đây đã là bài 3, thuật toán sắp xếp còn lại ở <strong>bài 2</strong> (Student's scores).</p></div></details>
+          </div>
+
+          <!-- HW4 -->
+          <div class="exercise exercise--home" id="bt-nha-4">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 4</span><h3 class="exercise__title" id="hw4" data-toc="VN 4 · Expired Year">Expired Year</h3><span class="exercise__level">Khó</span></div>
+            <div class="exercise__body">
+              <p>Có n số nguyên là năm sản xuất của một dòng xe. Các nhà nghiên cứu thị trường chỉ quan tâm mẫu xe sản xuất <strong>trước năm k</strong>, nên yêu cầu xóa mọi năm từ k trở đi. Hai thuật toán được tư vấn:</p>
+              <ol>
+                <li><strong>caseA:</strong> xét trực tiếp từng năm, nếu năm đó ≥ k thì delete khỏi mẫu dữ liệu.</li>
+                <li><strong>caseB:</strong> sắp xếp tất cả các năm thành chuỗi tăng, rồi delete mọi năm ≥ k trở về sau.</li>
+              </ol>
+              <p><strong>Yêu cầu:</strong> (a) Viết hàm <code>caseA</code>, <code>caseB</code>; áp dụng cho mảng n = 100, giá trị ngẫu nhiên trong <code>[1998; 2023]</code>, k = 2016. (b) Đánh giá thuật toán nào tốt hơn theo tiêu chuẩn đếm nào, giải thích.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Đếm cả <strong>so sánh</strong> và <strong>gán</strong> cho cả hai cách, chạy trên <em>cùng</em> dữ liệu. caseA: mỗi lần delete phải dời phần đuôi (O(n) mỗi lần) → xấu nhất O(n²) phép gán, nhưng chỉ n phép so sánh. caseB: sắp xếp bằng bubble sort tốn n(n−1)/2 so sánh; xóa đuôi sau khi sắp xếp chỉ cần giảm n.</p>
+                <p>Khi xóa trong caseA, <strong>không tăng i</strong> — phần tử phía sau vừa dời vào vị trí i cần được xét.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_hw4_expired.c</span></div>
+<pre data-lang="c" data-check="bigo_hw4_expired.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define SIZE 100
+
+/* Bộ đếm cho một cách làm */
+struct Counter {
+    long long comps;    // số phép so sánh
+    long long assigns;  // số phép gán vào phần tử mảng
+};
+
+/* Sinh n năm ngẫu nhiên trong [1998, 2023] */
+void initializeYears(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) arr[i] = 1998 + rand() % 26;
+}
+
+/* Xóa phần tử tại index, đếm phép gán */
+void deleteAt(int arr[], int *n, int index, struct Counter *c) {
+    for (int i = index; i &lt; *n - 1; i++) {
+        arr[i] = arr[i + 1];
+        c-&gt;assigns++;
+    }
+    (*n)--;
+}
+
+/* caseA: xét từng năm, năm nào &gt;= k thì delete ngay */
+void caseA(int arr[], int *n, int k, struct Counter *c) {
+    int i = 0;
+    while (i &lt; *n) {
+        c-&gt;comps++;
+        if (arr[i] &gt;= k) deleteAt(arr, n, i, c);   // không tăng i: phần tử mới dời vào chỗ i
+        else i++;
+    }
+}
+
+/* caseB: sắp xếp tăng dần (bubble sort), rồi bỏ mọi năm &gt;= k ở cuối */
+void caseB(int arr[], int *n, int k, struct Counter *c) {
+    for (int i = 0; i &lt; *n; i++) {
+        for (int j = *n - 1; j &gt; i; j--) {
+            c-&gt;comps++;
+            if (arr[j - 1] &gt; arr[j]) {             // swap = 3 phép gán
+                int t = arr[j - 1];
+                arr[j - 1] = arr[j];
+                arr[j] = t;
+                c-&gt;assigns += 3;
+            }
+        }
+    }
+    int m = 0;                                      // tìm năm đầu tiên &gt;= k
+    while (m &lt; *n) {
+        c-&gt;comps++;
+        if (arr[m] &gt;= k) break;
+        m++;
+    }
+    *n = m;                                         // "xóa" phần đuôi: chỉ cần giảm n
+}
+
+int main() {
+    int a[SIZE], b[SIZE];
+    int n = 100, k = 2016, runs = 1000;
+    struct Counter A = {0, 0}, B = {0, 0};
+    int same = 1;
+    srand((unsigned)time(NULL));
+
+    for (int t = 0; t &lt; runs; t++) {
+        initializeYears(a, n);
+        for (int i = 0; i &lt; n; i++) b[i] = a[i];    // hai cách chạy trên cùng dữ liệu
+        int na = n, nb = n;
+        caseA(a, &amp;na, k, &amp;A);
+        caseB(b, &amp;nb, k, &amp;B);
+        if (na != nb) same = 0;                     // phải còn lại cùng số năm
+    }
+    printf("Hai cach con lai cung so nam: %s\n", same ? "co" : "khong");
+    printf("caseA: so sanh TB = %.1f, gan TB = %.1f\n", (double)A.comps / runs, (double)A.assigns / runs);
+    printf("caseB: so sanh TB = %.1f, gan TB = %.1f\n", (double)B.comps / runs, (double)B.assigns / runs);
+    return 0;
+}</code></pre></div>
+                <div class="output">Hai cach con lai cung so nam: co
+caseA: so sanh TB = 100.0, gan TB = 1536.7
+caseB: so sanh TB = 5020.0, gan TB = 7129.5</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 4</p>
+            <details><summary>Kết luận câu (b) thế nào?</summary><div class="ans"><p>Với dữ liệu này, <strong>caseA tốt hơn theo cả hai tiêu chuẩn</strong>: 100 so sánh (đúng n, O(n)) so với ~5000 của caseB (O(n²) vì phải sắp xếp); và khoảng 1,5 nghìn phép gán so với ~7 nghìn (bubble sort tốn 3 phép gán mỗi lần swap). caseB chỉ có lợi nếu dữ liệu <em>đã được sắp xếp sẵn</em> từ trước, khi đó bước xóa gần như miễn phí. Ghi rõ: so theo số phép so sánh, theo số phép gán, và theo Big O.</p></div></details>
+            <details><summary>Mình xóa trong caseA bằng vòng <code>for (i = 0; i &lt; n; i++)</code> thì còn sót năm ≥ k?</summary><div class="ans"><p>Sau khi xóa <code>arr[i]</code>, phần tử ở <code>i + 1</code> dời về <code>i</code>; vòng for lại tăng i nên bỏ qua nó. Nếu hai năm ≥ k đứng liền nhau, năm thứ hai bị sót. Dùng <code>while</code> và chỉ tăng i khi không xóa, hoặc duyệt từ cuối về đầu.</p></div></details>
+            <details><summary>caseB có thể nhanh hơn không?</summary><div class="ans"><p>Có, nếu dùng thuật toán sắp xếp nhanh hơn (quick sort, chương 08: O(n log n)) và binary search để tìm năm đầu tiên ≥ k. Nhưng caseA vẫn có thể làm trong O(n) bằng kỹ thuật "hai con trỏ" (như bài về nhà 10.2 chương 01) — không cần sắp xếp.</p></div></details>
+          </div>
+
+          <!-- HW5 -->
+          <div class="exercise exercise--home" id="bt-nha-5">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 5</span><h3 class="exercise__title" id="hw5" data-toc="VN 5 · Negative sum">Negative sum</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Viết hàm tính tổng các giá trị âm trong mảng a có n số nguyên. Thêm biến vào tham số để đếm <strong>số phép gán</strong> khi cộng dồn các giá trị âm. Viết <code>main()</code> thực hiện 1000 lần với mảng 10 phần tử ngẫu nhiên trong <code>[−100, 100]</code>; tính <strong>tần suất</strong> xuất hiện của số phép gán. (Không cần kiểm tra n nguyên dương; ghi output vào cuối bài làm.)</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Số phép gán = số phần tử âm. Mỗi phần tử âm với xác suất 100/201 ≈ 0,5 → trung bình ≈ 10 × 0,4975 ≈ <strong>4,98</strong>, bảng tần số có dạng "quả chuông" đỉnh ở 5.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_hw5_negsum.c</span></div>
+<pre data-lang="c" data-check="bigo_hw5_negsum.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define N 10
+
+/* Tổng các giá trị âm. *assigns đếm số phép gán cộng dồn sum += a[i]. */
+int negativeSum(int a[], int n, int *assigns) {
+    int sum = 0;
+    *assigns = 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (a[i] &lt; 0) {
+            sum += a[i];
+            (*assigns)++;
+        }
+    }
+    return sum;
+}
+
+int main() {
+    /* Ví dụ cố định để kiểm tra hàm */
+    int demo[] = {-5, 3, -2, 0, 7, -1};
+    int assigns;
+    int sum = negativeSum(demo, 6, &amp;assigns);   // gọi hàm trước, rồi mới in assigns
+    printf("Vi du: tong am = %d, so phep gan = %d\n", sum, assigns);
+
+    /* 1000 lần với mảng 10 phần tử ngẫu nhiên trong [-100, 100] */
+    int a[N], freq[N + 1] = {0};
+    long long total = 0;
+    srand((unsigned)time(NULL));
+    for (int t = 0; t &lt; 1000; t++) {
+        for (int i = 0; i &lt; N; i++) a[i] = -100 + rand() % 201;
+        negativeSum(a, N, &amp;assigns);
+        freq[assigns]++;
+        total += assigns;
+    }
+    printf("so phep gan | tan suat\n");
+    for (int c = 0; c &lt;= N; c++) {
+        printf("%11d | %d\n", c, freq[c]);
+    }
+    printf("Trung binh: %.3f\n", (double)total / 1000);
+    return 0;
+}</code></pre></div>
+                <div class="output">Vi du: tong am = -8, so phep gan = 3
+so phep gan | tan suat
+          0 | 0
+          1 | 11
+          2 | 44
+          3 | 115
+          4 | 235
+          5 | 241
+          6 | 185
+          7 | 102
+          8 | 53
+          9 | 14
+         10 | 0
+Trung binh: 4.963</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 5</p>
+            <details><summary>Có tính <code>sum = 0</code> là một phép gán không?</summary><div class="ans"><p>Đề nói "đếm số phép gán khi thực hiện phép tính <strong>cộng dồn</strong>", nên lời giải chỉ đếm <code>sum += a[i]</code>. Nếu tính cả <code>sum = 0</code> thì mọi giá trị cộng 1. Ghi rõ quy ước.</p></div></details>
+            <details><summary>Vì sao bảng tần số có hình quả chuông chứ không đều như bài tại lớp?</summary><div class="ans"><p>Ở bài tại lớp, số bước phụ thuộc <em>một</em> chỉ số chọn đều. Ở đây số bước là <em>tổng của 10 lần</em> "âm hay không" độc lập — tổng nhiều yếu tố ngẫu nhiên luôn dồn về giữa (phân phối nhị thức).</p></div></details>
+          </div>
+
+          <!-- HW6 -->
+          <div class="exercise exercise--home" id="bt-nha-6">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 6</span><h3 class="exercise__title" id="hw6" data-toc="VN 6 · Maximum product">Maximum product</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Cho mảng N số nguyên dương. Viết hàm tìm <strong>tích lớn nhất giữa 2 phần tử</strong>. Ví dụ <code>[4, 1, 3, 2]</code> có tích lớn nhất 4 × 3 = 12. Gợi ý của slide: giả định max là tích 2 phần tử đầu tiên; lần lượt lấy một phần tử, tính tích <code>product</code> với một phần tử còn lại, nếu lớn hơn thì gán <code>max = product</code>.</p>
+              <ol>
+                <li>Chèn code tính số lần (steps) tính tích. Cho biết số steps chính xác theo N và theo Big O.</li>
+                <li>Chèn code đếm số lần gán <code>max = product</code> (assignments). Chạy thực nghiệm 10.000 lần, mỗi lần mảng 4 phần tử ngẫu nhiên trong <code>[1, 100]</code>; thống kê số assignment trung bình và tần suất.</li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Hai vòng lồng: <code>i</code> từ 0 đến N−2, <code>j</code> từ i+1 đến N−1 → steps = <code>N(N−1)/2</code> (N = 4 → 6) → <strong>O(N²)</strong>. Số assignment từ 0 (cặp đầu đã lớn nhất) đến 5.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_hw6_maxproduct.c</span></div>
+<pre data-lang="c" data-check="bigo_hw6_maxproduct.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define N 4
+
+/* Tích lớn nhất giữa 2 phần tử.
+   *steps  : số lần tính tích product (trong vòng lặp)
+   *assigns: số lần cập nhật max = product */
+int maxProduct(int a[], int n, int *steps, int *assigns) {
+    int max = a[0] * a[1];                 // giả định ban đầu: tích 2 phần tử đầu
+    *steps = 0;
+    *assigns = 0;
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int j = i + 1; j &lt; n; j++) {  // ghép a[i] với mọi phần tử phía sau
+            int product = a[i] * a[j];
+            (*steps)++;
+            if (product &gt; max) {
+                max = product;
+                (*assigns)++;
+            }
+        }
+    }
+    return max;
+}
+
+int main() {
+    /* Yêu cầu 1: ví dụ của slide và số steps theo N */
+    int demo[] = {4, 1, 3, 2};
+    int steps, assigns;
+    int best = maxProduct(demo, 4, &amp;steps, &amp;assigns);   // gọi hàm trước, rồi mới in steps
+    printf("Vi du [4, 1, 3, 2]: max = %d, steps = %d\n", best, steps);
+    int big[50];
+    for (int i = 0; i &lt; 50; i++) big[i] = i + 1;
+    for (int n = 10; n &lt;= 50; n += 20) {
+        maxProduct(big, n, &amp;steps, &amp;assigns);
+        printf("N = %d: steps = %d = N(N-1)/2\n", n, steps);
+    }
+
+    /* Yêu cầu 2: 10000 lần, mảng 4 phần tử ngẫu nhiên trong [1, 100] */
+    int a[N], freq[N * (N - 1) / 2 + 1] = {0};
+    long long total = 0;
+    srand((unsigned)time(NULL));
+    for (int t = 0; t &lt; 10000; t++) {
+        for (int i = 0; i &lt; N; i++) a[i] = 1 + rand() % 100;
+        maxProduct(a, N, &amp;steps, &amp;assigns);
+        freq[assigns]++;
+        total += assigns;
+    }
+    printf("assigns | tan suat\n");
+    for (int c = 0; c &lt;= N * (N - 1) / 2; c++) {
+        printf("%7d | %d\n", c, freq[c]);
+    }
+    printf("Trung binh assigns: %.3f\n", (double)total / 10000);
+    return 0;
+}</code></pre></div>
+                <div class="output">Vi du [4, 1, 3, 2]: max = 12, steps = 6
+N = 10: steps = 45 = N(N-1)/2
+N = 30: steps = 435 = N(N-1)/2
+N = 50: steps = 1225 = N(N-1)/2
+assigns | tan suat
+      0 | 1717
+      1 | 3796
+      2 | 2983
+      3 | 1116
+      4 | 95
+      5 | 293
+      6 | 0
+Trung binh assigns: 1.496</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 6</p>
+            <details><summary>Steps là N(N−1)/2 hay N(N−1)/2 + 1 (tính cả tích giả định ban đầu)?</summary><div class="ans"><p>Lời giải đếm các tích trong vòng lặp: <code>N(N−1)/2</code>. Nếu bạn tính thêm tích giả định <code>a[0]*a[1]</code> ban đầu thì cộng 1. Cả hai đều O(N²); ghi rõ cách đếm.</p></div></details>
+            <details><summary>Có cách nào nhanh hơn O(N²) không?</summary><div class="ans"><p>Có: với số nguyên dương, tích lớn nhất luôn là tích <strong>hai số lớn nhất</strong>. Tìm hai số lớn nhất bằng một lượt duyệt → O(N). Đây là ví dụ hay về việc hiểu bài toán giúp giảm Big O.</p></div></details>
+            <details><summary>Vì sao 5 assignment lại nhiều hơn 4?</summary><div class="ans"><p>5 lần cập nhật xảy ra khi mỗi tích sau đều lớn hơn tích trước — tức là mảng <strong>tăng dần</strong> (tích tăng dần theo thứ tự duyệt cặp). Có những thứ tự dữ liệu cho đúng 5 nhưng khó tạo đúng 4, nên tần suất không giảm đều. Chi tiết này không cần cho bài thi.</p></div></details>
+          </div>
+
+          <!-- HW7 -->
+          <div class="exercise exercise--home" id="bt-nha-7">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 7</span><h3 class="exercise__title" id="hw7" data-toc="VN 7 · Ascending integers">Ascending integers</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Viết hàm kiểm tra số nguyên dương n có các chữ số <strong>tăng dần từ trái sang phải</strong> hay không (ví dụ 1234, 3345). Thêm tham số đếm số phép so sánh khi so sánh 2 chữ số kề nhau.</p>
+              <ul>
+                <li>Kiểm tra 2354: so sánh 5 với 4 là một phép so sánh; 5 &gt; 4 nên kết thúc với <strong>1</strong> phép so sánh.</li>
+                <li>Kiểm tra 2323: so sánh 2 với 3, rồi 3 với 2 → kết thúc với <strong>2</strong> phép so sánh.</li>
+              </ul>
+              <p>Viết <code>main()</code> tính trung bình số phép so sánh với n là mọi số từ 1000 đến 9999.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Ví dụ cho thấy so sánh bắt đầu từ <strong>hai chữ số cuối</strong> (hàng chục với hàng đơn vị) rồi dịch sang trái: lấy <code>n % 10</code> và <code>(n / 10) % 10</code>, sau đó <code>n /= 10</code>. "Tăng dần" cho phép bằng nhau (3345 hợp lệ), nên chỉ dừng khi chữ số trái <strong>lớn hơn</strong> chữ số phải.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_hw7_ascending.c</span></div>
+<pre data-lang="c" data-check="bigo_hw7_ascending.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+
+/* Kiểm tra các chữ số của n có tăng dần (không giảm) từ trái sang phải.
+   So sánh từng cặp chữ số kề nhau, bắt đầu từ HÀNG ĐƠN VỊ đi sang trái;
+   gặp cặp sai thì dừng. *comps đếm số phép so sánh 2 chữ số kề nhau. */
+bool isAscending(int n, int *comps) {
+    *comps = 0;
+    while (n &gt;= 10) {
+        int right = n % 10;            // chữ số bên phải
+        int left = (n / 10) % 10;      // chữ số ngay bên trái nó
+        (*comps)++;
+        if (left &gt; right) return false;
+        n /= 10;                       // bỏ chữ số cuối, xét cặp tiếp theo
+    }
+    return true;
+}
+
+int main() {
+    int comps;
+    bool ok;
+
+    ok = isAscending(2354, &amp;comps);
+    printf("2354: %s, %d phep so sanh\n", ok ? "tang dan" : "khong", comps);
+    ok = isAscending(2323, &amp;comps);
+    printf("2323: %s, %d phep so sanh\n", ok ? "tang dan" : "khong", comps);
+    ok = isAscending(3345, &amp;comps);
+    printf("3345: %s, %d phep so sanh\n", ok ? "tang dan" : "khong", comps);
+
+    long long total = 0;
+    int count = 0;
+    for (int n = 1000; n &lt;= 9999; n++) {
+        isAscending(n, &amp;comps);
+        total += comps;
+        count++;
+    }
+    printf("Tong so phep so sanh: %lld\n", total);
+    printf("Trung binh (1000..9999): %.4f\n", (double)total / count);
+    return 0;
+}</code></pre></div>
+                <div class="output">2354: khong, 1 phep so sanh
+2323: khong, 2 phep so sanh
+3345: tang dan, 3 phep so sanh
+Tong so phep so sanh: 15930
+Trung binh (1000..9999): 1.7700</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 7</p>
+            <details><summary>Mình so sánh từ trái sang phải thì ví dụ 2354 ra 3 phép so sánh, sai à?</summary><div class="ans"><p>Từ trái sang: 2 &lt; 3, 3 &lt; 5, 5 &gt; 4 → 3 phép, không khớp ví dụ "1 phép" của slide. Ví dụ 2323 cũng chỉ khớp khi đi từ phải sang. Vì đề cho ví dụ cụ thể, hãy làm theo chiều <strong>từ phải sang trái</strong> để khớp; nếu bạn chọn chiều khác, trung bình sẽ khác (đều là O(số chữ số)).</p></div></details>
+            <details><summary>Big O của hàm này là gì?</summary><div class="ans"><p>Số phép so sánh tối đa = số chữ số − 1. Số chữ số của n là khoảng <code>log₁₀n</code> → <strong>O(log n)</strong>. Với số 4 chữ số luôn tối đa 3 phép; trung bình 1,77 vì đa số số gặp cặp giảm sớm.</p></div></details>
+          </div>
+
+          <!-- HW8 -->
+          <div class="exercise exercise--home" id="bt-nha-8">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 8</span><h3 class="exercise__title" id="hw8" data-toc="VN 8 · Shell sort">Shell sort</h3><span class="exercise__level">Khó</span></div>
+            <div class="exercise__body">
+              <p>Đếm số phép gán (assigns) và dịch chuyển (shifts) theo từng vòng và tổng kết của thuật toán sau (chỉ đếm phép gán của các biến liên quan đến phần tử của mảng a):</p>
+              <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">thuật toán f của slide</span></div>
+<pre data-lang="c"><code>void f(int a[], int n) {
+    for (int d = n/2; d &gt; 0; d /= 2) {
+        for (int i = d; i &lt; n; i++) {
+            int t = a[i];
+            int j;
+            for (j = i; j &gt;= d &amp;&amp; a[j-d] &gt; t; j -= d) {
+                a[j] = a[j-d];
+            }
+            a[j] = t;
+        }
+    }
+}
+int main() {
+    int a[] = {34, 29, 10, 3, 2, 44, 88, 1, 21, 12, 3, 18, 21, 23, 37, 17, 8, 9, 4, 0};
+    int n = 20;
+    f(a, n);
+    return 0;
+}</code></pre></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Shell sort là insertion sort (chương 05) chạy trên các "nhóm" phần tử cách nhau d, với d = 10, 5, 2, 1. Quy ước đếm: <strong>assigns</strong> = <code>t = a[i]</code> và <code>a[j] = t</code> (2 phép mỗi i); <strong>shifts</strong> = <code>a[j] = a[j-d]</code>.</p>
+                <p>Kiểm tra nhanh assigns: vòng d có <code>n − d</code> giá trị i → <code>2(n − d)</code> assigns: 20, 30, 36, 38.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">bigo_hw8_shell.c</span></div>
+<pre data-lang="c" data-check="bigo_hw8_shell.c"><code>#include &lt;stdio.h&gt;
+
+/* Thuật toán f của slide (shell sort), thêm bộ đếm theo từng vòng d:
+   assigns: phép gán t = a[i] và a[j] = t
+   shifts : phép dịch chuyển a[j] = a[j-d]  */
+void f(int a[], int n) {
+    int totalAssigns = 0, totalShifts = 0;
+    for (int d = n / 2; d &gt; 0; d /= 2) {
+        int assigns = 0, shifts = 0;
+        for (int i = d; i &lt; n; i++) {
+            int t = a[i];
+            assigns++;
+            int j;
+            for (j = i; j &gt;= d &amp;&amp; a[j - d] &gt; t; j -= d) {
+                a[j] = a[j - d];
+                shifts++;
+            }
+            a[j] = t;
+            assigns++;
+        }
+        printf("d = %2d: assigns = %2d, shifts = %2d\n", d, assigns, shifts);
+        totalAssigns += assigns;
+        totalShifts += shifts;
+    }
+    printf("Tong: assigns = %d, shifts = %d\n", totalAssigns, totalShifts);
+}
+
+int main() {
+    int a[] = {34, 29, 10, 3, 2, 44, 88, 1, 21, 12, 3, 18, 21, 23, 37, 17, 8, 9, 4, 0};
+    int n = 20;
+    f(a, n);
+    for (int i = 0; i &lt; n; i++) printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}</code></pre></div>
+                <div class="output">d = 10: assigns = 20, shifts =  6
+d =  5: assigns = 30, shifts =  7
+d =  2: assigns = 36, shifts = 20
+d =  1: assigns = 38, shifts =  5
+Tong: assigns = 124, shifts = 38
+0 1 2 3 3 4 8 9 10 12 17 18 21 21 23 29 34 37 44 88</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 8</p>
+            <details><summary>Có tính shifts là phép gán luôn không?</summary><div class="ans"><p>Đề tách riêng "phép gán" và "dịch chuyển", nên đếm hai loại riêng. Nếu muốn <em>tổng</em> số phép gán vào mảng thì cộng lại: 124 + 38 = 162 (trong đó <code>t = a[i]</code> là gán vào biến tạm, nhưng biến này "liên quan đến phần tử của mảng" nên vẫn đếm).</p></div></details>
+            <details><summary>Vì sao vòng d = 1 chỉ có 5 shifts dù là insertion sort đầy đủ?</summary><div class="ans"><p>Các vòng d lớn đã đưa phần tử về <strong>gần đúng chỗ</strong>, nên ở vòng cuối mỗi phần tử chỉ cần dời rất ít. Đó là ý tưởng của shell sort: insertion sort rất nhanh trên mảng gần như đã sắp xếp.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 09 Trắc nghiệm ========== -->
+        <section id="trac-nghiem">
+          <h2 data-toc="Trắc nghiệm"><span class="sec">09</span>Trắc nghiệm tự kiểm tra</h2>
+          <p>Bảy câu, mỗi câu có giải thích ngay sau khi chọn.</p>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">01</span>Số bước <code>4n² + 100n + 7</code> có Big O là?</p>
+            <div class="cq__opts"><button class="opt">A. O(4n²)</button><button class="opt">B. O(n²)</button><button class="opt">C. O(n² + n)</button><button class="opt">D. O(100n)</button></div>
+            <p class="cq__ex">Bỏ hằng số 4, bỏ số hạng nhỏ hơn 100n và 7.</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">02</span>Đoạn <code>for (i = 1; i &lt; n; i *= 2) s++;</code> có Big O là?</p>
+            <div class="cq__opts"><button class="opt">A. O(n)</button><button class="opt">B. O(n/2)</button><button class="opt">C. O(log n)</button><button class="opt">D. O(1)</button></div>
+            <p class="cq__ex">i nhân đôi mỗi lần: 1, 2, 4, … nên chỉ chạy khoảng log₂n lần.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">03</span>Bubble sort (bản trong slide) trên mảng 20 phần tử thực hiện bao nhiêu phép so sánh?</p>
+            <div class="cq__opts"><button class="opt">A. 20</button><button class="opt">B. 400</button><button class="opt">C. Tùy dữ liệu</button><button class="opt">D. 190</button></div>
+            <p class="cq__ex">n(n−1)/2 = 20·19/2 = 190, không phụ thuộc dữ liệu vì không có điều kiện dừng sớm.</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">04</span>Linear search trên mảng 10 phần tử, value là phần tử ngẫu nhiên có trong mảng. Số so sánh trung bình lý thuyết?</p>
+            <div class="cq__opts"><button class="opt">A. 5,5</button><button class="opt">B. 5</button><button class="opt">C. 10</button><button class="opt">D. 3,3</button></div>
+            <p class="cq__ex">(1 + 2 + … + 10)/10 = 55/10 = 5,5.</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">05</span>Thuật toán A tốn 1000n bước, thuật toán B tốn n² bước. Phát biểu nào đúng?</p>
+            <div class="cq__opts"><button class="opt">A. A luôn nhanh hơn B</button><button class="opt">B. B nhanh hơn khi n &lt; 1000, A nhanh hơn khi n &gt; 1000</button><button class="opt">C. B luôn nhanh hơn A</button><button class="opt">D. Hai thuật toán như nhau</button></div>
+            <p class="cq__ex">n² &lt; 1000n khi n &lt; 1000. Big O chỉ nói về n lớn: khi đó O(n) thắng O(n²).</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">06</span>Đoạn code đếm bước nào <strong>sai</strong>?</p>
+            <div class="cq__opts"><button class="opt">A. (*comps)++;</button><button class="opt">B. *comps = *comps + 1;</button><button class="opt">C. *comps++;</button><button class="opt">D. ++(*comps);</button></div>
+            <p class="cq__ex">*comps++ tăng con trỏ (comps trỏ sang ô nhớ khác) rồi đọc giá trị — biến đếm không đổi.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">07</span>Hàm minIndex trên mảng n phần tử thực hiện bao nhiêu phép so sánh <code>arr[i] &lt; arr[minI]</code>?</p>
+            <div class="cq__opts"><button class="opt">A. Tùy dữ liệu, từ 1 đến n − 1</button><button class="opt">B. n</button><button class="opt">C. n(n − 1)/2</button><button class="opt">D. Luôn đúng n − 1</button></div>
+            <p class="cq__ex">Phải xét hết các phần tử từ 1 đến n − 1 mới chắc chắn đâu là nhỏ nhất, không dừng sớm được.</p></div>
+
+          <p class="cq-score"><span aria-live="polite">Chưa trả lời câu nào</span></p>
+
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Trắc nghiệm</p>
+            <details><summary>Câu 5: vậy Big O có khi nào "đánh lừa" mình không?</summary><div class="ans"><p>Có, với n nhỏ. Big O bỏ hằng số nên thuật toán O(n²) với hằng số nhỏ có thể nhanh hơn O(n) với hằng số rất lớn khi n nhỏ. Vì thế thư viện thật thường dùng insertion sort (O(n²)) cho mảng dưới khoảng 16 phần tử, và quick sort cho mảng lớn.</p></div></details>
+            <details><summary>Đề tự luận về Big O thường hỏi gì?</summary><div class="ans"><p>(1) Cho đoạn code, đếm số bước theo n và rút ra Big O; (2) so sánh hai thuật toán cho cùng bài toán (như Expired Year); (3) viết hàm có thêm tham số đếm bước (<code>int *comps</code>) và giải thích kết quả thống kê. Luyện mục 03 và bài tập tại lớp là đủ.</p></div></details>
+          </div>
+        </section>
+
+        <section class="ask" id="hoi-dap" hidden>
+          <h2 data-toc="Hỏi đáp">Hỏi đáp cùng mọi người</h2>
+          <p>Chưa hiểu chỗ nào, hay muốn góp một cách giải khác? Đăng nhập GitHub rồi đặt câu hỏi ở đây. Ai đã hiểu thì trả lời giúp nhau.</p>
+          <div class="giscus"></div>
+        </section>
+
+        <div class="done-box">
+          <p>Đã nắm chắc chương này?</p>
+          <button class="btn btn--secondary done-btn" type="button" data-slug="big-o" aria-pressed="false">Đánh dấu đã học xong</button>
+        </div>
+        <nav class="pager lesson-end" aria-label="Chương trước và sau">
+          <a href="tim-kiem-nhi-phan.html"><small>← Chương trước</small><span>02 · Tìm kiếm nhị phân</span></a>
+          <a class="next" href="bubble-sort.html"><small>Chương sau →</small><span>04 · Bubble sort</span></a>
+        </nav>
+      </article>
+
+      <aside class="lesson__toc" aria-label="Mục lục trang">
+        <div class="sticky">
+          <p class="side-label">Trong chương này</p>
+          <ol></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p style="margin:0">DSA Ôn thi — tài liệu ôn tập do sinh viên tự soạn, bám theo nội dung môn Thực hành CTDL &amp; GT.</p>
+      <nav aria-label="Liên kết cuối trang">
+        <a href="../index.html#chuong">Các chương</a>
+        <a href="../de-thi-thu.html">Đề thi thử</a>
+        <a href="../cheatsheet.html">Cheatsheet</a>
+        <a href="../index.html#big-o">Big O</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/hero.js"></script>
+  <script src="../assets/js/chapter.js"></script>
+</body>
+</html>

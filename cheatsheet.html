@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<!-- File được sinh bởi tools/make-chapter.py từ content/cheatsheet.html — sửa nội dung ở content/, rồi chạy lại script. -->
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cheatsheet — DSA Ôn thi</title>
+  <meta name="description" content="Cheatsheet môn Thực hành CTDL &amp; GT: tóm tắt 10 chương trên một trang (ý chính, code C cốt lõi, độ phức tạp, bẫy hay gặp), có bản in nền trắng 2 cột.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Ôn thi">
+  <meta property="og:title" content="Cheatsheet — DSA Ôn thi">
+  <meta property="og:description" content="Cheatsheet môn Thực hành CTDL &amp; GT: tóm tắt 10 chương trên một trang (ý chính, code C cốt lõi, độ phức tạp, bẫy hay gặp), có bản in nền trắng 2 cột.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='9' r='3.5'/%3E%3Ccircle cx='9' cy='22' r='3.5'/%3E%3Ccircle cx='23' cy='22' r='3.5'/%3E%3C/g%3E%3Cpath d='M16 9 9 22M16 9l7 13' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/chapter.css">
+</head>
+<body class="page-cheatsheet">
+  <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="DSA Ôn thi — trang chủ">
+        <svg class="brand__mark" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M13 6.5 6.5 19M13 6.5 19.5 19" stroke="#fff" stroke-width="1.6" fill="none"/>
+          <circle cx="13" cy="6.5" r="3.6" fill="#fff"/><circle cx="6.5" cy="19" r="3.6" fill="#fff"/><circle cx="19.5" cy="19" r="3.6" fill="#fff"/>
+        </svg>
+        <span><span class="brand__name">DSA Ôn thi</span><span class="brand__sub">Cuối kì · 2026</span></span>
+      </a>
+      <div class="site-header__actions">
+        <a class="btn btn--primary" href="#tom-tat-chuong">Xem tóm tắt</a>
+        <button class="icon-btn" id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Mở menu"><span class="menu-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Danh mục và tìm kiếm">
+    <label class="sr-only" for="menu-search">Tìm chương</label>
+    <input class="menu__search" id="menu-search" type="search" placeholder="Tìm chương, thuật toán… (Ctrl K)" autocomplete="off">
+    <p class="menu__label">Các chương</p>
+    <ul class="menu__list">
+      <li data-keywords="array read search insert delete doc chen xoa"><a href="chuong/mang.html"><span class="num">01</span>Mảng</a></li>
+      <li data-keywords="binary search ordered array mang co thu tu linear"><a href="chuong/tim-kiem-nhi-phan.html"><span class="num">02</span>Tìm kiếm nhị phân</a></li>
+      <li data-keywords="big o do phuc tap complexity dem buoc"><a href="chuong/big-o.html"><span class="num">03</span>Big O</a></li>
+      <li data-keywords="bubble sort noi bot sap xep"><a href="chuong/bubble-sort.html"><span class="num">04</span>Bubble sort</a></li>
+      <li data-keywords="selection insertion sort sap xep chon chen"><a href="chuong/sap-xep.html"><span class="num">05</span>Thuật toán sắp xếp</a></li>
+      <li data-keywords="stack queue ngan xep hang doi lifo fifo push pop"><a href="chuong/stack-queue.html"><span class="num">06</span>Stack &amp; Queue</a></li>
+      <li data-keywords="recursion de quy base case call stack"><a href="chuong/de-quy.html"><span class="num">07</span>Đệ quy</a></li>
+      <li data-keywords="quick sort partition pivot phan hoach"><a href="chuong/quick-sort.html"><span class="num">08</span>Quick sort</a></li>
+      <li data-keywords="linked list node con tro danh sach lien ket"><a href="chuong/danh-sach-lien-ket.html"><span class="num">09</span>Danh sách liên kết</a></li>
+      <li data-keywords="binary tree bst cay nhi phan inorder preorder postorder"><a href="chuong/cay-nhi-phan.html"><span class="num">10</span>Cây nhị phân</a></li>
+      <li data-keywords="de thi thu exam bam gio"><a href="de-thi-thu.html"><span class="num">✎</span>Đề thi thử</a></li>
+      <li data-keywords="cheatsheet tom tat in"><a href="cheatsheet.html"><span class="num">≡</span>Cheatsheet</a></li>
+    </ul>
+    <p class="menu__empty">Không tìm thấy chương phù hợp.</p>
+    <p class="menu__label">Trên trang này</p>
+    <ul class="menu__list">
+      <li><a href="#big-o-tong-hop"><span class="num">→</span>Bảng độ phức tạp</a></li>
+      <li><a href="#tom-tat-chuong"><span class="num">→</span>Tóm tắt 10 chương</a></li>
+      <li><a href="#bay-tong-hop"><span class="num">→</span>Bẫy hay gặp</a></li>
+      <li><a href="#cach-dung"><span class="num">→</span>Cách dùng cheatsheet</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero ch-hero" aria-labelledby="ch-title">
+      <canvas class="hero__canvas hero__canvas--back" aria-hidden="true"></canvas>
+      <canvas class="hero__canvas hero__canvas--front" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <ol class="crumbs" aria-label="Đường dẫn">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li aria-current="page">Cheatsheet</li>
+        </ol>
+        <h1 class="ch-title" id="ch-title">Tóm tắt <em>một trang</em></h1>
+        <div class="ch-meta">
+          <span>Tóm tắt 10 chương</span>
+          <span>Code C cốt lõi</span>
+          <span>Bảng độ phức tạp</span>
+          <span>In được trên 2–3 trang A4</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="lesson" id="noi-dung">
+      <nav class="lesson__nav" aria-label="Các chương">
+        <div class="sticky">
+          <p class="side-label">Các chương</p>
+          <ol>
+            <li><a href="chuong/mang.html" data-slug="mang"><span class="num" data-num="01">01</span>Mảng</a></li>
+            <li><a href="chuong/tim-kiem-nhi-phan.html" data-slug="tim-kiem-nhi-phan"><span class="num" data-num="02">02</span>Tìm kiếm nhị phân</a></li>
+            <li><a href="chuong/big-o.html" data-slug="big-o"><span class="num" data-num="03">03</span>Big O</a></li>
+            <li><a href="chuong/bubble-sort.html" data-slug="bubble-sort"><span class="num" data-num="04">04</span>Bubble sort</a></li>
+            <li><a href="chuong/sap-xep.html" data-slug="sap-xep"><span class="num" data-num="05">05</span>Thuật toán sắp xếp</a></li>
+            <li><a href="chuong/stack-queue.html" data-slug="stack-queue"><span class="num" data-num="06">06</span>Stack &amp; Queue</a></li>
+            <li><a href="chuong/de-quy.html" data-slug="de-quy"><span class="num" data-num="07">07</span>Đệ quy</a></li>
+            <li><a href="chuong/quick-sort.html" data-slug="quick-sort"><span class="num" data-num="08">08</span>Quick sort</a></li>
+            <li><a href="chuong/danh-sach-lien-ket.html" data-slug="danh-sach-lien-ket"><span class="num" data-num="09">09</span>Danh sách liên kết</a></li>
+            <li><a href="chuong/cay-nhi-phan.html" data-slug="cay-nhi-phan"><span class="num" data-num="10">10</span>Cây nhị phân</a></li>
+          </ol>
+        </div>
+      </nav>
+
+      <article class="article">
+        <details class="toc-mobile"><summary>Mục lục trang</summary><ol></ol></details>
+
+        <section id="big-o-tong-hop">
+          <h2 data-toc="Bảng độ phức tạp"><span class="sec">01</span>Bảng độ phức tạp</h2>
+          <p>Đọc lướt trước giờ thi. Bấm nút dưới để in bản nền trắng (Ctrl P cũng được).</p>
+          <div class="cs-tools"><button class="btn btn--primary" type="button" data-print>In cheatsheet</button><a class="btn btn--secondary" href="de-thi-thu.html">Làm đề thi thử</a></div>
+          <div class="cs-grid">
+            <div class="cs-card">
+              <h3><span class="n">O</span>Thuật toán</h3>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Thuật toán</th><th>Tốt nhất</th><th>TB</th><th>Xấu nhất</th><th>Bộ nhớ phụ</th></tr></thead>
+                <tbody>
+                  <tr><td>Linear search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+                  <tr><td>Binary search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td></tr>
+                  <tr><td>Bubble sort (dừng sớm)</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+                  <tr><td>Selection sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+                  <tr><td>Insertion sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+                  <tr><td>Quick sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+            <div class="cs-card">
+              <h3><span class="n">O</span>Cấu trúc dữ liệu</h3>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Cấu trúc</th><th>Đọc</th><th>Tìm</th><th>Chèn</th><th>Xóa</th></tr></thead>
+                <tbody>
+                  <tr><td>Mảng</td><td>O(1)</td><td>O(n)</td><td>O(n)*</td><td>O(n)*</td></tr>
+                  <tr><td>Mảng có thứ tự</td><td>O(1)</td><td>O(log n)</td><td>O(n)</td><td>O(n)</td></tr>
+                  <tr><td>Stack / Queue</td><td>O(1) đỉnh/đầu</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+                  <tr><td>Danh sách liên kết</td><td>O(n)</td><td>O(n)</td><td>O(n)**</td><td>O(n)**</td></tr>
+                  <tr><td>BST</td><td>—</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+                </tbody>
+              </table></div>
+              <ul><li>* Ở cuối mảng chỉ O(1). ** Ở đầu danh sách chỉ O(1).</li><li>BST xấu nhất O(n) khi cây thành "que" (chèn dãy đã sắp xếp); tất cả là O(h).</li><li>Thứ tự tăng: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ).</li></ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="tom-tat-chuong">
+          <h2 data-toc="Tóm tắt 10 chương"><span class="sec">02</span>Tóm tắt 10 chương</h2>
+          <p>Mỗi thẻ: điều phải nhớ và đoạn code cốt lõi. Code đầy đủ, đã chạy thử nằm trong từng chương.</p>
+          <div class="cs-grid">
+
+            <div class="cs-card">
+              <h3><span class="n">01</span><a href="chuong/mang.html">Mảng</a></h3>
+              <ul>
+                <li>Đọc <code>a[k]</code>: O(1). Tìm, chèn, xóa ở giữa: O(n).</li>
+                <li>Chèn ở k: dời <strong>từ cuối về</strong> k sang phải; xóa ở k: dời từ k+1 sang trái; nhớ cập nhật <code>n</code> qua <code>int *n</code>.</li>
+                <li>Kiểm tra mảng đầy (<code>n == SIZE</code>) trước khi chèn.</li>
+              </ul>
+<pre>void insertAt(int a[], int *n, int k, int x) {
+    for (int i = *n; i &gt; k; i--) a[i] = a[i - 1];
+    a[k] = x; (*n)++;
+}
+void deleteAt(int a[], int *n, int k) {
+    for (int i = k; i &lt; *n - 1; i++) a[i] = a[i + 1];
+    (*n)--;
+}</pre>
+            </div>
+
+            <div class="cs-card">
+              <h3><span class="n">02</span><a href="chuong/tim-kiem-nhi-phan.html">Tìm kiếm nhị phân</a></h3>
+              <ul>
+                <li>Chỉ dùng trên mảng <strong>đã sắp xếp</strong>. Tối đa ⌊log₂n⌋ + 1 lượt.</li>
+                <li>Linear search cải tiến: dừng khi gặp phần tử &gt; value.</li>
+                <li>Điều kiện lặp <code>lowerBound &lt;= upperBound</code> (có dấu =).</li>
+              </ul>
+<pre>int binarySearch(int array[], int n, int value) {
+    int lowerBound = 0, upperBound = n - 1;
+    while (lowerBound &lt;= upperBound) {
+        int midPoint = lowerBound + (upperBound - lowerBound) / 2;
+        if (array[midPoint] == value) return midPoint;
+        if (array[midPoint] &lt; value) lowerBound = midPoint + 1;
+        else upperBound = midPoint - 1;
+    }
+    return -1;
+}</pre>
+            </div>
+
+            <div class="cs-card">
+              <h3><span class="n">03</span><a href="chuong/big-o.html">Big O</a></h3>
+              <ul>
+                <li>Big O = số bước ở <strong>trường hợp xấu nhất</strong> khi n lớn; bỏ hằng số, giữ số hạng tăng nhanh nhất: 3n² + 5n + 2 → O(n²).</li>
+                <li>Một vòng lặp n lần: O(n). Hai vòng lồng nhau: O(n²). Mỗi bước chia đôi: O(log n).</li>
+                <li>Vòng <code>j = i … n</code> lồng trong <code>i = 0 … n</code>: n(n+1)/2 bước, vẫn O(n²).</li>
+                <li>Hàm hỗ trợ: <code>srand(time(NULL))</code> một lần, <code>rand() % (max - min + 1) + min</code>.</li>
+              </ul>
+            </div>
+
+            <div class="cs-card">
+              <h3><span class="n">04</span><a href="chuong/bubble-sort.html">Bubble sort</a></h3>
+              <ul>
+                <li>Mỗi lượt đổi chỗ các cặp kề nhau sai thứ tự; phần tử lớn nhất "nổi" về cuối.</li>
+                <li>Sau lượt k, k phần tử cuối đã đúng chỗ → giảm <code>unsortedUntil</code>.</li>
+                <li>Dừng sớm khi một lượt không đổi chỗ: mảng đã sắp xếp chỉ O(n).</li>
+              </ul>
+<pre>int unsortedUntil = n - 1, sorted = 0;
+while (!sorted) {
+    sorted = 1;
+    for (int i = 0; i &lt; unsortedUntil; i++)
+        if (a[i] &gt; a[i + 1]) { swap(&amp;a[i], &amp;a[i + 1]); sorted = 0; }
+    unsortedUntil--;
+}</pre>
+            </div>
+
+            <div class="cs-card">
+              <h3><span class="n">05</span><a href="chuong/sap-xep.html">Selection &amp; Insertion sort</a></h3>
+              <ul>
+                <li><strong>Selection</strong>: tìm min của phần chưa sắp xếp, đổi về đầu. Luôn n(n−1)/2 so sánh, tối đa n−1 hoán đổi. Không ổn định.</li>
+                <li><strong>Insertion</strong>: lấy <code>key = a[i]</code>, dời các phần tử lớn hơn sang phải, đặt key vào chỗ trống. Tốt nhất O(n) với mảng gần sắp xếp.</li>
+              </ul>
+<pre>for (int i = 1; i &lt; n; i++) {          // insertion sort
+    int key = a[i], j = i - 1;
+    while (j &gt;= 0 &amp;&amp; a[j] &gt; key) { a[j + 1] = a[j]; j--; }
+    a[j + 1] = key;
+}</pre>
+            </div>
+
+            <div class="cs-card">
+              <h3><span class="n">06</span><a href="chuong/stack-queue.html">Stack &amp; Queue</a></h3>
+              <ul>
+                <li><strong>Stack</strong> LIFO: push/pop ở đỉnh, <code>top = -1</code> là rỗng, <code>top == MAX - 1</code> là đầy.</li>
+                <li><strong>Queue</strong> FIFO: put ở tail, get ở head; ban đầu <code>head = 0, tail = -1</code>.</li>
+                <li><strong>Queue vòng</strong>: <code>tail = (tail + 1) % MAX</code>; dùng thêm <code>count</code> để phân biệt rỗng và đầy.</li>
+                <li>Ứng dụng: kiểm tra ngoặc, biểu thức hậu tố, đảo chuỗi (stack); hàng chờ (queue).</li>
+              </ul>
+<pre>int push(Stack *s, int x) { if (s-&gt;top == MAX - 1) return 0; s-&gt;data[++s-&gt;top] = x; return 1; }
+int pop(Stack *s, int *x) { if (s-&gt;top == -1) return 0; *x = s-&gt;data[s-&gt;top--]; return 1; }</pre>
+            </div>
+
+            <div class="cs-card">
+              <h3><span class="n">07</span><a href="chuong/de-quy.html">Đệ quy</a></h3>
+              <ul>
+                <li>Đọc hàm đệ quy theo 4 bước: <strong>điểm dừng</strong>, <strong>bài toán con</strong>, cách ghép kết quả, kiểm tra trên ví dụ nhỏ.</li>
+                <li>Thiếu điểm dừng hoặc bài toán con không nhỏ dần → stack overflow.</li>
+                <li>Code đứng <strong>sau</strong> lời gọi đệ quy chạy theo thứ tự ngược (khi các khung quay về).</li>
+                <li>Fibonacci đệ quy thuần (F(1) = F(2) = 1) tính lại rất nhiều lần: F(7) mất 25 lời gọi, O(2ⁿ).</li>
+              </ul>
+<pre>int factorial(int n) {
+    if (n &lt;= 1) return 1;          // điểm dừng
+    return n * factorial(n - 1);   // bài toán con nhỏ hơn
+}</pre>
+            </div>
+
+            <div class="cs-card">
+              <h3><span class="n">08</span><a href="chuong/quick-sort.html">Quick sort</a></h3>
+              <ul>
+                <li>Partition 5 bước, pivot = phần tử cuối: left đi phải tới khi ≥ pivot; right đi trái tới khi ≤ pivot; left ≥ right thì dừng, không thì đổi chỗ và <code>left++</code>; cuối cùng đổi a[left] với pivot.</li>
+                <li>Base case: đoạn 0 hoặc 1 phần tử. Xấu nhất O(n²) khi mảng đã sắp xếp.</li>
+              </ul>
+<pre>int partition(int a[], int left, int right) {
+    int pivot = right; right -= 1;
+    while (1) {
+        while (a[left] &lt; a[pivot]) left++;
+        while (right &gt; left &amp;&amp; a[right] &gt; a[pivot]) right--;
+        if (left &gt;= right) break;
+        swap(&amp;a[left], &amp;a[right]); left++;
+    }
+    swap(&amp;a[left], &amp;a[pivot]);
+    return left;
+}</pre>
+            </div>
+
+            <div class="cs-card">
+              <h3><span class="n">09</span><a href="chuong/danh-sach-lien-ket.html">Danh sách liên kết</a></h3>
+              <ul>
+                <li>Node = <code>data</code> + <code>next</code>. HEAD là node đầu, TAIL có <code>next == NULL</code>; rỗng khi <code>head == NULL</code>.</li>
+                <li><code>malloc</code> kiểm tra NULL; xóa thì phải <code>free</code>.</li>
+                <li>Chèn sau p: <strong>nối node mới trước</strong> (<code>q-&gt;next = p-&gt;next</code>) rồi <code>p-&gt;next = q</code>.</li>
+                <li>Chèn/xóa ở giữa phải đứng ở node <strong>trước</strong> vị trí đó.</li>
+              </ul>
+<pre>void insertHead(LinkedList *list, int x) {
+    Node *node = makeNode(x);
+    node-&gt;next = list-&gt;head; list-&gt;head = node;
+}
+void deleteHead(LinkedList *list) {
+    if (list-&gt;head == NULL) return;
+    Node *t = list-&gt;head; list-&gt;head = t-&gt;next; free(t);
+}</pre>
+            </div>
+
+            <div class="cs-card">
+              <h3><span class="n">10</span><a href="chuong/cay-nhi-phan.html">Cây nhị phân, BST</a></h3>
+              <ul>
+                <li>Gốc level 0, lá là nút không có con. Level k có tối đa 2<sup>k</sup> nút.</li>
+                <li>BST: trái nhỏ hơn, phải lớn hơn. LNR ra dãy tăng dần; NLR dùng để chép cây; LRN dùng để free.</li>
+                <li>Xóa: lá → cha trỏ NULL; một con → cha trỏ thẳng tới cháu; hai con → chép nút <strong>nhỏ nhất của cây con phải</strong> lên rồi xóa nút đó.</li>
+              </ul>
+<pre>TreeNode* insert(TreeNode *node, int x) {
+    if (node == NULL) return makeNode(x);
+    if (x &lt; node-&gt;data) node-&gt;left = insert(node-&gt;left, x);
+    else if (x &gt; node-&gt;data) node-&gt;right = insert(node-&gt;right, x);
+    return node;
+}
+void printLNR(TreeNode *node) {
+    if (node == NULL) return;
+    printLNR(node-&gt;left); printf("%d ", node-&gt;data); printLNR(node-&gt;right);
+}</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="bay-tong-hop">
+          <h2 data-toc="Bẫy hay gặp"><span class="sec">03</span>Bẫy hay gặp khi thi</h2>
+          <div class="cs-grid">
+            <div class="cs-card">
+              <h3><span class="n">!</span>Mảng, vòng lặp, nhập xuất</h3>
+              <ul>
+                <li>Off-by-one: <code>i &lt;= n</code> thay vì <code>i &lt; n</code> đọc ra ngoài mảng.</li>
+                <li>Chèn mà dời từ đầu về cuối: ghi đè hết dữ liệu.</li>
+                <li>Quên cập nhật <code>n</code> sau chèn/xóa; truyền <code>int n</code> thay vì <code>int *n</code>.</li>
+                <li><code>scanf("%c")</code> đọc nhầm dấu xuống dòng: dùng <code>" %c"</code>. Không dùng <code>gets</code>.</li>
+                <li>Visual Studio báo C4996 với <code>scanf</code>: thêm <code>#define _CRT_SECURE_NO_WARNINGS</code> ở dòng đầu.</li>
+              </ul>
+            </div>
+            <div class="cs-card">
+              <h3><span class="n">!</span>Sắp xếp, đệ quy</h3>
+              <ul>
+                <li>Binary search trên mảng chưa sắp xếp: sai kết quả mà không báo lỗi.</li>
+                <li>Quick sort quên <code>left++</code> sau khi đổi chỗ: lặp vô hạn khi có số trùng.</li>
+                <li>Đệ quy thiếu <code>return</code> ở nhánh đệ quy: hàm trả về rác (cảnh báo C4715).</li>
+                <li>Đếm bước: ghi rõ quy ước (đếm so sánh, hoán đổi hay phép gán) khi đề không nói.</li>
+              </ul>
+            </div>
+            <div class="cs-card">
+              <h3><span class="n">!</span>Con trỏ, danh sách liên kết</h3>
+              <ul>
+                <li>Truy cập <code>node-&gt;next</code> khi <code>node == NULL</code>: crash. Xử lý riêng danh sách rỗng và 1 node.</li>
+                <li>Đổi thứ tự hai phép gán khi chèn: node mới trỏ vào chính nó.</li>
+                <li><code>free(p)</code> rồi mới đọc <code>p-&gt;next</code>: dùng vùng nhớ đã giải phóng.</li>
+                <li>Dùng chính <code>head</code> làm biến chạy khi in: mất cả danh sách.</li>
+              </ul>
+            </div>
+            <div class="cs-card">
+              <h3><span class="n">!</span>Cây</h3>
+              <ul>
+                <li>Hàm chèn nhận <code>TreeNode* root</code> rồi gán <code>root = …</code>: cây ở main vẫn rỗng. Trả về gốc mới hoặc nhận <code>BinaryTree*</code>.</li>
+                <li>Xóa gốc khi <code>prev == NULL</code>: phải sửa <code>tree-&gt;root</code>.</li>
+                <li>Nút một con không phải lá (nhánh ngắn nhất, đếm lá).</li>
+                <li>Giải phóng cây phải theo LRN.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="cach-dung">
+          <h2 data-toc="Cách dùng cheatsheet"><span class="sec">04</span>Cách dùng cheatsheet</h2>
+          <p>Cheatsheet chỉ để nhắc lại những gì bạn đã học. Muốn hiểu vì sao, hãy mở chương tương ứng (bấm tên chương trên mỗi thẻ).</p>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Cheatsheet</p>
+            <details><summary>Có được mang cheatsheet vào phòng thi không?</summary><div class="ans"><p>Website không biết quy chế thi của lớp bạn. Hỏi giảng viên hoặc trợ giảng trước. Nếu được mang tài liệu, bản in 2 cột này vừa khoảng 2–3 trang A4.</p></div></details>
+            <details><summary>In ra bị nền đen hoặc mất chữ?</summary><div class="ans"><p>Bản in đã tự chuyển sang nền trắng chữ đen và ẩn phần đầu trang. Nếu vẫn lỗi, trong hộp thoại in hãy bật "Đồ họa nền / Background graphics" rồi tắt lại, hoặc chọn "Lưu dưới dạng PDF" rồi in file PDF.</p></div></details>
+            <details><summary>Code trong cheatsheet có chạy được ngay không?</summary><div class="ans"><p>Đây là đoạn cốt lõi, thiếu phần khai báo struct, <code>swap</code>, <code>makeNode</code> và <code>main</code>. Bản đầy đủ đã biên dịch và chạy đúng test nằm trong từng chương; đi thi hãy tự viết lại đủ các phần đó theo quy định nộp bài.</p></div></details>
+            <details><summary>Số liệu ở đây có khớp với các chương không?</summary><div class="ans"><p>Có, bảng độ phức tạp giống bảng Big O ở trang chủ và các mục "Độ phức tạp" của từng chương. Nếu thấy chỗ nào lệch, tin theo trang chương, vì ở đó có giải thích bằng cách đếm bước.</p></div></details>
+          </div>
+        </section>
+
+        <section class="ask" id="hoi-dap" hidden>
+          <h2 data-toc="Hỏi đáp">Hỏi đáp cùng mọi người</h2>
+          <p>Chưa hiểu chỗ nào, hay muốn góp một cách giải khác? Đăng nhập GitHub rồi đặt câu hỏi ở đây. Ai đã hiểu thì trả lời giúp nhau.</p>
+          <div class="giscus"></div>
+        </section>
+
+        <nav class="pager lesson-end" aria-label="Trang liên quan">
+          <a href="index.html#chuong"><small>← Ôn lại</small><span>Danh sách chương</span></a>
+          <a class="next" href="de-thi-thu.html"><small>Xem thêm →</small><span>Đề thi thử</span></a>
+        </nav>
+      </article>
+
+      <aside class="lesson__toc" aria-label="Mục lục trang">
+        <div class="sticky">
+          <p class="side-label">Trên trang này</p>
+          <ol></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p style="margin:0">DSA Ôn thi — tài liệu ôn tập do sinh viên tự soạn, bám theo nội dung môn Thực hành CTDL &amp; GT.</p>
+      <nav aria-label="Liên kết cuối trang">
+        <a href="index.html#chuong">Các chương</a>
+        <a href="de-thi-thu.html">Đề thi thử</a>
+        <a href="cheatsheet.html">Cheatsheet</a>
+        <a href="index.html#big-o">Big O</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/hero.js"></script>
+  <script src="assets/js/chapter.js"></script>
+</body>
+</html>

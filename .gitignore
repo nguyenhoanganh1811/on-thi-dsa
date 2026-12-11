@@ -1,0 +1,9 @@
+# Tài liệu của giảng viên — không đưa lên repo công khai
+DSA/
+DSA.zip
+*.pdf
+# Ảnh chụp trang tham khảo thiết kế (không phải của mình)
+www.shopify.com_editions_spring2026.png
+.claude/
+*.exe
+*.obj

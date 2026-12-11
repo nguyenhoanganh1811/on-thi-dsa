@@ -1,0 +1,1089 @@
+<!--
+description: Giới thiệu môn DSA và mảng (array): khái niệm data, data structure, algorithm; mảng 1 chiều, 2 chiều; 4 thao tác Read, Search, Insert, Delete với code C, chạy tay từng bước, bài tập tại lớp, bài về nhà và giải đáp thắc mắc.
+meta: Chương 01 · Tuần 01 | Đọc khoảng 45 phút | 3 bài tại lớp · 12 bài về nhà | Code C đã chạy đúng test case
+jump: thao-tac | Bốn thao tác trên mảng
+-->
+        <!-- ========== 01 Tóm tắt ========== -->
+        <section id="tom-tat">
+          <h2 data-toc="Tóm tắt 30 giây"><span class="sec">01</span>Tóm tắt 30 giây</h2>
+          <div class="tldr">
+            <ol>
+              <li><span><strong>Mảng (array)</strong> là nhóm các ô nhớ <strong>liên tiếp</strong>, cùng tên, cùng kiểu dữ liệu. Chỉ số bắt đầu từ <code>0</code>, phần tử cuối là <code>a[n-1]</code>.</span></li>
+              <li><span><strong>Read</strong> (đọc <code>a[i]</code>) chỉ tốn <strong>1 bước</strong> dù mảng lớn cỡ nào, vì máy tính tính được ngay địa chỉ của ô thứ <code>i</code>.</span></li>
+              <li><span><strong>Search</strong> (linear search): so sánh lần lượt từ <code>a[0]</code>. Xấu nhất phải so sánh cả <strong>n</strong> phần tử.</span></li>
+              <li><span><strong>Insert</strong> tại chỉ số <code>index</code>: dời <code>a[index..n-1]</code> sang phải, <strong>dời từ cuối về</strong>, rồi gán và <code>n++</code>. <strong>Delete</strong>: dời các phần tử phía sau sang trái, <strong>dời từ trái sang</strong>, rồi <code>n--</code>.</span></li>
+              <li><span>Hàm làm thay đổi kích thước mảng phải nhận <code>int *n</code> và viết <code>(*n)++</code> / <code>(*n)--</code>. Chèn/xóa ở <strong>đầu</strong> mảng là trường hợp tốn nhiều bước nhất.</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 02 Khái niệm ========== -->
+        <section id="khai-niem">
+          <h2 data-toc="Data, cấu trúc dữ liệu, thuật toán"><span class="sec">02</span>Dữ liệu, cấu trúc dữ liệu và thuật toán</h2>
+          <p class="lead">Môn học xoay quanh ba khái niệm. Hiểu đúng ba từ này thì mọi chương sau chỉ là "thêm một cấu trúc mới" và "thêm một thuật toán mới".</p>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Khái niệm</th><th>Theo slide</th><th>Nói dễ hiểu</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Data</strong> (dữ liệu)</td><td>Thuật ngữ chỉ các loại thông tin (information), kể cả số (number) và chuỗi/chữ (string).</td><td>Nguyên liệu: điểm thi, tên sinh viên, số điện thoại…</td></tr>
+                <tr><td><strong>Data structure</strong> (cấu trúc dữ liệu)</td><td>Cách dữ liệu được <strong>tổ chức</strong>; là yếu tố bổ trợ để chương trình có thuật toán tối ưu. 4 loại phổ biến: Stack, Queue, Tree, Linked List.</td><td>Cái tủ đựng nguyên liệu: xếp theo hàng, chồng lên nhau, hay chia nhánh.</td></tr>
+                <tr><td><strong>Algorithm</strong> (thuật toán)</td><td>Một chuỗi hành động biến tập giá trị đầu vào thành tập giá trị đầu ra tương ứng. Môn này dùng chủ yếu 2 loại: <strong>sorting</strong> và <strong>searching</strong>.</td><td>Công thức nấu ăn: làm bước nào trước, bước nào sau.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="phan-loai">Cấu trúc tuyến tính và phi tuyến tính</h3>
+          <div class="compare">
+            <div>
+              <h4>Tuyến tính (Linear)</h4>
+              <p>Các phần tử xếp thành <strong>một hàng</strong>, mỗi phần tử có một phần tử đứng trước và một đứng sau.</p>
+              <ul>
+                <li><strong>Array</strong>: kích cỡ cố định.</li>
+                <li><strong>Linked list</strong>: kích cỡ thay đổi được.</li>
+                <li><strong>Stack</strong>: thêm vào ở đầu (top), lấy ra cũng từ đầu.</li>
+                <li><strong>Queue</strong>: thêm vào ở cuối (back), lấy ra từ đầu.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Phi tuyến tính (Non-linear)</h4>
+              <p>Một phần tử có thể nối tới <strong>nhiều</strong> phần tử khác.</p>
+              <ul>
+                <li><strong>Tree</strong>: dữ liệu tổ chức dạng phân nhánh, có gốc (root).</li>
+                <li><strong>Graph</strong>: phân nhánh tổng quát hơn, điều kiện kết nối ít chặt chẽ hơn tree.</li>
+                <li><strong>Hash table</strong>: danh sách chưa sắp thứ tự, dùng <em>hash function</em> để chèn và tìm.</li>
+              </ul>
+            </div>
+          </div>
+          <p>Slide còn nhắc <strong>priority queue</strong> (hàng đợi ưu tiên): thêm vào ở bất cứ đâu, xóa phần tử có mức ưu tiên cao nhất. Môn thực hành này học Array → Linked list → Stack/Queue → Tree.</p>
+
+          <h4>Ví dụ thực tế: mỗi cấu trúc dữ liệu giống thứ gì?</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🎬</span><h4>Mảng — dãy ghế rạp phim</h4><p>Ghế đánh số liên tiếp A1, A2, A3… Biết số ghế là đi thẳng tới chỗ ngồi, không cần đi qua từng ghế. Thêm một ghế vào giữa thì cả dãy phải dịch.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🍽️</span><h4>Stack — chồng đĩa</h4><p>Đĩa rửa xong đặt lên trên cùng, lấy ra cũng lấy cái trên cùng. Nút Ctrl+Z hoàn tác thao tác <em>gần nhất</em> cũng hoạt động như vậy.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🧋</span><h4>Queue — xếp hàng mua trà sữa</h4><p>Ai đến trước được phục vụ trước. Máy in xếp lệnh in theo thứ tự gửi đến.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📁</span><h4>Tree — thư mục máy tính</h4><p>Ổ D chứa thư mục, thư mục chứa thư mục con và file. Sơ đồ tổ chức công ty, gia phả cũng là cây.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗺️</span><h4>Graph — bản đồ đường đi</h4><p>Ứng dụng bản đồ coi giao lộ là đỉnh, con đường là cạnh rồi tìm đường ngắn nhất. Danh sách bạn bè trên mạng xã hội cũng là graph.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📇</span><h4>Hash table — danh bạ điện thoại</h4><p>Gõ tên là ra số ngay, không cần lướt từ đầu danh bạ. Từ điển trong Python (<code>dict</code>) được cài bằng hash table.</p></div>
+          </div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Chọn cấu trúc dữ liệu phù hợp</h4><span class="exercise__level">3 phút</span></div>
+            <div class="exercise__body">
+              <p>Bạn sẽ dùng cấu trúc nào cho: (a) lịch sử các trang web đã mở, bấm Back để quay lại trang gần nhất; (b) danh sách sinh viên chờ gọi tên vào phòng thi vấn đáp; (c) điểm 7 môn học của một sinh viên, cần đọc điểm môn thứ <code>i</code> thật nhanh?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) <strong>Stack</strong> — trang mở sau cùng được quay lại đầu tiên (vào sau, ra trước).</p>
+                <p>(b) <strong>Queue</strong> — ai đăng ký trước vào trước.</p>
+                <p>(c) <strong>Array</strong> — số phần tử cố định (7) và cần đọc theo chỉ số: <code>diem[i]</code> chỉ tốn 1 bước.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Cấu trúc dữ liệu và kiểu dữ liệu (<code>int</code>, <code>float</code>…) khác nhau thế nào?</summary><div class="ans"><p><strong>Kiểu dữ liệu</strong> nói một giá trị đơn lẻ là gì và chiếm bao nhiêu byte (<code>int</code> 4 byte, <code>char</code> 1 byte). <strong>Cấu trúc dữ liệu</strong> nói nhiều giá trị được <em>sắp xếp và liên kết</em> với nhau ra sao: một mảng <code>int</code>, một danh sách liên kết các <code>int</code>, một cây các <code>int</code>… Cùng kiểu <code>int</code> nhưng cấu trúc khác nhau thì tốc độ tìm, chèn, xóa khác hẳn nhau.</p></div></details>
+            <details><summary>Vì sao phải học nhiều cấu trúc? Dùng mảng cho mọi thứ không được sao?</summary><div class="ans"><p>Được, nhưng chậm. Mỗi cấu trúc nhanh ở một việc và chậm ở việc khác. Mảng đọc theo chỉ số rất nhanh nhưng chèn vào đầu phải dời cả mảng; danh sách liên kết chèn vào đầu chỉ 1 bước nhưng đọc phần tử thứ <code>i</code> phải đi qua <code>i</code> nút. Cả môn học là học cách <strong>chọn đúng công cụ</strong> cho từng bài toán, và chương 03 (Big O) sẽ cho bạn cách đo "nhanh/chậm" bằng con số.</p></div></details>
+            <details><summary>Hash table, graph có thi không?</summary><div class="ans"><p>Slide chỉ giới thiệu để bạn biết bức tranh tổng thể; nội dung chính của các tuần thực hành là Array, Ordered array, Big O, Sort, Stack, Queue, Recursion, Quick sort, Linked list, Binary tree. Hãy hỏi trợ giảng phạm vi thi chính thức của lớp bạn.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 03 Mảng ========== -->
+        <section id="mang">
+          <h2 data-toc="Nhắc lại về mảng"><span class="sec">03</span>Nhắc lại kiến thức về mảng</h2>
+          <p class="lead"><strong>Mảng (array)</strong> là một nhóm các vị trí bộ nhớ <strong>liên tiếp</strong> có <strong>cùng tên</strong> và <strong>cùng kiểu dữ liệu</strong>. Đây là cấu trúc dữ liệu cơ bản nhất.</p>
+          <ul>
+            <li><strong>Phần tử (element):</strong> mỗi vị trí bộ nhớ trong mảng.</li>
+            <li><strong>Độ dài (length):</strong> số phần tử của mảng.</li>
+            <li><strong>Chỉ số (index / subscript):</strong> vị trí của phần tử, dùng để truy cập phần tử đó. Trong C chỉ số bắt đầu từ <code>0</code>.</li>
+          </ul>
+          <div class="callout callout--info"><span class="callout__label">Mảng khác gì với biến?</span><p>"Biến là <strong>một</strong> vị trí bộ nhớ duy nhất, có tên và kiểu dữ liệu. Mảng là tập hợp <strong>nhiều</strong> vị trí bộ nhớ liền kề khác nhau." Nhờ vậy mảng lưu được lượng lớn giá trị chỉ với một tên, và dễ dàng xử lý, sắp xếp, tìm kiếm chúng bằng vòng lặp.</p></div>
+
+          <h4>Ví dụ thực tế về mảng</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🔐</span><h4>Tủ gửi đồ siêu thị</h4><p>Một dãy ô tủ giống hệt nhau, đánh số 0, 1, 2… Cầm thẻ số 17 là mở thẳng ô 17 — giống đọc <code>a[17]</code>.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">💊</span><h4>Hộp chia thuốc 7 ngày</h4><p>7 ngăn liền nhau, mỗi ngăn cùng một loại "dữ liệu" (thuốc của một ngày). Kích thước cố định: không thể nhét thêm ngày thứ 8.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📊</span><h4>Bảng tính Excel, ảnh số</h4><p>Bảng điểm cả lớp là mảng 2 chiều (hàng = sinh viên, cột = môn). Một bức ảnh là mảng 2 chiều các điểm ảnh (pixel); video là mảng 3 chiều (thêm chiều thời gian).</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🌡️</span><h4>Nhiệt độ 24 giờ</h4><p>Ứng dụng thời tiết lưu <code>temp[24]</code>: <code>temp[14]</code> là nhiệt độ lúc 14 giờ. Biểu đồ trong ứng dụng chỉ là vẽ lần lượt từng phần tử.</p></div>
+          </div>
+
+          <h3 id="mang-1-chieu">Mảng 1 chiều: khai báo và khởi tạo</h3>
+          <p>Cú pháp khai báo: <code>data_type identifier[length];</code> — <code>data_type</code> là kiểu của từng phần tử, <code>identifier</code> là tên mảng, <code>length</code> là số phần tử.</p>
+          <p>Khai báo kèm khởi tạo: <code>data_type identifier[length] = {list of values};</code></p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">khai báo</span></div>
+<pre data-lang="c"><code>int marks[5];                              // 5 phần tử: marks[0] .. marks[4]
+int marks2[5] = {70, 50, 20, 96, 49};      // khai báo + khởi tạo
+int zeros[100] = {0};                      // mọi phần tử bằng 0</code></pre>
+          </div>
+          <div class="arr" aria-label="Mảng marks: 70, 50, 20, 96, 49">
+            <div class="arr__c"><span class="arr__i">0</span><span class="arr__v">70</span></div>
+            <div class="arr__c"><span class="arr__i">1</span><span class="arr__v">50</span></div>
+            <div class="arr__c"><span class="arr__i">2</span><span class="arr__v">20</span></div>
+            <div class="arr__c"><span class="arr__i">3</span><span class="arr__v">96</span></div>
+            <div class="arr__c"><span class="arr__i">4</span><span class="arr__v">49</span></div>
+          </div>
+          <p>Câu hỏi trong slide: <em>marks[0] và marks[2] nằm ở vị trí thứ mấy?</em> → Phần tử <strong>thứ 1</strong> và <strong>thứ 3</strong> (chỉ số bắt đầu từ 0). <em>marks[3] và marks[0] mang giá trị bao nhiêu?</em> → <code>96</code> và <code>70</code>.</p>
+
+          <h3 id="truy-cap">Ba cách truy cập phần tử</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Cách</th><th>Cú pháp</th><th>Ví dụ trong slide</th><th>Kết quả</th></tr></thead>
+              <tbody>
+                <tr><td>C1. Chỉ số</td><td class="mono">arrayName[index]</td><td class="mono">sum = marks[2] + marks[0];</td><td class="hit">20 + 70 = 90</td></tr>
+                <tr><td>C2. Con trỏ</td><td class="mono">*(arrayName + i)</td><td class="mono">sum = *marks + *(marks + 3);</td><td class="hit">70 + 96 = 166</td></tr>
+                <tr><td>C3. Vòng lặp</td><td class="mono">for (i = 0; i &lt;= 4; i++) marks[i] = i;</td><td class="mono">marks = 0 1 2 3 4</td><td>gán lần lượt</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Tên mảng <code>marks</code> chính là địa chỉ của phần tử đầu tiên, nên <code>*marks</code> là <code>marks[0]</code> và <code>*(marks + 3)</code> là <code>marks[3]</code>. Hai cách viết C1 và C2 <strong>hoàn toàn tương đương</strong>.</p>
+
+          <h3 id="mang-2-chieu">Mảng 2 chiều và n chiều</h3>
+          <p>Mảng 2 chiều <code>array[m][n]</code> là <strong>ma trận m × n</strong>: một mảng 1 chiều gồm <code>m</code> phần tử, mỗi phần tử lại là một mảng 1 chiều <code>n</code> phần tử. Kích thước = số hàng × số cột. Khai báo: <code>&lt;kiểu dữ liệu&gt; &lt;tên&gt;[&lt;dòng&gt;][&lt;cột&gt;];</code></p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">mảng 2 chiều</span></div>
+<pre data-lang="c"><code>int array[5][5];                                       // 5 hàng, 5 cột
+float f[6][8] = {0};                                   // mọi phần tử bằng 0
+double d[3][4] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}; // điền theo từng hàng
+
+/* Nhập: dùng 2 vòng lặp for, i chạy theo hàng, j chạy theo cột */
+for (int i = 0; i &lt; m; i++)
+    for (int j = 0; j &lt; n; j++) {
+        printf("array[%d][%d] = ", i, j);
+        scanf("%d", &amp;a[i][j]);
+    }</code></pre>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th></th><th>cột 0</th><th>cột 1</th><th>cột 2</th><th>cột 3</th></tr></thead>
+              <tbody>
+                <tr><th>hàng 0</th><td class="mono">1</td><td class="mono">2</td><td class="mono">3</td><td class="mono">4</td></tr>
+                <tr><th>hàng 1</th><td class="mono">5</td><td class="mono">6</td><td class="mono hit">7</td><td class="mono">8</td></tr>
+                <tr><th>hàng 2</th><td class="mono">9</td><td class="mono">10</td><td class="mono">11</td><td class="mono">12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ô tô sáng là <code>d[1][2] = 7</code>. Cách truy cập mảng 2 chiều giống mảng 1 chiều, chỉ thêm một chỉ số. <strong>Mảng n chiều</strong> mở rộng tương tự: <code>arr[5][6][7]</code> là khối 5 × 6 × 7, <code>arr[2][2][3][4]</code> là mảng 4 chiều 2 × 2 × 3 × 4.</p>
+
+          <div class="callout callout--warn"><span class="callout__label">Bẫy trong slide</span><p>Đoạn code nhập/xuất mảng 2 chiều trong slide viết <code>for (int j = 0, j &lt; n, j++)</code> (dấu phẩy) và <code>printf("array[%d][%d] = ", i, j, a[i][j])</code> (thiếu <code>%d</code> cho giá trị). Khi viết bài, dùng <strong>dấu chấm phẩy</strong> trong <code>for</code> và đủ đặc tả: <code>printf("array[%d][%d] = %d\n", i, j, a[i][j]);</code></p></div>
+
+          <p>Chương trình tổng hợp — chạy được ngay:</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">mang_khai_bao.c</span></div>
+<pre data-lang="c" data-src="mang_khai_bao.c"></pre>
+          </div>
+          <div class="output">sum1 = 90, sum2 = 166
+0 1 2 3 4
+  1.0  2.0  3.0  4.0
+  5.0  6.0  7.0  8.0
+  9.0 10.0 11.0 12.0
+table[1][2] = 7.0</div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Đọc giá trị và chỉ số</h4><span class="exercise__level">3 phút</span></div>
+            <div class="exercise__body">
+              <p>Cho <code>int a[6] = {4, -2, 9, 0, 7, 3};</code> và <code>int t[2][3] = {1, 2, 3, 4, 5, 6};</code>. Tính: (a) <code>a[1] + a[4]</code>; (b) <code>*(a + 2) * 2</code>; (c) <code>t[1][0]</code>; (d) phần tử cuối của <code>a</code> viết theo <code>n</code>.</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) <code>-2 + 7 = 5</code>. (b) <code>*(a + 2)</code> là <code>a[2] = 9</code> → <code>18</code>. (c) Hàng 1 là <code>{4, 5, 6}</code> → <code>t[1][0] = 4</code>. (d) <code>a[n - 1]</code>, với <code>n = 6</code> là <code>a[5] = 3</code>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Truy cập <code>marks[5]</code> với mảng <code>int marks[5]</code> thì sao? Sao chương trình không báo lỗi?</summary><div class="ans"><p>C <strong>không kiểm tra biên mảng</strong>. <code>marks[5]</code> là ô nhớ ngay sau mảng, có thể là biến khác của bạn. Đọc thì ra giá trị rác, ghi thì phá biến khác hoặc làm chương trình crash — và có khi vẫn "chạy đúng" trên máy bạn nhưng sai trên máy chấm. Chỉ số hợp lệ luôn là <code>0 … n-1</code>.</p></div></details>
+            <details><summary>Khai báo <code>int a[n];</code> với <code>n</code> nhập từ bàn phím được không?</summary><div class="ans"><p>Đây là <em>mảng độ dài thay đổi</em> (VLA). gcc chấp nhận, nhưng <strong>Visual Studio (MSVC) báo lỗi</strong> vì không hỗ trợ VLA. Cách an toàn chạy mọi nơi: khai báo dư <code>#define SIZE 100</code>, <code>int a[SIZE];</code> rồi chỉ dùng <code>n</code> phần tử đầu — đúng như quy định code của môn.</p></div></details>
+            <details><summary>Truyền mảng vào hàm, sửa trong hàm thì mảng ở <code>main</code> có đổi không?</summary><div class="ans"><p><strong>Có.</strong> Khi truyền <code>a</code> vào hàm, C truyền địa chỉ phần tử đầu, nên hàm sửa trực tiếp trên mảng gốc. Nhưng <strong>biến <code>n</code> thì không</strong> — <code>n</code> được sao chép. Vì vậy hàm chèn/xóa phải nhận <code>int *n</code> (xem mục 04).</p></div></details>
+            <details><summary>Truyền mảng 2 chiều vào hàm viết thế nào?</summary><div class="ans"><p>Phải ghi rõ số cột: <code>void printMatrix(double a[][COLS], int m)</code>. Số hàng được bỏ trống, số cột thì bắt buộc vì máy tính cần biết mỗi hàng dài bao nhiêu để tính địa chỉ của <code>a[i][j]</code>.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 04 Thao tác ========== -->
+        <section id="thao-tac">
+          <h2 data-toc="Bốn thao tác trên mảng"><span class="sec">04</span>Bốn thao tác trên mảng: Read, Search, Insert, Delete</h2>
+          <p class="lead">Mọi cấu trúc dữ liệu trong môn đều được đánh giá qua bốn thao tác này. Với mỗi thao tác, hãy nhớ: <strong>làm thế nào</strong> và <strong>tốn bao nhiêu bước</strong>.</p>
+
+          <h3 id="read">Read — đọc phần tử tại chỉ số i</h3>
+          <p>Đọc <code>a[i]</code> chỉ tốn <strong>1 bước</strong>. Lý do: các phần tử nằm liền nhau, mỗi phần tử cùng kích thước, nên máy tính tính ngay được địa chỉ:</p>
+          <p class="mono" style="text-align:center">địa chỉ của a[i] = địa chỉ của a[0] + i × (số byte của một phần tử)</p>
+          <p>Ví dụ mảng <code>int</code> (4 byte) bắt đầu ở địa chỉ 1000: <code>a[3]</code> nằm ở 1000 + 3 × 4 = 1012. Không cần đi qua a[0], a[1], a[2]. Đây cũng là lý do chỉ số bắt đầu từ <strong>0</strong>: <code>a[0]</code> cách đầu mảng 0 phần tử.</p>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🏨</span><h4>Phòng khách sạn</h4><p>Tầng 3, mỗi tầng 20 phòng → phòng thứ 7 của tầng 3 có số 3·20+7. Lễ tân chỉ đường thẳng tới phòng, không đi gõ cửa từng phòng.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📺</span><h4>Chọn kênh TV bằng số</h4><p>Bấm số 45 là nhảy thẳng tới kênh 45, khác với bấm nút "kênh tiếp" 44 lần.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🎵</span><h4>Bài thứ i trong playlist</h4><p>Ứng dụng nhạc lưu playlist bằng mảng nên bấm vào bài thứ 120 là phát ngay.</p></div>
+          </div>
+
+          <h3 id="search">Search — tìm kiếm tuyến tính (Linear search)</h3>
+          <p>Theo slide: thuật toán tìm kiếm tuyến tính <strong>lần lượt so sánh</strong> phần tử cần tìm (<code>key</code>) với từng phần tử theo thứ tự chỉ số từ nhỏ đến lớn để tìm ra vị trí của key.</p>
+          <p><strong>Ví dụ 1 (slide):</strong> tìm số 8 trong dãy <code>1 3 -8 8 2 1 2 3</code>.</p>
+          <ol>
+            <li><strong>Bước 1:</strong> Chọn cấu trúc dữ liệu phù hợp với đầu vào — ở đây là mảng số nguyên độ dài 8. Lưu số cần tìm vào biến <code>key = 8</code>.</li>
+            <li><strong>Bước 2:</strong> So sánh key với từng phần tử: tạo biến chạy <code>i = 0</code>, so sánh <code>a[i]</code> với key mỗi khi <code>i</code> được làm mới. Khác thì tăng <code>i</code>; khi <code>key == a[i]</code> thì <code>i</code> chính là vị trí cần tìm.</li>
+          </ol>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>i</th><th>a[i]</th><th>So sánh với key = 8</th><th>Hành động</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">0</td><td class="mono">1</td><td>1 ≠ 8</td><td>i++</td></tr>
+                <tr><td class="mono">1</td><td class="mono">3</td><td>3 ≠ 8</td><td>i++</td></tr>
+                <tr><td class="mono">2</td><td class="mono">-8</td><td>-8 ≠ 8</td><td>i++</td></tr>
+                <tr><td class="mono">3</td><td class="mono">8</td><td class="hit">8 == 8</td><td class="hit">Tìm thấy tại chỉ số 3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="stepper" data-stepper="search" data-array="1,3,-8,8,2,1,2,3" data-value="8" data-value-label="key" data-editable="1" data-title="Chạy tay: linear search (đổi key hoặc mảng để thử)"></div>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">pseudocode</span></div>
+<pre data-lang="pseudo"><code>linearSearch(a, n, key)
+  for i = 0 to n - 1
+    if a[i] == key then return i      // tìm thấy: dừng ngay
+  return -1                           // đã so sánh hết n phần tử</code></pre>
+          </div>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🧺</span><h4>Tìm chìa khóa trong túi</h4><p>Đồ trong túi không có thứ tự, nên chỉ còn cách lấy ra từng món. Xui thì chìa khóa nằm cuối cùng — đúng trường hợp xấu nhất n bước.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🔎</span><h4>Ctrl+F trong file Word</h4><p>Trình soạn thảo dò từng vị trí trong văn bản để tìm từ khóa — chính là linear search trên mảng ký tự (bài về nhà 10.1 làm đúng việc này).</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🎟️</span><h4>Soát vé không có danh sách sắp xếp</h4><p>Nhân viên dò tên bạn trên tờ danh sách đăng ký theo thứ tự thời gian, từ trên xuống, cho đến khi thấy.</p></div>
+          </div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Đếm số lần so sánh</h4><span class="exercise__level">2 phút</span></div>
+            <div class="exercise__body">
+              <p>Mảng <code>1 2 2 4 2 1 4 -4 9</code>. Linear search cần bao nhiêu lần so sánh khi tìm (a) <code>2</code>, (b) <code>-4</code>, (c) <code>5</code>?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) <strong>2 lần</strong>, trả về chỉ số 1 (chỉ số <em>đầu tiên</em>). (b) <strong>8 lần</strong>, trả về 7. (c) <strong>9 lần</strong> = n, trả về −1. Không tìm thấy luôn là trường hợp tốn nhất.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Mảng có nhiều phần tử bằng key thì trả về chỉ số nào?</summary><div class="ans"><p>Đề bài tại lớp 1 yêu cầu chỉ số <strong>đầu tiên</strong>, nên gặp là <code>return</code> (hoặc <code>break</code>) ngay. Nếu quên dừng, vòng lặp chạy tiếp và biến <code>index</code> bị ghi đè bằng chỉ số <em>cuối cùng</em> — test case 2 (<code>1 1 1 1 2 1</code>, tìm 1) sẽ in "Found 1 at 5" thay vì "at 0".</p></div></details>
+            <details><summary>Vì sao trả về <code>-1</code> khi không tìm thấy, không phải <code>0</code>?</summary><div class="ans"><p>Vì <code>0</code> là một chỉ số hợp lệ (phần tử đầu tiên). <code>-1</code> không bao giờ là chỉ số, nên người gọi hàm phân biệt được "không có" với "có ở vị trí 0".</p></div></details>
+            <details><summary>Sao không dùng binary search cho nhanh?</summary><div class="ans"><p>Binary search chỉ dùng được khi mảng <strong>đã sắp xếp</strong>. Mảng ở chương này không có thứ tự, nên linear search là cách duy nhất. Chương 02 sẽ học mảng có thứ tự và binary search.</p></div></details>
+          </div>
+
+          <h3 id="insert">Insert — chèn phần tử</h3>
+          <p><strong>Ví dụ 2.1 — chèn vào cuối:</strong> chèn số 8 vào cuối mảng <code>1 3 -8 0 2 1 2 3</code>. Ý tưởng: mở rộng mảng từ 8 lên 9 phần tử, gán 8 vào phần tử chỉ số 8. Chỉ <strong>1 bước</strong>.</p>
+          <p><strong>Ví dụ 2.2 — chèn vào giữa:</strong> chèn số 8 vào <strong>chỉ số 4</strong> của mảng trên. Ý tưởng theo slide:</p>
+          <ol>
+            <li>Mở rộng mảng từ 8 lên 9 phần tử (thêm ô <code>a[8]</code>).</li>
+            <li>Lần lượt di chuyển các phần tử từ chỉ số 7 về chỉ số 4 tiến lên một ô: <code>a[8] = a[7]</code>, <code>a[7] = a[6]</code>, <code>a[6] = a[5]</code>, <code>a[5] = a[4]</code>.</li>
+            <li>Chèn số 8 vào ô có chỉ số 4. Kết quả: <code>1 3 -8 0 8 2 1 2 3</code>.</li>
+          </ol>
+          <div class="stepper" data-stepper="insertAt" data-params="value,index" data-array="1,3,-8,0,2,1,2,3" data-value="8" data-index="4" data-editable="1" data-title="Chạy tay: chèn value vào chỉ số index"></div>
+          <div class="callout callout--info"><span class="callout__label">Chú ý của slide</span><p>"Di dời" chỉ là cách nói. Thực chất là <strong>phép gán chồng</strong>: sau <code>a[i+1] = a[i]</code>, ô <code>a[i]</code> vẫn giữ giá trị cũ (bị trùng). Mảng chỉ thật sự "sạch" ở bước cuối, khi gán <code>a[index] = value</code>. Bấm từng bước ở trên để thấy giá trị trùng xuất hiện rồi bị ghi đè.</p></div>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">insertArray()</span></div>
+<pre data-lang="c" data-hl="4-6"><code>/* Chèn value vào chỉ số index (0 &lt;= index &lt;= n) */
+void insertArray(int a[], int *n, int value, int index) {
+    if (*n &gt;= SIZE || index &lt; 0 || index &gt; *n) return;   // không hợp lệ
+    for (int i = *n; i &gt; index; i--) {   // dời TỪ CUỐI VỀ sang phải 1 ô
+        a[i] = a[i - 1];
+    }
+    a[index] = value;                    // đặt value vào ô vừa trống
+    (*n)++;
+}</code></pre>
+          </div>
+          <div class="callout callout--warn"><span class="callout__label">Bẫy hay gặp</span><p>Phải dời <strong>từ cuối về</strong>. Nếu viết <code>for (i = index; i &lt; n; i++) a[i+1] = a[i];</code> thì <code>a[index]</code> được chép đè lên <code>a[index+1]</code>, rồi chính giá trị đó lại chép tiếp… cả phần sau mảng biến thành một số lặp lại: <code>1 3 -8 0 2 2 2 2 2</code>.</p></div>
+          <p><strong>Câu hỏi của slide: chèn số 8 vào đầu mảng thì làm thế nào?</strong> Dùng đúng hàm trên với <code>index = 0</code>: dời <em>toàn bộ</em> 8 phần tử sang phải (từ <code>a[7]</code> về <code>a[0]</code>), rồi gán <code>a[0] = 8</code>. Đây là trường hợp tốn nhiều bước nhất: <strong>n lần dời + 1 lần gán</strong>.</p>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🚌</span><h4>Chen hàng lên xe buýt</h4><p>Một người chen vào vị trí thứ 3 thì mọi người từ vị trí 3 trở đi phải lùi lại một bước. Chen vào đầu hàng thì <em>cả hàng</em> phải lùi.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📝</span><h4>Chèn chữ khi gõ văn bản</h4><p>Gõ thêm một chữ vào giữa câu, toàn bộ phần chữ phía sau dịch sang phải. Bài về nhà 4 là đúng việc này trên chuỗi.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗓️</span><h4>Chèn tiết học bù</h4><p>Thời khóa biểu theo thứ tự tiết; thêm tiết bù vào tiết 2 thì các tiết sau đó đều lùi một tiết.</p></div>
+          </div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Chèn và đếm số lần dời</h4><span class="exercise__level">3 phút</span></div>
+            <div class="exercise__body">
+              <p>Mảng <code>3 1 5 7 4</code> (n = 5). Chèn 8 vào (a) index 2, (b) index 0, (c) index 5. Mỗi trường hợp: mảng kết quả và số phần tử phải dời?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) <code>3 1 8 5 7 4</code>, dời 3 phần tử (4, 7, 5) — khớp test 1 bài tại lớp 2.</p>
+                <p>(b) <code>8 3 1 5 7 4</code>, dời cả 5 phần tử.</p>
+                <p>(c) <code>3 1 5 7 4 8</code>, dời 0 phần tử — chèn cuối là nhanh nhất.</p>
+                <p>Công thức chung: số lần dời = <code>n − index</code>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Mảng khai báo <code>int a[5] = {3, 1, 5, 7, 4};</code> có chèn được không?</summary><div class="ans"><p><strong>Không an toàn.</strong> Mảng chỉ có đúng 5 ô; chèn thêm sẽ ghi vào <code>a[5]</code> — ngoài mảng. Slide khai báo <code>int array[10] = {3, 1, 5, 7, 4};</code> với <code>n = 5</code> chính là để chừa sẵn chỗ trống. "Mở rộng mảng" trong slide nghĩa là dùng thêm một ô đã được khai báo dư, không phải cấp thêm bộ nhớ.</p></div></details>
+            <details><summary>Vì sao hàm cần <code>int *n</code> mà không phải <code>int n</code>?</summary><div class="ans"><p>Sau khi chèn, mảng có <code>n + 1</code> phần tử và <code>main</code> phải biết điều đó để in đủ. Nếu truyền <code>int n</code>, hàm chỉ tăng bản sao; <code>n</code> trong <code>main</code> vẫn là 5 và phần tử cuối bị "mất" khi in. Gọi hàm: <code>insertArray(a, &amp;n, value, index);</code> (có dấu <code>&amp;</code>).</p></div></details>
+            <details><summary>index lớn hơn n (ví dụ n = 5, index = 7) thì sao?</summary><div class="ans"><p>Sẽ tạo "lỗ hổng" <code>a[5], a[6]</code> chứa rác. Chỉ số chèn hợp lệ là <code>0 … n</code> (chèn tại <code>n</code> = chèn cuối). Hàm mẫu kiểm tra <code>index &lt; 0 || index &gt; *n</code> rồi bỏ qua; khi đi thi, ghi một dòng kiểm tra như vậy để được trọn điểm.</p></div></details>
+          </div>
+
+          <h3 id="delete">Delete — xóa phần tử tại chỉ số</h3>
+          <p><strong>Ví dụ (slide):</strong> xóa phần tử tại chỉ số 4 của mảng <code>1 3 -8 0 2 1 2 3</code>. Ý tưởng:</p>
+          <ol>
+            <li>Gán chồng các phần tử từ chỉ số 5 xuống 4, từ 6 xuống 5, từ 7 xuống 6: <code>a[4] = a[5]</code>, <code>a[5] = a[6]</code>, <code>a[6] = a[7]</code>.</li>
+            <li>Giảm kích thước mảng từ 8 xuống 7. Kết quả: <code>1 3 -8 0 1 2 3</code>.</li>
+          </ol>
+          <div class="stepper" data-stepper="deleteAt" data-params="index" data-array="1,3,-8,0,2,1,2,3" data-index="4" data-editable="1" data-title="Chạy tay: xóa phần tử tại chỉ số index"></div>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">deleteArray()</span></div>
+<pre data-lang="c" data-hl="4-6"><code>/* Xóa phần tử tại chỉ số index (0 &lt;= index &lt; n) */
+void deleteArray(int a[], int *n, int index) {
+    if (index &lt; 0 || index &gt;= *n) return;   // không hợp lệ
+    for (int i = index; i &lt; *n - 1; i++) {  // dời TỪ TRÁI SANG lùi về 1 ô
+        a[i] = a[i + 1];
+    }
+    (*n)--;                                 // bỏ ô cuối (giá trị dư)
+}</code></pre>
+          </div>
+          <p><strong>Câu hỏi của slide: xóa phần tử ở đầu hoặc cuối mảng thì làm thế nào?</strong></p>
+          <ul>
+            <li><strong>Xóa cuối</strong> (<code>index = n − 1</code>): vòng lặp không chạy lần nào, chỉ cần <code>n--</code> → <strong>1 bước</strong>.</li>
+            <li><strong>Xóa đầu</strong> (<code>index = 0</code>): phải dời <code>n − 1</code> phần tử còn lại về trái → trường hợp tốn nhất.</li>
+          </ul>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🎢</span><h4>Người rời hàng chờ</h4><p>Người thứ 2 bỏ về, mọi người phía sau tiến lên một bước để lấp chỗ trống. Người cuối bỏ về thì không ai phải nhích.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🖼️</span><h4>Xóa ảnh trong album</h4><p>Xóa ảnh số 3, các ảnh 4, 5, 6… lùi lên một vị trí để album không có lỗ trống.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">⌫</span><h4>Phím Backspace / Delete</h4><p>Xóa một ký tự giữa câu, phần chữ phía sau dịch sang trái. Bài về nhà 8 làm việc này trên chuỗi.</p></div>
+          </div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Xóa liên tiếp</h4><span class="exercise__level">3 phút</span></div>
+            <div class="exercise__body">
+              <p>Mảng <code>1 2 3 4 5 6 -7</code>. Lần lượt (a) xóa index 4, rồi (b) xóa index 0 trên mảng vừa nhận được. Viết mảng sau mỗi bước và số lần gán.</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) <code>1 2 3 4 6 -7</code> — gán 2 lần (<code>a[4]=a[5]</code>, <code>a[5]=a[6]</code>), n = 6. Khớp test 2 bài tại lớp 3.</p>
+                <p>(b) <code>2 3 4 6 -7</code> — gán 5 lần, n = 5.</p>
+                <p>Công thức: số lần dời khi xóa = <code>n − 1 − index</code>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Sau khi xóa, ô <code>a[n-1]</code> cũ vẫn còn giá trị, có cần gán nó bằng 0 không?</summary><div class="ans"><p>Không cần. Chương trình chỉ dùng <code>n</code> phần tử đầu, nên ô dư ở cuối bị "bỏ qua". Đây chính là chú ý trong slide: trong C ta dùng phép gán đè lên các phần tử, rồi giảm biến kích thước mảng đi 1.</p></div></details>
+            <details><summary>Vòng lặp viết <code>i &lt; *n</code> thay vì <code>i &lt; *n - 1</code> có sao không?</summary><div class="ans"><p>Có. Ở lần lặp cuối <code>i = n − 1</code>, câu lệnh <code>a[i] = a[i + 1]</code> đọc <code>a[n]</code> — ô nằm ngoài dữ liệu (thậm chí ngoài mảng nếu mảng đầy). Kết quả in ra thường vẫn đúng vì ô đó bị bỏ đi ngay sau đó, nhưng đó là lỗi đọc ngoài phạm vi; người chấm sẽ trừ điểm.</p></div></details>
+            <details><summary>Muốn xóa theo <em>giá trị</em> (ví dụ xóa số 7) chứ không theo chỉ số thì sao?</summary><div class="ans"><p>Ghép hai thao tác: <strong>search</strong> để tìm chỉ số của 7, nếu tìm thấy thì <strong>delete</strong> tại chỉ số đó. Bài về nhà 9 (mỏ đá quý) làm đúng như vậy.</p></div></details>
+          </div>
+
+          <h3 id="tong-hop">Chương trình tổng hợp 4 thao tác</h3>
+          <p>Chạy lại đúng các ví dụ trong slide: tìm 8, chèn 8 vào cuối, chèn 8 vào chỉ số 4, xóa chỉ số 4.</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">mang_thao_tac.c</span></div>
+<pre data-lang="c" data-src="mang_thao_tac.c"></pre>
+          </div>
+          <div class="output">a[3] = 8
+Tim 8: chi so 3
+Tim 5: chi so -1
+1 3 -8 0 2 1 2 3 8
+1 3 -8 0 8 2 1 2 3
+1 3 -8 0 1 2 3</div>
+        </section>
+
+        <!-- ========== 05 Độ phức tạp ========== -->
+        <section id="do-phuc-tap">
+          <h2 data-toc="Độ phức tạp"><span class="sec">05</span>Độ phức tạp: mỗi thao tác tốn bao nhiêu bước?</h2>
+          <p>Đếm số bước theo cách của slide DSA03 (mỗi phép so sánh, mỗi phép gán/dời là 1 bước) cho mảng <code>n</code> phần tử:</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Thao tác</th><th>Tốt nhất</th><th>Xấu nhất</th><th>Vì sao</th><th>Big O</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Read</strong> a[i]</td><td>1</td><td>1</td><td>Tính thẳng địa chỉ, không phụ thuộc n.</td><td class="mono">O(1)</td></tr>
+                <tr><td><strong>Search</strong></td><td>1 (key ở a[0])</td><td>n (ở cuối hoặc không có)</td><td>So sánh lần lượt từng phần tử.</td><td class="mono">O(n)</td></tr>
+                <tr><td><strong>Insert</strong> cuối</td><td>1</td><td>1</td><td>Không phải dời phần tử nào.</td><td class="mono">O(1)</td></tr>
+                <tr><td><strong>Insert</strong> tại index</td><td>1 (index = n)</td><td>n + 1 (index = 0)</td><td>n − index lần dời + 1 lần gán.</td><td class="mono">O(n)</td></tr>
+                <tr><td><strong>Delete</strong> tại index</td><td>1 (index = n − 1)</td><td>n (index = 0)</td><td>n − 1 − index lần dời + giảm n.</td><td class="mono">O(n)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ví dụ với mảng 8 phần tử của slide: chèn vào chỉ số 4 tốn 4 lần dời + 1 lần gán = <strong>5 bước</strong>; chèn vào đầu tốn 8 + 1 = <strong>9 bước</strong>; xóa chỉ số 4 tốn <strong>3 lần dời</strong> + giảm n.</p>
+          <div class="callout callout--exam"><span class="callout__label">Hay ra thi</span><p>"Chèn/xóa tại vị trí nào thì tốn nhiều bước nhất? Bao nhiêu bước với mảng n phần tử?" → Ở <strong>đầu</strong> mảng: chèn n + 1 bước, xóa n bước. Trả lời phải kèm <strong>giải thích bằng đếm bước</strong>, không chỉ ghi O(n).</p></div>
+          <div class="callout callout--tip"><span class="callout__label">Mẹo thi</span><p>Bộ nhớ: cả 4 thao tác chỉ dùng thêm vài biến (<code>i</code>, <code>index</code>) → bộ nhớ phụ <strong>O(1)</strong>. Riêng bài về nhà 10.3 dùng thêm mảng kết quả <code>out</code> → bộ nhớ phụ O(n).</p></div>
+        </section>
+
+        <!-- ========== 06 Bẫy ========== -->
+        <section id="bay">
+          <h2 data-toc="Bẫy hay gặp"><span class="sec">06</span>Bẫy hay gặp khi thi</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lỗi</th><th>Hậu quả</th><th>Cách tránh</th></tr></thead>
+              <tbody>
+                <tr><td>Vòng lặp <code>i &lt;= n</code></td><td>Đọc/ghi <code>a[n]</code> — ngoài dữ liệu.</td><td>Duyệt mảng luôn là <code>i &lt; n</code>.</td></tr>
+                <tr><td>Chèn mà dời từ trái sang</td><td>Phần sau mảng thành một số lặp lại.</td><td>Chèn: dời <strong>từ cuối về</strong>. Xóa: dời <strong>từ trái sang</strong>.</td></tr>
+                <tr><td>Hàm nhận <code>int n</code> thay vì <code>int *n</code></td><td><code>main</code> in thiếu/thừa một phần tử.</td><td>Thay đổi kích thước → truyền con trỏ, gọi bằng <code>&amp;n</code>.</td></tr>
+                <tr><td>Viết <code>*n++</code></td><td>Tăng con trỏ, không tăng giá trị.</td><td>Viết <code>(*n)++</code>, <code>(*n)--</code>.</td></tr>
+                <tr><td>Khai báo vừa khít <code>int a[5]</code> rồi chèn</td><td>Ghi ra ngoài mảng, có thể crash.</td><td><code>#define SIZE 100</code>, kiểm tra <code>*n &gt;= SIZE</code>.</td></tr>
+                <tr><td>Quên dừng khi tìm thấy</td><td>Trả về chỉ số <em>cuối cùng</em> thay vì đầu tiên.</td><td><code>return i;</code> hoặc <code>break;</code> ngay khi gặp.</td></tr>
+                <tr><td>Trả về 0 khi không tìm thấy</td><td>Nhầm với "có ở vị trí 0".</td><td>Quy ước trả về <code>-1</code>.</td></tr>
+                <tr><td><code>int a[n]</code> với n nhập vào</td><td>Visual Studio báo lỗi biên dịch.</td><td>Mảng tĩnh kích thước hằng <code>SIZE</code>.</td></tr>
+                <tr><td>Chèn/xóa trên chuỗi quên <code>'\0'</code></td><td>In ra ký tự rác hoặc chuỗi bị cụt.</td><td>Dời luôn ký tự <code>'\0'</code> (bài về nhà 4, 8).</td></tr>
+                <tr><td>Dùng <code>scanf("%c")</code> sau khi đọc số/chuỗi</td><td>Đọc phải ký tự xuống dòng còn sót.</td><td>Viết <code>scanf(" %c", &amp;c)</code> — có dấu cách trước <code>%c</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 07 Bài tập tại lớp ========== -->
+        <section id="bai-tap-lop">
+          <h2 data-toc="Bài tập tại lớp"><span class="sec">07</span>Bài tập tại lớp</h2>
+          <p>Đề và test case giữ nguyên theo slide. Lời giải đã biên dịch bằng Visual Studio (MSVC, <code>/W4</code>, không cảnh báo) và chạy đúng mọi test case.</p>
+          <div class="callout callout--info"><span class="callout__label">Dòng đầu tiên trong mọi lời giải</span><p><code>#define _CRT_SECURE_NO_WARNINGS</code> giúp Visual Studio không báo lỗi C4996 khi dùng <code>scanf</code>. Với gcc / Dev-C++ / Code::Blocks dòng này vô hại.</p></div>
+
+          <!-- Bài 1 -->
+          <div class="exercise" id="bt-lop-1">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 1</span><h3 class="exercise__title" id="bt1" data-toc="Bài 1 · SEARCH">SEARCH — hàm searchArray</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Hoàn thành hàm <code>searchArray</code> với chức năng tìm kiếm một phần tử số có xuất hiện trong mảng hay không, nếu có thì xuất ra chỉ số (index) <strong>đầu tiên</strong> tìm được.</p>
+              <p><strong>INPUT:</strong> mảng số nguyên <code>arr</code> có kích thước <code>n</code> và số nguyên <code>value</code>. <strong>OUTPUT:</strong> tìm được tại chỉ số tương ứng hoặc không tìm được.</p>
+              <div class="codeblock">
+                <div class="codeblock__bar"><span class="codeblock__name">khung của slide</span></div>
+<pre data-lang="c"><code>int searchArray(int arr[], int n, int value) {
+    int index = -1;
+
+    return index;
+}
+
+int main() {
+    int n;
+    int arr[];          // slide để trống — cần ghi kích thước, ví dụ arr[SIZE]
+    int value;
+    //Input arr and value
+    int index = searchArray(arr, n, value);
+    if (index == -1)
+        printf("Not found!");
+    else
+        printf("Found %d at %d", value, index);
+}</code></pre>
+              </div>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">3
+2 -3 7
+7</td><td class="mono">Found 7 at 2</td></tr>
+                  <tr><td>2</td><td class="mono">6
+1 1 1 1 2 1
+1</td><td class="mono">Found 1 at 0</td></tr>
+                  <tr><td>3</td><td class="mono">9
+1 2 2 4 2 1 4 -4 9
+-4</td><td class="mono">Found -4 at 7</td></tr>
+                  <tr><td>4</td><td class="mono">9
+0 1 1 0 1 1 0 1 0
+2</td><td class="mono">Not found!</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Giữ biến <code>index = -1</code> của khung. Duyệt <code>i</code> từ 0 đến <code>n − 1</code>; gặp <code>arr[i] == value</code> thì gán <code>index = i</code> và <code>break</code>. Test 2 kiểm tra bạn có dừng ở chỉ số <em>đầu tiên</em> không; test 4 kiểm tra trường hợp không có.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock">
+                  <div class="codeblock__bar"><span class="codeblock__name">mang_bai1_search.c</span></div>
+<pre data-lang="c" data-src="mang_bai1_search.c"></pre>
+                </div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 1</p>
+            <details><summary>Khung của slide ghi <code>int arr[];</code> — biên dịch báo lỗi?</summary><div class="ans"><p>Đúng, C không cho khai báo mảng cục bộ mà không có kích thước (lỗi "array size missing" / C2133). Khung chỉ để gợi ý; hãy viết <code>int arr[SIZE];</code> với <code>#define SIZE 100</code> ở đầu file.</p></div></details>
+            <details><summary>Output in ra "Found 1 at 5" ở test 2?</summary><div class="ans"><p>Bạn quên <code>break</code>: vòng lặp chạy hết và <code>index</code> bị ghi đè bởi lần gặp cuối cùng (<code>arr[5] = 1</code>). Thêm <code>break;</code> ngay sau <code>index = i;</code>, hoặc viết <code>return i;</code> trực tiếp.</p></div></details>
+            <details><summary>Có cần in "Not found!" có dấu chấm than và xuống dòng không?</summary><div class="ans"><p>In đúng như test case: <code>Not found!</code>. Thêm <code>\n</code> cuối dòng là thói quen tốt — khung của slide thiếu <code>\n</code> nên dấu nhắc của terminal sẽ dính ngay sau chữ.</p></div></details>
+          </div>
+
+          <!-- Bài 2 -->
+          <div class="exercise" id="bt-lop-2">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 2</span><h3 class="exercise__title" id="bt2" data-toc="Bài 2 · INSERT">INSERT — hàm insertArray</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Hoàn thành hàm <code>insertArray</code> với chức năng chèn một phần tử cho trước tại chỉ số của một mảng số nguyên. Nguyên mẫu theo slide: <code>void insertArray(int a[], int *n, int value, int index);</code></p>
+              <p><strong>INPUT:</strong> kích thước mảng <code>n</code>; mảng số nguyên <code>a</code>; số nguyên <code>value</code>; chỉ số <code>index</code> cần chèn. <strong>OUTPUT:</strong> mảng <code>a</code> sau khi chèn.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">5
+3 1 5 7 4
+8
+2</td><td class="mono">3 1 8 5 7 4</td></tr>
+                  <tr><td>2</td><td class="mono">7
+1 2 3 4 5 6 -7
+-8
+3</td><td class="mono">1 2 3 -8 4 5 6 -7</td></tr>
+                  <tr><td>3 (cuối)</td><td class="mono">9
+1 2 2 4 2 1 4 -4 9
+10
+9</td><td class="mono">1 2 2 4 2 1 4 -4 9 10</td></tr>
+                  <tr><td>4 (đầu)</td><td class="mono">4
+-2 5 12 -3
+0
+0</td><td class="mono">0 -2 5 12 -3</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Ba việc: dời <code>a[index..n-1]</code> sang phải (từ cuối về) → <code>a[index] = value</code> → <code>(*n)++</code>. Test 3 chèn tại <code>index = n</code> (không dời gì), test 4 chèn tại 0 (dời tất cả).</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock">
+                  <div class="codeblock__bar"><span class="codeblock__name">mang_bai2_insert.c</span></div>
+<pre data-lang="c" data-src="mang_bai2_insert.c"></pre>
+                </div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 2</p>
+            <details><summary>Khung của slide gọi <code>insertArray(a, &amp;n, value, index)</code> nhưng mảng lại tên <code>array</code>?</summary><div class="ans"><p>Đó là lỗi đánh máy trong slide: mảng khai báo là <code>array[10]</code> nhưng lúc gọi viết <code>a</code>. Hãy đặt tên thống nhất, nếu không trình biên dịch báo "undeclared identifier 'a'".</p></div></details>
+            <details><summary>Test 4: input có hai số 0 liên tiếp, số nào là value, số nào là index?</summary><div class="ans"><p>Thứ tự nhập theo đề là <code>n</code> → mảng → <code>value</code> → <code>index</code>. Test 4 chèn <code>value = 0</code> vào <code>index = 0</code>, nên kết quả là <code>0 -2 5 12 -3</code>. Đọc nhầm thứ tự sẽ không thấy khác ở test này, nhưng test 1 sẽ sai ngay.</p></div></details>
+            <details><summary>Dời từ cuối về: vòng lặp bắt đầu từ <code>*n</code> hay <code>*n - 1</code>?</summary><div class="ans"><p>Bắt đầu từ <code>i = *n</code> với lệnh <code>a[i] = a[i - 1]</code>: lần đầu chép phần tử cuối <code>a[n-1]</code> sang ô trống <code>a[n]</code>. Dừng khi <code>i == index</code> (điều kiện <code>i &gt; index</code>). Viết kiểu <code>a[i + 1] = a[i]</code> thì bắt đầu từ <code>i = *n - 1</code> và chạy đến <code>i &gt;= index</code> — cũng đúng.</p></div></details>
+          </div>
+
+          <!-- Bài 3 -->
+          <div class="exercise" id="bt-lop-3">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 3</span><h3 class="exercise__title" id="bt3" data-toc="Bài 3 · DELETE">DELETE — hàm deleteArray</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Hoàn thành hàm <code>deleteArray</code> với chức năng xóa một phần tử cho trước tại chỉ số của một mảng số nguyên. Nguyên mẫu theo slide: <code>void deleteArray(int a[], int* n, int index)</code>.</p>
+              <p><strong>INPUT:</strong> kích thước mảng <code>n</code>; mảng số nguyên <code>a</code>; chỉ số <code>index</code> cần xóa. <strong>OUTPUT:</strong> mảng <code>a</code> sau khi xóa.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">5
+1 4 3 7 5
+2</td><td class="mono">1 4 7 5</td></tr>
+                  <tr><td>2</td><td class="mono">7
+1 2 3 4 5 6 -7
+4</td><td class="mono">1 2 3 4 6 -7</td></tr>
+                  <tr><td>3 (cuối)</td><td class="mono">9
+1 2 2 4 2 1 4 -4 9
+8</td><td class="mono">1 2 2 4 2 1 4 -4</td></tr>
+                  <tr><td>4 (đầu)</td><td class="mono">4
+-2 5 12 -3
+0</td><td class="mono">5 12 -3</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Vòng lặp <code>for (i = index; i &lt; *n - 1; i++) a[i] = a[i + 1];</code> rồi <code>(*n)--</code>. Test 3 xóa phần tử cuối: vòng lặp không chạy lần nào, chỉ giảm n.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock">
+                  <div class="codeblock__bar"><span class="codeblock__name">mang_bai3_delete.c</span></div>
+<pre data-lang="c" data-src="mang_bai3_delete.c"></pre>
+                </div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 3</p>
+            <details><summary>Khung của slide khai báo <code>int a[] = {1,4,3,7,5};</code> — có vấn đề gì không?</summary><div class="ans"><p>Với <strong>xóa</strong> thì không: mảng chỉ nhỏ đi. Nhưng không thể dùng mảng này cho chèn, vì <code>int a[] = {…5 số…}</code> có đúng 5 ô. Để chạy test case nhập từ bàn phím, khai báo <code>int a[SIZE];</code> như lời giải.</p></div></details>
+            <details><summary>Output test 1 của mình là <code>1 4 7 5 5</code>?</summary><div class="ans"><p>Bạn đã dời đúng nhưng <strong>quên giảm n</strong> (hoặc giảm bản sao <code>n</code> trong hàm vì tham số là <code>int n</code>). Số 5 thừa ở cuối là giá trị dư mà slide nhắc tới. Kiểm tra hàm có <code>(*n)--</code> và <code>main</code> gọi <code>deleteArray(a, &amp;n, index)</code>.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 08 Bài về nhà ========== -->
+        <section id="bai-ve-nha">
+          <h2 data-toc="Bài tập về nhà"><span class="sec">08</span>Bài tập về nhà</h2>
+          <p>Bài 1–10 của slide, nhóm theo thao tác: SEARCH (1–3), INSERT (4–7), DELETE (8–9), và chuỗi bài POISON ATTACK (10.1–10.3) kết hợp cả ba. Mọi lời giải đã chạy đúng test case bên dưới.</p>
+          <div class="callout callout--info"><span class="callout__label">Về dữ liệu test</span><p>Một vài chuỗi trong test case gốc chứa tên người thật; trang này thay chúng bằng chuỗi trung tính <strong>cùng độ dài, cùng vai trò</strong> (ví dụ một mã sản phẩm 10 ký tự được thay bằng một mã 10 ký tự khác). Kết quả và cách làm không thay đổi.</p></div>
+          <div class="callout callout--warn"><span class="callout__label">Ràng buộc của slide</span><p>Bài 4, 8, 10.1, 10.2, 10.3: <strong>không dùng hàm có sẵn nào trong <code>string.h</code> ngoại trừ <code>strlen</code></strong>. Các lời giải dưới đây tự viết so sánh, sao chép chuỗi bằng vòng lặp.</p></div>
+
+          <!-- HW1 -->
+          <div class="exercise exercise--home" id="bt-nha-1">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 1</span><h3 class="exercise__title" id="hw1" data-toc="VN 1 · Số gần nhất">SEARCH — số thực gần m nhất</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cho một dãy số thực có <code>n</code> phần tử và một số nguyên <code>m</code>. Tìm số có giá trị gần nhất với số <code>m</code> đã cho trong dãy.</p>
+              <p><strong>INPUT:</strong> dòng đầu là <code>n</code>; <code>n</code> dòng tiếp theo, mỗi dòng một số thực; dòng cuối là số nguyên <code>m</code>. <strong>OUTPUT:</strong> số tìm được và vị trí (chỉ số) của nó.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody><tr><td>1</td><td class="mono">6
+-1.02
+0
+1.24
+1.32
+-2.12
+3.23
+1</td><td class="mono">1.24 at index 2 nearest to 1</td></tr></tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>"Gần nhất" = khoảng cách <code>|a[i] − m|</code> nhỏ nhất. Đây là linear search tìm <em>giá trị nhỏ nhất</em>: giữ chỉ số tốt nhất <code>best</code>, duyệt và cập nhật khi gặp khoảng cách nhỏ hơn. Khoảng cách các số tới 1: 2.02, 1, <strong>0.24</strong>, 0.32, 3.12, 2.23.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw1_nearest.c</span></div>
+<pre data-lang="c" data-src="mang_hw1_nearest.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 1</p>
+            <details><summary>Dùng <code>abs()</code> mà kết quả sai?</summary><div class="ans"><p><code>abs()</code> (trong <code>stdlib.h</code>) chỉ dành cho <strong>số nguyên</strong>: <code>abs(0.24)</code> cho ra <code>0</code>. Với số thực dùng <code>fabs()</code> của <code>math.h</code>, hoặc tự viết như lời giải: <code>x &lt; 0 ? -x : x</code>.</p></div></details>
+            <details><summary>Hai số cách m bằng nhau (ví dụ 0.5 và 1.5 với m = 1) thì chọn số nào?</summary><div class="ans"><p>Đề không nói rõ. Lời giải dùng dấu <code>&lt;</code> (không phải <code>&lt;=</code>) nên giữ số <strong>xuất hiện trước</strong>. Khi nộp bài, ghi chú quy ước bạn chọn.</p></div></details>
+            <details><summary>In số thực thế nào để ra đúng "1.24"?</summary><div class="ans"><p><code>%g</code> bỏ các số 0 thừa: 1.24 in ra <code>1.24</code>, 3.0 in ra <code>3</code>. Còn <code>%.2f</code> luôn in 2 chữ số: <code>1.24</code>. Với test này cả hai đều đúng. Đọc số thực kiểu <code>double</code> bằng <code>scanf("%lf")</code> — dùng <code>%f</code> sẽ đọc sai.</p></div></details>
+          </div>
+
+          <!-- HW2 -->
+          <div class="exercise exercise--home" id="bt-nha-2">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 2</span><h3 class="exercise__title" id="hw2" data-toc="VN 2 · Tìm ký tự">SEARCH — tìm ký tự trong chuỗi</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cho một chuỗi có độ dài chưa biết và một ký tự. Tìm trong chuỗi có xuất hiện ký tự đó không? Nếu có thì xuất ra chỉ số đầu tiên tìm được (<strong>không phân biệt hoa thường</strong>).</p>
+              <p><strong>INPUT:</strong> dòng 1 là chuỗi, dòng 2 là một ký tự. <strong>OUTPUT:</strong> tìm được tại chỉ số tương ứng hoặc không tìm được.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">DataStructureAndAlgorithm
+A</td><td class="mono">Found A at 1</td></tr>
+                  <tr><td>2</td><td class="mono">MmMmMmmM
+m</td><td class="mono">Found m at 0</td></tr>
+                  <tr><td>3</td><td class="mono">BinarySearch
+T</td><td class="mono">Not found!</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Đưa cả hai ký tự về chữ thường rồi mới so sánh. Chữ hoa <code>'A'..'Z'</code> cộng thêm <code>'a' − 'A'</code> (= 32) thành chữ thường. Đọc chuỗi bằng <code>fgets</code> và nhớ bỏ ký tự <code>'\n'</code> ở cuối.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw2_char.c</span></div>
+<pre data-lang="c" data-src="mang_hw2_char.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 2</p>
+            <details><summary>Output in "Found A at 1" — chữ A hoa, nhưng ký tự ở chỉ số 1 là 'a' thường?</summary><div class="ans"><p>Test case in lại <strong>ký tự người dùng nhập</strong> (<code>A</code>), không phải ký tự trong chuỗi. Vì vậy lời giải in biến <code>c</code>.</p></div></details>
+            <details><summary>Sao không dùng <code>gets(s)</code> cho gọn?</summary><div class="ans"><p><code>gets</code> không biết mảng dài bao nhiêu, nhập dài hơn là ghi tràn bộ nhớ; nó đã bị <strong>xóa khỏi chuẩn C11</strong> và Visual Studio không còn hỗ trợ. Dùng <code>fgets(s, MAXLEN, stdin)</code> — an toàn, nhưng giữ lại <code>'\n'</code> nên cần hàm <code>removeNewline</code>.</p></div></details>
+            <details><summary>Có dùng <code>tolower()</code> của <code>ctype.h</code> được không?</summary><div class="ans"><p>Được, kết quả như nhau. Lời giải tự viết <code>toLowerChar</code> để bạn hiểu bảng mã ASCII (chữ hoa và chữ thường cách nhau 32) — kiến thức này dùng lại ở bài 10.3.</p></div></details>
+          </div>
+
+          <!-- HW3 -->
+          <div class="exercise exercise--home" id="bt-nha-3">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 3</span><h3 class="exercise__title" id="hw3" data-toc="VN 3 · serialKey">SEARCH — mảng chuỗi serialKey</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Cho một mảng có kích thước <code>n</code>, mỗi phần tử là một chuỗi có độ dài đúng bằng <code>k</code> (ví dụ mảng <code>serialKey</code> 4 phần tử, mỗi chuỗi 8 ký tự). Lưu các chuỗi nhập từ bàn phím vào mảng và viết hàm <code>search</code> tìm một chuỗi nhập từ bên ngoài có ở trong mảng hay không, nếu có thì ở chỉ số nào.</p>
+              <p><strong>INPUT:</strong> dòng 1 là <code>n</code>, dòng 2 là <code>k</code>, <code>n</code> dòng sau mỗi dòng một chuỗi độ dài <code>k</code>, dòng cuối là chuỗi cần tìm. <strong>OUTPUT:</strong> tìm được tại chỉ số tương ứng hoặc không tìm được.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">4
+8
+01sd203a
+98kay780
+N1h2u3ng
+dsa2026x
+dsa2026x</td><td class="mono">Found dsa2026x at 3</td></tr>
+                  <tr><td>2</td><td class="mono">5
+3
+2k3
+2k4
+2k2
+3j3
+2k2
+2k2</td><td class="mono">Found 2k2 at 2</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Mảng chuỗi là mảng 2 chiều <code>char serialKey[SIZE][MAXK]</code>: mỗi hàng là một chuỗi. Không thể so sánh chuỗi bằng <code>==</code>; viết hàm so sánh từng ký tự (hoặc dùng <code>strcmp</code> — bài này không cấm).</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw3_serial.c</span></div>
+<pre data-lang="c" data-src="mang_hw3_serial.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 3</p>
+            <details><summary>Viết <code>if (serialKey[i] == key)</code> sao luôn ra "Not found!"?</summary><div class="ans"><p>Với chuỗi, <code>==</code> so sánh <strong>địa chỉ</strong> của hai mảng, không so sánh nội dung — hai mảng khác nhau luôn có địa chỉ khác nhau. Phải so sánh từng ký tự (hàm <code>equalString</code>) hoặc <code>strcmp(a, b) == 0</code>.</p></div></details>
+            <details><summary>Test 2 có hai chuỗi "2k2" (chỉ số 2 và 5), sao output là 2?</summary><div class="ans"><p>Giống bài tại lớp 1: linear search trả về chỉ số <strong>đầu tiên</strong>. Chuỗi cuối cùng "2k2" ở test là chuỗi cần tìm, không thuộc mảng.</p></div></details>
+            <details><summary>Đề bảo "kiểm tra tính hiệu quả của hàm search" — làm sao?</summary><div class="ans"><p>Đếm số lần so sánh chuỗi (thêm biến đếm trong vòng lặp) với vài trường hợp: chuỗi ở đầu, ở cuối, không có. Mỗi lần so sánh chuỗi lại tốn tới <code>k</code> phép so sánh ký tự, nên tổng xấu nhất khoảng <code>n × k</code> bước. Cách đếm bước sẽ học kỹ ở chương 03.</p></div></details>
+          </div>
+
+          <!-- HW4 -->
+          <div class="exercise exercise--home" id="bt-nha-4">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 4</span><h3 class="exercise__title" id="hw4" data-toc="VN 4 · Chèn ký tự">INSERT — chèn ký tự vào chuỗi</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Chèn một ký tự cho trước vào một chuỗi ký tự. <strong>Chú ý:</strong> không sử dụng hàm có sẵn trong <code>string.h</code> ngoại trừ <code>strlen</code>.</p>
+              <p><strong>INPUT:</strong> dòng 1 là chuỗi độ dài không quá 1000; dòng 2 là ký tự cần chèn và chỉ số tương ứng. <strong>OUTPUT:</strong> chuỗi sau khi chèn.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">DataStructureAndAlgorithm
+A 3</td><td class="mono">DatAaStructureAndAlgorithm</td></tr>
+                  <tr><td>2</td><td class="mono">MmMmMmmM
+m 0</td><td class="mono">mMmMmMmmM</td></tr>
+                  <tr><td>3</td><td class="mono">thCTDL&amp;G
+T 8</td><td class="mono">thCTDL&amp;GT</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Chuỗi là mảng <code>char</code> kết thúc bằng <code>'\0'</code>. Chèn giống hệt <code>insertArray</code>, chỉ khác: "n" là <code>strlen(s)</code> và phải dời luôn cả <code>'\0'</code> (bắt đầu dời từ <code>i = len + 1</code>). Mảng phải khai báo dư ít nhất 2 ô so với 1000.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw4_insert_char.c</span></div>
+<pre data-lang="c" data-src="mang_hw4_insert_char.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 4</p>
+            <details><summary>Output có ký tự lạ ở cuối, kiểu <code>thCTDL&amp;GT╠╠╠</code>?</summary><div class="ans"><p>Bạn đã dời các ký tự nhưng <strong>không dời <code>'\0'</code></strong>, nên chuỗi mới không còn ký tự kết thúc và <code>printf</code> in tiếp vùng nhớ rác. Bắt đầu vòng lặp từ <code>len + 1</code> (vị trí mới của <code>'\0'</code>), hoặc gán <code>s[len + 1] = '\0'</code> sau khi chèn.</p></div></details>
+            <details><summary>Test 3 chèn tại chỉ số 8 khi chuỗi dài 8 — có hợp lệ không?</summary><div class="ans"><p>Có. Chỉ số 8 = <code>len</code> nghĩa là chèn vào cuối (ngay trước <code>'\0'</code>), giống chèn tại <code>index = n</code> ở bài tại lớp 2.</p></div></details>
+            <details><summary>Dòng 2 là <code>A 3</code>: đọc thế nào cho đúng?</summary><div class="ans"><p><code>scanf(" %c %d", &amp;c, &amp;index);</code> — dấu cách trước <code>%c</code> bỏ qua mọi khoảng trắng và ký tự xuống dòng còn sót từ dòng 1. Thiếu dấu cách đó, <code>%c</code> có thể đọc nhầm <code>'\n'</code>.</p></div></details>
+          </div>
+
+          <!-- HW5 -->
+          <div class="exercise exercise--home" id="bt-nha-5">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 5</span><h3 class="exercise__title" id="hw5" data-toc="VN 5 · Chèn chuỗi">INSERT — chèn chuỗi vào mảng chuỗi</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Cho một mảng kích thước <code>n</code>, mỗi phần tử là một chuỗi độ dài cố định <code>m</code>. Hãy chèn một chuỗi ký tự vào chỉ số tương ứng trong mảng. Mã nguồn nên phân thành các hàm.</p>
+              <p><strong>INPUT:</strong> dòng 1 là <code>n</code> và <code>m</code>; <code>n</code> dòng tiếp theo mỗi dòng một chuỗi độ dài <code>m</code>; dòng <code>n + 2</code> là chỉ số cần chèn; dòng cuối là chuỗi cần chèn (cũng dài <code>m</code>). <strong>OUTPUT:</strong> mảng sau khi chèn.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">3 4
+abcd
+mnop
+efgh
+1
+ijkl</td><td class="mono">abcd ijkl mnop efgh</td></tr>
+                  <tr><td>2</td><td class="mono">9 10
+00applepie
+01vnuhcmus
+02sunshine
+03starfish
+04rainbows
+05shjkadkj
+06thctdlgt
+0716TTHusm
+0922KDLusm
+8
+0822TTHusm</td><td class="mono">00applepie 01vnuhcmus 02sunshine 03starfish 04rainbows 05shjkadkj 06thctdlgt 0716TTHusm 0822TTHusm 0922KDLusm</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Giống <code>insertArray</code>, nhưng "phần tử" là cả một hàng chuỗi: "dời" một phần tử là chép cả chuỗi <code>arr[i-1]</code> sang <code>arr[i]</code>. Viết hàm <code>copyString</code> để chép.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw5_insert_str.c</span></div>
+<pre data-lang="c" data-src="mang_hw5_insert_str.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 5</p>
+            <details><summary>Test 2 trong slide chỉ ghi dòng đầu là <code>9</code>, thiếu <code>m</code>?</summary><div class="ans"><p>Đúng, slide thiếu số <code>m</code> ở test 2. Mọi mã ở đây dài 10 ký tự nên dòng đầu là <code>9 10</code>. Lời giải đọc chuỗi bằng <code>%s</code> nên thật ra không phụ thuộc vào <code>m</code>.</p></div></details>
+            <details><summary>Gán <code>arr[i] = arr[i - 1];</code> sao bị lỗi biên dịch?</summary><div class="ans"><p>Trong C, <strong>không gán được cả mảng</strong> bằng dấu <code>=</code>; mỗi <code>arr[i]</code> là một mảng <code>char</code>. Phải chép từng ký tự (hàm <code>copyString</code>) hoặc dùng <code>strcpy</code>.</p></div></details>
+          </div>
+
+          <!-- HW6 -->
+          <div class="exercise exercise--home" id="bt-nha-6">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 6</span><h3 class="exercise__title" id="hw6" data-toc="VN 6 · Chèn cùng lúc">INSERT — chèn cùng lúc nhiều số thực</h3><span class="exercise__level">Khó</span></div>
+            <div class="exercise__body">
+              <p>Cho một mảng số thực có <code>n</code> phần tử và một danh sách các số thực khác cần chèn vào mảng đó. Hãy chèn <strong>cùng lúc</strong> tất cả các số từ danh sách vào mảng với các chỉ số tương ứng.</p>
+              <p><strong>INPUT:</strong> dòng 1 là <code>n</code>; dòng 2 là mảng <code>a</code>; dòng 3 là <code>m</code> — số lượng số cần chèn; <code>m</code> dòng tiếp theo mỗi dòng 2 số: số thực cần chèn và chỉ số cần chèn. <strong>OUTPUT:</strong> mảng <code>a</code> sau khi chèn.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">5
+2.2 -3.0 19.12 -10.22 9.0
+3
+3.0 1
+-2.5 3
+0.0 4</td><td class="mono">2.2 3.0 -3.0 19.12 -2.5 -10.22 0.0 9.0</td></tr>
+                  <tr><td>2</td><td class="mono">10
+0.2 0.3 0.5 0.7 0.8 1.0 1.2 1.3 1.4 1.6
+7
+0.1 0
+0.4 2
+0.6 3
+0.9 5
+1.1 6
+1.5 9
+1.7 10</td><td class="mono">0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5 1.6 1.7</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>"Cùng lúc" nghĩa là mọi chỉ số đều tính theo <strong>mảng gốc</strong>: <code>-2.5 3</code> nghĩa là đặt -2.5 ngay trước phần tử <em>gốc</em> <code>a[3] = -10.22</code>. Nếu chèn lần lượt từ trên xuống, số 3.0 chèn trước sẽ làm mọi chỉ số phía sau lệch 1 → sai.</p>
+                <p>Mẹo: chèn theo thứ tự <strong>chỉ số giảm dần</strong>. Chèn ở chỉ số lớn không làm dịch các phần tử ở chỉ số nhỏ hơn, nên các chỉ số còn lại vẫn đúng theo mảng gốc.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw6_insert_multi.c</span></div>
+<pre data-lang="c" data-src="mang_hw6_insert_multi.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 6</p>
+            <details><summary>Mình chèn lần lượt từng số thì test 1 ra <code>2.2 3.0 -3.0 -2.5 19.12 …</code>, sai ở đâu?</summary><div class="ans"><p>Sau khi chèn 3.0 vào chỉ số 1, mảng dài thêm 1 và -10.22 chuyển từ chỉ số 3 sang 4. Chèn -2.5 "vào chỉ số 3" lúc này rơi trước 19.12, không phải trước -10.22. Hai cách sửa: chèn theo chỉ số giảm dần (lời giải), hoặc cộng thêm vào chỉ số số lượng phần tử đã chèn trước nó.</p></div></details>
+            <details><summary>In <code>%g</code> ra <code>3</code> thay vì <code>3.0</code>, in <code>%.2f</code> ra <code>2.20</code> thay vì <code>2.2</code>?</summary><div class="ans"><p>Test case in số với 1 hoặc 2 chữ số thập phân. Hàm <code>printReal</code> trong lời giải in <code>%.2f</code> rồi bỏ một số 0 ở cuối nếu có — cho đúng cả <code>3.0</code>, <code>2.2</code> và <code>19.12</code>. Khi nộp bài chấm bằng mắt, in <code>%.2f</code> cũng được chấp nhận vì giá trị giống nhau; hỏi trợ giảng nếu lớp chấm tự động.</p></div></details>
+            <details><summary>Hai số cùng chèn vào một chỉ số thì số nào đứng trước?</summary><div class="ans"><p>Đề không nói. Lời giải giữ thứ tự nhập (số nhập trước đứng trước) bằng cách duyệt danh sách ngược khi chèn cùng một chỉ số.</p></div></details>
+          </div>
+
+          <!-- HW7 -->
+          <div class="exercise exercise--home" id="bt-nha-7">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 7</span><h3 class="exercise__title" id="hw7" data-toc="VN 7 · APPLE PIE">INSERT — APPLE PIE</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Bộ phận phát triển sản phẩm của một công ty bánh táo nhận được danh sách mã sản phẩm. Mỗi mã dài cố định <strong>10 ký tự</strong> chỉ gồm chữ hoặc số, <strong>hai ký tự đầu là chỉ số thứ tự</strong> cần lưu trong danh sách. Danh sách hiện tại là một mảng mà hai ký tự đầu của các phần tử có thể không khớp chỉ số hiện tại của mảng.</p>
+              <p><strong>YÊU CẦU:</strong> lưu danh sách vào mảng và bổ sung các mã còn thiếu sao cho hai ký tự đầu của mọi mã đều trùng với chỉ số của mảng.</p>
+              <p><strong>INPUT:</strong> dòng 1 là <code>n</code>; <code>n</code> dòng mã hiện có; dòng <code>n + 2</code> là <code>m</code> — số mã cần chèn; <code>m</code> dòng mã cần chèn. <strong>OUTPUT:</strong> mảng sau khi chèn.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">2
+01dkshgbkb
+02kshdkjhk
+2
+03jkashjhj
+00djhkfdhf</td><td class="mono">00djhkfdhf
+01dkshgbkb
+02kshdkjhk
+03jkashjhj</td></tr>
+                  <tr><td>2</td><td class="mono">6
+01vnuhcmus
+03starfish
+04rainbows
+05shjkadkj
+0716TTHusm
+0922KDLusm
+4
+02sunshine
+00applepie
+0822TTHusm
+06thctdlgt</td><td class="mono">00applepie
+01vnuhcmus
+02sunshine
+03starfish
+04rainbows
+05shjkadkj
+06thctdlgt
+0716TTHusm
+0822TTHusm
+0922KDLusm</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Đọc hai ký tự đầu thành số: <code>(code[0] - '0') * 10 + (code[1] - '0')</code>. Mảng hiện có đã tăng dần theo số này, nên mỗi mã mới chỉ cần <strong>chèn vào mảng có thứ tự</strong>: tìm vị trí đầu tiên có số thứ tự lớn hơn, dời phải, chép vào. Không thể chèn thẳng vào "chỉ số = số thứ tự" vì các mã đến không theo thứ tự (03 đến trước 00).</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw7_applepie.c</span></div>
+<pre data-lang="c" data-src="mang_hw7_applepie.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 7</p>
+            <details><summary>Sao không chèn mã "03…" thẳng vào chỉ số 3?</summary><div class="ans"><p>Ở test 1, lúc chèn "03jkashjhj" mảng mới có 2 phần tử (chỉ số 0, 1) — chỉ số 3 nằm ngoài mảng, sẽ tạo lỗ hổng. Chèn theo thứ tự (so sánh số thứ tự) luôn đúng, bất kể mã đến theo thứ tự nào.</p></div></details>
+            <details><summary>Mã như "0716TTHusm" — số thứ tự là 7 hay 716?</summary><div class="ans"><p>Đề nói <strong>hai ký tự đầu</strong> là chỉ số, nên chỉ đọc "07" → 7. Phần còn lại là nội dung mã.</p></div></details>
+            <details><summary>Bài này liên quan gì tới chương 02?</summary><div class="ans"><p>Đây chính là thao tác INSERT trên <strong>mảng có thứ tự</strong> (Ordered Array) của chương 02, chỉ khác "giá trị" để so sánh là số thứ tự đọc từ chuỗi. Làm xong bài này, chương 02 sẽ rất quen.</p></div></details>
+          </div>
+
+          <!-- HW8 -->
+          <div class="exercise exercise--home" id="bt-nha-8">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 8</span><h3 class="exercise__title" id="hw8" data-toc="VN 8 · Xóa ký tự">DELETE — xóa ký tự trong chuỗi</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Xóa một ký tự cho trước chỉ số của một chuỗi ký tự. <strong>Chú ý:</strong> không dùng hàm có sẵn trong <code>string.h</code> ngoại trừ <code>strlen</code>.</p>
+              <p><strong>INPUT:</strong> dòng 1 là chuỗi độ dài không quá 1000; dòng 2 là chỉ số của phần tử cần xóa. <strong>OUTPUT:</strong> chuỗi sau khi xóa.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">DataStructureAndAlgorithm
+3</td><td class="mono">DatStructureAndAlgorithm</td></tr>
+                  <tr><td>2</td><td class="mono">MmMmMmmM
+7</td><td class="mono">MmMmMmm</td></tr>
+                  <tr><td>3</td><td class="mono">thCTDL&amp;GT
+8</td><td class="mono">thCTDL&amp;G</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Giống <code>deleteArray</code>: <code>s[i] = s[i + 1]</code> từ <code>i = index</code>. Cho vòng lặp chạy tới <code>i = len − 1</code> để chép luôn <code>'\0'</code> từ <code>s[len]</code> về — chuỗi tự ngắn đi 1, không cần biến <code>n</code>.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw8_delete_char.c</span></div>
+<pre data-lang="c" data-src="mang_hw8_delete_char.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 8</p>
+            <details><summary>Với chuỗi, "giảm n" ở đâu?</summary><div class="ans"><p>Chuỗi không có biến <code>n</code>: độ dài được xác định bởi vị trí của <code>'\0'</code>. Dời <code>'\0'</code> lùi một ô chính là "giảm n". Đó là lý do vòng lặp chạy tới <code>i &lt; len</code> chứ không phải <code>len − 1</code>.</p></div></details>
+            <details><summary>Chuỗi có dấu cách thì sao?</summary><div class="ans"><p><code>fgets</code> đọc cả dòng, kể cả dấu cách, nên vẫn đúng. Nếu đọc bằng <code>scanf("%s")</code> thì chuỗi bị cắt ở dấu cách đầu tiên.</p></div></details>
+          </div>
+
+          <!-- HW9 -->
+          <div class="exercise exercise--home" id="bt-nha-9">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 9</span><h3 class="exercise__title" id="hw9" data-toc="VN 9 · Mỏ đá quý">SEARCH + DELETE — tọa độ mỏ đá quý</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Cho một mảng mà mỗi phần tử là một cặp số thực — tọa độ các mỏ đá quý. Mỗi khi khai thác xong một mỏ, máy tính xóa tọa độ tương ứng trong mảng. <strong>Yêu cầu:</strong> lưu các cặp số thực vào mảng và xóa đi một cặp số thực được người dùng cung cấp.</p>
+              <p><strong>INPUT:</strong> dòng 1 là <code>n</code>; <code>n</code> dòng tiếp theo mỗi dòng một cặp số thực cách nhau một khoảng trắng; dòng cuối là cặp số cần xóa. <strong>OUTPUT:</strong> mảng sau khi xóa kèm theo chỉ số đã xóa.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">3
+1.4 2.74
+-2.3 9.2
+0.5 -0.5
+-2.3 9.2</td><td class="mono">1.4 2.74
+0.5 -0.5
+Delete -2.3 9.2 at 1</td></tr>
+                  <tr><td>2</td><td class="mono">5
+-0.87878 1.274
+76.498 -10.938793
+8237.20 3873.2
+76.34 9.676
+8237.20 3873.2
+8237.20 3873.2</td><td class="mono">-0.87878 1.274
+76.498 -10.938793
+76.34 9.676
+Delete 8237.20 3873.2 at 2, 4</td></tr>
+                  <tr><td>3</td><td class="mono">4
+1 1
+2 2
+3 3
+4 4
+5 5</td><td class="mono">1 1
+2 2
+3 3
+4 4
+Can not delete 5 5 from the array!</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Dùng <code>struct</code> cho một tọa độ. Hai pha: (1) <strong>search</strong> ghi lại <em>mọi</em> chỉ số trùng (test 2 có hai mỏ trùng ở 2 và 4); (2) <strong>delete</strong> các chỉ số đó, đi <strong>từ chỉ số lớn về nhỏ</strong> để chỉ số chưa xóa không bị lệch.</p>
+                <p>Output in lại số đúng như lúc nhập (<code>8237.20</code> có số 0 cuối), nên lời giải giữ thêm chuỗi gốc của từng số.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw9_mines.c</span></div>
+<pre data-lang="c" data-src="mang_hw9_mines.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 9</p>
+            <details><summary>So sánh số thực bằng <code>==</code> có an toàn không?</summary><div class="ans"><p>Thường thì <strong>không</strong>: 0.1 + 0.2 không bằng đúng 0.3 trong máy tính. Bài này an toàn vì hai số được <em>đọc từ cùng một chuỗi</em> nên chuyển thành cùng một giá trị nhị phân. Nếu số là kết quả tính toán, hãy so sánh <code>|a − b| &lt; 1e-9</code>.</p></div></details>
+            <details><summary>Xóa chỉ số 2 trước rồi xóa chỉ số 4 thì sao?</summary><div class="ans"><p>Sau khi xóa chỉ số 2, phần tử ở chỉ số 4 lùi về 3. Xóa "chỉ số 4" lúc này là xóa nhầm (hoặc ra ngoài mảng). Đi từ chỉ số lớn về nhỏ thì không bị lệch — cùng ý tưởng với bài về nhà 6.</p></div></details>
+            <details><summary>Không muốn giữ chuỗi gốc, in bằng <code>%g</code> được không?</summary><div class="ans"><p>Được về mặt giá trị, nhưng <code>8237.20</code> sẽ in thành <code>8237.2</code>, khác test case một chút. Chấm bằng mắt thì thường vẫn được chấp nhận; giữ chuỗi gốc là cách để in giống hệt.</p></div></details>
+          </div>
+
+          <!-- HW10.1 -->
+          <div class="exercise exercise--home" id="bt-nha-10-1">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 10.1</span><h3 class="exercise__title" id="hw10-1" data-toc="VN 10.1 · POISON 1">SEARCH — POISON ATTACK level 1</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Một nhà nghiên cứu bảo mật mô phỏng các vụ tấn công bằng mã độc. Máy chủ nhận các gói tin dạng chuỗi ký tự và phải kiểm tra gói tin có mã độc hay không. Mã độc là một chuỗi con ngắn hơn gói tin, cho trong một danh sách.</p>
+              <p><strong>Yêu cầu:</strong> viết chương trình (phân hàm con) cho nhập một gói tin (tối đa 1000 ký tự) và danh sách không quá 5 mã độc; thông báo gói tin có mã độc hay không. Không dùng hàm nào của <code>string.h</code> trừ <code>strlen</code>.</p>
+              <p><strong>INPUT:</strong> dòng 1 là gói tin; dòng 2 là <code>k</code> (0 &lt; k &lt; 6); <code>k</code> dòng tiếp theo là các mã độc. <strong>OUTPUT:</strong> số lượng và vị trí của mã độc trong dãy.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">gdfjhhghjhgdgsfjhhag
+1
+hhg</td><td class="mono">1 hhg 4</td></tr>
+                  <tr><td>2</td><td class="mono">hdsa2023u872hdsa2023hs726ctdlctdlgfd7w7sgd89a7dsa76s82ctdl2023j92jcdt2
+2
+ctdl
+dsa2023</td><td class="mono">3 ctdl 25, 29, 54
+2 dsa2023 1, 13</td></tr>
+                  <tr><td>3</td><td class="mono">89324y7w9ui3jbwediugd78uawihdioyqwt8eh1298ey89128uyeiugqwhbdoijwq89dhawuidhn98qwdj9832897jkwhdhsa
+3
+trojan
+botnet
+rootkit</td><td class="mono">0 trojan
+0 botnet
+0 rootkit</td></tr>
+                </tbody>
+              </table></div>
+              <div class="callout callout--warn"><span class="callout__label">Test 2 khác slide</span><p>Slide ghi <code>3 ctdl 14, 18, 43</code>. Đếm tay trên chuỗi input (chỉ số từ 0): "ctdl" xuất hiện tại <strong>25, 29, 54</strong> — cả ba đều lệch đúng 11 so với slide, trong khi vị trí của "dsa2023" (1, 13) lại khớp. Có thể slide được làm từ một phiên bản chuỗi khác. Hãy hỏi trợ giảng nếu chấm tự động.</p></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Tìm chuỗi con = linear search trên <em>từng vị trí bắt đầu</em> <code>i</code> của gói tin: tại mỗi <code>i</code>, so sánh lần lượt <code>s[i + j]</code> với <code>sub[j]</code>. Chỉ cần xét <code>i</code> từ 0 đến <code>n − m</code>.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw10_1_poison.c</span></div>
+<pre data-lang="c" data-src="mang_hw10_1_poison.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 10.1</p>
+            <details><summary>Đọc <code>k</code> bằng <code>scanf("%d")</code> rồi <code>fgets</code> mã độc đầu tiên thì nhận được chuỗi rỗng?</summary><div class="ans"><p><code>scanf("%d")</code> để lại <code>'\n'</code> trong bộ đệm; <code>fgets</code> đọc ngay dòng trống đó. Lời giải đọc cả dòng bằng <code>fgets</code> rồi lấy số bằng <code>sscanf</code>. Cách khác: <code>scanf("%d", &amp;k); getchar();</code>.</p></div></details>
+            <details><summary>Mã độc chồng lên nhau (ví dụ "aa" trong "aaa") đếm 1 hay 2?</summary><div class="ans"><p>Lời giải đếm <strong>2</strong> (vị trí 0 và 1) vì kiểm tra mọi vị trí bắt đầu. Test case của slide không có trường hợp này; nếu muốn đếm không chồng lấn, sau khi gặp thì nhảy <code>i += m</code>.</p></div></details>
+            <details><summary>Độ phức tạp của cách tìm này?</summary><div class="ans"><p>Với gói tin dài <code>n</code>, mã độc dài <code>m</code>: tối đa <code>(n − m + 1) × m</code> phép so sánh ký tự → O(n·m). Có thuật toán nhanh hơn (KMP) nhưng nằm ngoài phạm vi môn.</p></div></details>
+          </div>
+
+          <!-- HW10.2 -->
+          <div class="exercise exercise--home" id="bt-nha-10-2">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 10.2</span><h3 class="exercise__title" id="hw10-2" data-toc="VN 10.2 · POISON 2">DELETE — POISON ATTACK level 2</h3><span class="exercise__level">Khó</span></div>
+            <div class="exercise__body">
+              <p>Cải tiến chương trình 10.1: thêm hàm <strong>xóa tất cả mã độc</strong> tìm được trong chuỗi và xuất ra chuỗi đã làm sạch. Input như 10.1. <strong>OUTPUT:</strong> chuỗi đã được làm sạch.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">gdfjhhghjhgdgsfjhhag
+1
+hhg</td><td class="mono">gdfjhjhgdgsfjhhag</td></tr>
+                  <tr><td>2</td><td class="mono">(gói tin test 2 của 10.1)
+2
+ctdl
+dsa2023</td><td class="mono">hu872hhs726gfd7w7sgd89a7dsa76s822023j92jcdt2</td></tr>
+                  <tr><td>3</td><td class="mono">(gói tin test 3 của 10.1)
+3
+trojan
+botnet
+rootkit</td><td class="mono">(không đổi — không có mã độc)</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Xóa từng ký tự bằng <code>deleteChar</code> nhiều lần cũng được, nhưng mỗi lần xóa lại dời cả phần sau → chậm. Cách gọn: <strong>hai chỉ số</strong> — <code>i</code> đọc, <code>w</code> ghi. Tại <code>i</code>, nếu khớp một mã độc thì <code>i += độ dài mã độc</code> (bỏ qua), ngược lại chép <code>s[w++] = s[i++]</code>. Cuối cùng <code>s[w] = '\0'</code>.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw10_2_clean.c</span></div>
+<pre data-lang="c" data-src="mang_hw10_2_clean.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 10.2</p>
+            <details><summary>Ghi đè vào chính chuỗi <code>s</code> khi đang đọc nó có an toàn không?</summary><div class="ans"><p>An toàn vì <code>w</code> luôn ≤ <code>i</code>: ta chỉ ghi vào chỗ <strong>đã đọc xong</strong>. Đây là kỹ thuật "hai con trỏ", rất hay dùng để xóa nhiều phần tử khỏi mảng trong một lượt duyệt — O(n) thay vì O(n²).</p></div></details>
+            <details><summary>Xóa xong lại sinh ra mã độc mới (ví dụ xóa "ab" khỏi "aabb" còn "ab") thì sao?</summary><div class="ans"><p>Lời giải duyệt một lượt nên giữ lại "ab" mới sinh. Đề không yêu cầu xóa lặp; nếu muốn sạch hoàn toàn, lặp lại hàm cho tới khi chuỗi không đổi. Test case của slide cho cùng kết quả với cả hai cách.</p></div></details>
+          </div>
+
+          <!-- HW10.3 -->
+          <div class="exercise exercise--home" id="bt-nha-10-3">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 10.3</span><h3 class="exercise__title" id="hw10-3" data-toc="VN 10.3 · POISON 3">INSERT — POISON ATTACK level 3</h3><span class="exercise__level">Khó</span></div>
+            <div class="exercise__body">
+              <p>Xóa mã độc làm gói tin ngắn đi, gây nhiễu giao thức. Thay vào đó, sau <strong>mỗi ký tự</strong> trong mã độc, chèn một ký tự mới <strong>liền kề với nó trong bảng mã ASCII</strong> (ví dụ sau <code>h</code> chèn <code>i</code>, sau <code>2</code> chèn <code>3</code>) để làm biến dạng mã độc. Input như 10.1. <strong>OUTPUT:</strong> chuỗi đã xử lý.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">gdfjhhghjhgdgsfjhhag
+1
+hhg</td><td class="mono">gdfjhihighhjhgdgsfjhhag</td></tr>
+                  <tr><td>2</td><td class="mono">(gói tin test 2 của 10.1)
+2
+ctdl
+dsa2023</td><td class="mono">hdestab23012334u872hdestab23012334hs726cdtudelmcdtudelmgfd7w7sgd89a7dsa76s82cdtudelm2023j92jcdt2</td></tr>
+                  <tr><td>3</td><td class="mono">(gói tin test 3 của 10.1)
+3
+trojan
+botnet
+rootkit</td><td class="mono">(không đổi)</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p><code>hhg</code> → <code>h i h i g h</code> = <code>hihigh</code>; <code>dsa2023</code> → <code>destab23012334</code>. Ký tự liền kề là <code>c + 1</code>. Vì chuỗi dài ra, ghi kết quả sang một mảng mới <code>out</code> (dài gấp đôi) để không phải dời đi dời lại.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">mang_hw10_3_mutate.c</span></div>
+<pre data-lang="c" data-src="mang_hw10_3_mutate.c"></pre></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 10.3</p>
+            <details><summary>Chèn trực tiếp vào chuỗi gốc bằng <code>insertChar</code> được không?</summary><div class="ans"><p>Được, nhưng có hai cái bẫy: (1) mảng gốc phải đủ chỗ cho chuỗi dài gấp đôi; (2) sau khi chèn phải nhảy chỉ số qua phần vừa chèn, nếu không có thể tìm thấy mã độc "mới" trong chính phần vừa biến dạng. Ghi sang mảng <code>out</code> tránh được cả hai.</p></div></details>
+            <details><summary>Ký tự cuối bảng như <code>'z'</code> hay <code>'9'</code> thì chèn gì?</summary><div class="ans"><p>Theo đề, chèn ký tự liền kề trong bảng ASCII: sau <code>'z'</code> là <code>'{'</code>, sau <code>'9'</code> là <code>':'</code>. Không cần quay vòng về <code>'a'</code> hay <code>'0'</code>.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 09 Trắc nghiệm ========== -->
+        <section id="trac-nghiem">
+          <h2 data-toc="Trắc nghiệm"><span class="sec">09</span>Trắc nghiệm tự kiểm tra</h2>
+          <p>Bảy câu, mỗi câu có giải thích ngay sau khi chọn.</p>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">01</span>Cho <code>int marks[5] = {70, 50, 20, 96, 49};</code>. Giá trị của <code>*marks + *(marks + 3)</code> là?</p>
+            <div class="cq__opts"><button class="opt">A. 90</button><button class="opt">B. 120</button><button class="opt">C. 166</button><button class="opt">D. 73</button></div>
+            <p class="cq__ex"><code>*marks</code> = marks[0] = 70; <code>*(marks + 3)</code> = marks[3] = 96. Tổng 166 (đây là câu hỏi trong slide).</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">02</span>Đọc phần tử <code>a[500]</code> của mảng 1000 phần tử tốn bao nhiêu bước?</p>
+            <div class="cq__opts"><button class="opt">A. 500</button><button class="opt">B. 1</button><button class="opt">C. 1000</button><button class="opt">D. 501</button></div>
+            <p class="cq__ex">Read luôn 1 bước: địa chỉ = địa chỉ đầu + 500 × kích thước phần tử.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">03</span>Chèn vào vị trí nào của mảng n phần tử tốn nhiều bước nhất?</p>
+            <div class="cq__opts"><button class="opt">A. Cuối mảng</button><button class="opt">B. Giữa mảng</button><button class="opt">C. Ngay trước phần tử cuối</button><button class="opt">D. Đầu mảng</button></div>
+            <p class="cq__ex">Chèn vào đầu phải dời cả n phần tử, cộng 1 lần gán → n + 1 bước.</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">04</span>Mảng <code>1 3 -8 0 2 1 2 3</code>, xóa phần tử tại chỉ số 4. Mảng còn lại là?</p>
+            <div class="cq__opts"><button class="opt">A. 1 3 -8 0 1 2 3</button><button class="opt">B. 1 3 -8 2 1 2 3</button><button class="opt">C. 1 3 -8 0 2 2 3</button><button class="opt">D. 1 3 -8 0 2 1 2</button></div>
+            <p class="cq__ex">a[4] = 2 bị xóa, các phần tử 1, 2, 3 dời lùi một ô. Đáp án B là xóa nhầm chỉ số 3 (phần tử thứ 4).</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">05</span>Đoạn code chèn nào <strong>sai</strong>?</p>
+            <div class="cq__opts"><button class="opt">A. for (i = n; i &gt; idx; i--) a[i] = a[i-1];</button><button class="opt">B. for (i = n-1; i &gt;= idx; i--) a[i+1] = a[i];</button><button class="opt">C. for (i = idx; i &lt; n; i++) a[i+1] = a[i];</button><button class="opt">D. A và B đều sai</button></div>
+            <p class="cq__ex">C dời từ trái sang nên ghi đè: a[idx] bị chép liên tiếp sang mọi ô phía sau. A và B đều dời từ cuối về — đúng.</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">06</span>Hàm <code>void deleteArray(int a[], int n, int index)</code> (n không phải con trỏ) có lỗi gì?</p>
+            <div class="cq__opts"><button class="opt">A. Không biên dịch được</button><button class="opt">B. main không biết mảng đã ngắn đi, in thừa 1 phần tử</button><button class="opt">C. Mảng gốc không bị thay đổi</button><button class="opt">D. Không có lỗi</button></div>
+            <p class="cq__ex">Mảng thì truyền theo địa chỉ nên vẫn bị dời; nhưng n là bản sao, n-- trong hàm không ảnh hưởng main → in ra phần tử dư ở cuối.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">07</span>Khai báo <code>double d[3][4];</code> có bao nhiêu phần tử, phần tử cuối là?</p>
+            <div class="cq__opts"><button class="opt">A. 7 phần tử, d[3][4]</button><button class="opt">B. 12 phần tử, d[3][4]</button><button class="opt">C. 20 phần tử, d[2][3]</button><button class="opt">D. 12 phần tử, d[2][3]</button></div>
+            <p class="cq__ex">3 hàng × 4 cột = 12 phần tử. Chỉ số hàng 0..2, cột 0..3 → phần tử cuối d[2][3].</p></div>
+
+          <p class="cq-score"><span aria-live="polite">Chưa trả lời câu nào</span></p>
+
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Trắc nghiệm</p>
+            <details><summary>Câu 5: B bắt đầu từ <code>n-1</code> còn A từ <code>n</code>, sao cả hai đều đúng?</summary><div class="ans"><p>Hai cách viết cùng một việc. A dùng <code>a[i] = a[i-1]</code> nên <code>i</code> là ô <em>đích</em> (từ n về idx+1). B dùng <code>a[i+1] = a[i]</code> nên <code>i</code> là ô <em>nguồn</em> (từ n−1 về idx). Chỉ cần dời từ cuối về là đúng.</p></div></details>
+            <details><summary>Đề tự luận về mảng thường hỏi gì?</summary><div class="ans"><p>Các dạng hay gặp: viết hàm search/insert/delete bằng C (bài tại lớp 1–3); vẽ trạng thái mảng sau từng bước dời (luyện bằng ô chạy tay ở mục 04); đếm số bước và giải thích độ phức tạp (mục 05); biến thể trên chuỗi hoặc mảng chuỗi (bài về nhà 4, 5, 8).</p></div></details>
+          </div>
+        </section>

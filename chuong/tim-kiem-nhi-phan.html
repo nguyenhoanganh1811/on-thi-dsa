@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<!-- File được sinh bởi tools/make-chapter.py từ content/tim-kiem-nhi-phan.html — sửa nội dung ở content/, rồi chạy lại script. -->
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chương 02 · Tìm kiếm nhị phân — DSA Ôn thi</title>
+  <meta name="description" content="Mảng có thứ tự, chèn giữ thứ tự, linear search cải tiến và tìm kiếm nhị phân (binary search): giải thích chi tiết, ví dụ thực tế, code C, chạy tay từng bước, bài tập tại lớp, bài về nhà và giải đáp thắc mắc.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Ôn thi">
+  <meta property="og:title" content="Chương 02 · Tìm kiếm nhị phân — DSA Ôn thi">
+  <meta property="og:description" content="Mảng có thứ tự, chèn giữ thứ tự, linear search cải tiến và tìm kiếm nhị phân (binary search): giải thích chi tiết, ví dụ thực tế, code C, chạy tay từng bước, bài tập tại lớp, bài về nhà và giải đáp thắc mắc.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='9' r='3.5'/%3E%3Ccircle cx='9' cy='22' r='3.5'/%3E%3Ccircle cx='23' cy='22' r='3.5'/%3E%3C/g%3E%3Cpath d='M16 9 9 22M16 9l7 13' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/chapter.css">
+</head>
+<body class="">
+  <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html" aria-label="DSA Ôn thi — trang chủ">
+        <svg class="brand__mark" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M13 6.5 6.5 19M13 6.5 19.5 19" stroke="#fff" stroke-width="1.6" fill="none"/>
+          <circle cx="13" cy="6.5" r="3.6" fill="#fff"/><circle cx="6.5" cy="19" r="3.6" fill="#fff"/><circle cx="19.5" cy="19" r="3.6" fill="#fff"/>
+        </svg>
+        <span><span class="brand__name">DSA Ôn thi</span><span class="brand__sub">Cuối kì · 2026</span></span>
+      </a>
+      <div class="site-header__actions">
+        <a class="btn btn--primary" href="#bai-tap-lop">Làm bài tập</a>
+        <button class="icon-btn" id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Mở menu"><span class="menu-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Danh mục và tìm kiếm">
+    <label class="sr-only" for="menu-search">Tìm chương</label>
+    <input class="menu__search" id="menu-search" type="search" placeholder="Tìm chương, thuật toán… (Ctrl K)" autocomplete="off">
+    <p class="menu__label">Các chương</p>
+    <ul class="menu__list">
+      <li data-keywords="array read search insert delete doc chen xoa"><a href="mang.html"><span class="num">01</span>Mảng</a></li>
+      <li data-keywords="binary search ordered array mang co thu tu linear"><a href="tim-kiem-nhi-phan.html"><span class="num">02</span>Tìm kiếm nhị phân</a></li>
+      <li data-keywords="big o do phuc tap complexity dem buoc"><a href="big-o.html"><span class="num">03</span>Big O</a></li>
+      <li data-keywords="bubble sort noi bot sap xep"><a href="bubble-sort.html"><span class="num">04</span>Bubble sort</a></li>
+      <li data-keywords="selection insertion sort sap xep chon chen"><a href="sap-xep.html"><span class="num">05</span>Thuật toán sắp xếp</a></li>
+      <li data-keywords="stack queue ngan xep hang doi lifo fifo push pop"><a href="stack-queue.html"><span class="num">06</span>Stack &amp; Queue</a></li>
+      <li data-keywords="recursion de quy base case call stack"><a href="de-quy.html"><span class="num">07</span>Đệ quy</a></li>
+      <li data-keywords="quick sort partition pivot phan hoach"><a href="quick-sort.html"><span class="num">08</span>Quick sort</a></li>
+      <li data-keywords="linked list node con tro danh sach lien ket"><a href="danh-sach-lien-ket.html"><span class="num">09</span>Danh sách liên kết</a></li>
+      <li data-keywords="binary tree bst cay nhi phan inorder preorder postorder"><a href="cay-nhi-phan.html"><span class="num">10</span>Cây nhị phân</a></li>
+      <li data-keywords="de thi thu exam bam gio"><a href="../de-thi-thu.html"><span class="num">✎</span>Đề thi thử</a></li>
+      <li data-keywords="cheatsheet tom tat in"><a href="../cheatsheet.html"><span class="num">≡</span>Cheatsheet</a></li>
+    </ul>
+    <p class="menu__empty">Không tìm thấy chương phù hợp.</p>
+    <p class="menu__label">Trong chương này</p>
+    <ul class="menu__list">
+      <li><a href="#binary-search"><span class="num">→</span>Thuật toán tìm kiếm nhị phân</a></li>
+      <li><a href="#bai-tap-lop"><span class="num">→</span>Bài tập tại lớp</a></li>
+      <li><a href="#bai-ve-nha"><span class="num">→</span>Bài tập về nhà</a></li>
+      <li><a href="#trac-nghiem"><span class="num">→</span>Trắc nghiệm</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero ch-hero" aria-labelledby="ch-title">
+      <canvas class="hero__canvas hero__canvas--back" aria-hidden="true"></canvas>
+      <canvas class="hero__canvas hero__canvas--front" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <ol class="crumbs" aria-label="Đường dẫn">
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li><a href="../index.html#chuong">Các chương</a></li>
+          <li aria-current="page">Chương 02</li>
+        </ol>
+        <h1 class="ch-title" id="ch-title">Tìm kiếm <em>nhị phân</em></h1>
+        <div class="ch-meta">
+          <span>Chương 02 · Tuần 02</span>
+          <span>Đọc khoảng 40 phút</span>
+          <span>4 bài tại lớp · 3 bài về nhà</span>
+          <span>Code C đã chạy đúng test case</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="lesson" id="noi-dung">
+      <nav class="lesson__nav" aria-label="Các chương">
+        <div class="sticky">
+          <p class="side-label">Các chương</p>
+          <ol>
+            <li><a href="mang.html" data-slug="mang"><span class="num" data-num="01">01</span>Mảng</a></li>
+            <li><a href="tim-kiem-nhi-phan.html" data-slug="tim-kiem-nhi-phan" aria-current="page"><span class="num" data-num="02">02</span>Tìm kiếm nhị phân</a></li>
+            <li><a href="big-o.html" data-slug="big-o"><span class="num" data-num="03">03</span>Big O</a></li>
+            <li><a href="bubble-sort.html" data-slug="bubble-sort"><span class="num" data-num="04">04</span>Bubble sort</a></li>
+            <li><a href="sap-xep.html" data-slug="sap-xep"><span class="num" data-num="05">05</span>Thuật toán sắp xếp</a></li>
+            <li><a href="stack-queue.html" data-slug="stack-queue"><span class="num" data-num="06">06</span>Stack &amp; Queue</a></li>
+            <li><a href="de-quy.html" data-slug="de-quy"><span class="num" data-num="07">07</span>Đệ quy</a></li>
+            <li><a href="quick-sort.html" data-slug="quick-sort"><span class="num" data-num="08">08</span>Quick sort</a></li>
+            <li><a href="danh-sach-lien-ket.html" data-slug="danh-sach-lien-ket"><span class="num" data-num="09">09</span>Danh sách liên kết</a></li>
+            <li><a href="cay-nhi-phan.html" data-slug="cay-nhi-phan"><span class="num" data-num="10">10</span>Cây nhị phân</a></li>
+          </ol>
+        </div>
+      </nav>
+
+      <article class="article">
+        <details class="toc-mobile"><summary>Mục lục trang</summary><ol></ol></details>
+
+        <!-- ========== 01 Tóm tắt ========== -->
+        <section id="tom-tat">
+          <h2 data-toc="Tóm tắt 30 giây"><span class="sec">01</span>Tóm tắt 30 giây</h2>
+          <div class="tldr">
+            <ol>
+              <li><span><strong>Mảng có thứ tự</strong> là mảng luôn thỏa <code>array[i-1] &lt;= array[i]</code>. Đọc vẫn O(1), nhưng <strong>chèn</strong> phải tìm đúng chỗ rồi dời phần tử → O(n).</span></li>
+              <li><span><strong>Linear search cải tiến</strong>: duyệt từ đầu, gặp phần tử <em>lớn hơn</em> value là dừng ngay — vì phía sau chỉ toàn số lớn hơn.</span></li>
+              <li><span><strong>Binary search</strong>: so sánh với phần tử giữa (<code>midPoint</code>), mỗi lần bỏ đi một nửa. Tối đa khoảng <code>log₂n + 1</code> lượt → <strong>O(log n)</strong>.</span></li>
+              <li><span>Điều kiện bắt buộc: <strong>mảng phải được sắp xếp</strong>. Vòng lặp chạy khi <code>lowerBound &lt;= upperBound</code> (có dấu bằng).</span></li>
+              <li><span>1.000.000 phần tử: linear search tốn tới 1.000.000 lượt, binary search <strong>chỉ 20 lượt</strong>. Mảng gấp đôi → binary search chỉ thêm 1 lượt.</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 02 Mảng có thứ tự ========== -->
+        <section id="mang-co-thu-tu">
+          <h2 data-toc="Mảng có thứ tự"><span class="sec">02</span>Mảng có thứ tự (Ordered Array)</h2>
+          <p class="lead">Mảng có thứ tự là mảng mà các phần tử được sắp xếp theo một thứ tự nhất định, sao cho với mọi chỉ số <code>i</code> (0 &lt; i &lt; n) thì <code>array[i-1] &lt;= array[i] &lt;= array[i+1]</code> luôn đúng.</p>
+
+          <div class="arr" aria-label="Ví dụ mảng có thứ tự: -1, 3, 12, 27, 36, 100">
+            <div class="arr__c"><span class="arr__i">0</span><span class="arr__v">-1</span></div>
+            <div class="arr__c"><span class="arr__i">1</span><span class="arr__v">3</span></div>
+            <div class="arr__c"><span class="arr__i">2</span><span class="arr__v">12</span></div>
+            <div class="arr__c"><span class="arr__i">3</span><span class="arr__v">27</span></div>
+            <div class="arr__c"><span class="arr__i">4</span><span class="arr__v">36</span></div>
+            <div class="arr__c"><span class="arr__i">5</span><span class="arr__v">100</span></div>
+          </div>
+
+          <p>So với mảng thường, mảng có thứ tự <strong>chèn chậm hơn</strong> (phải giữ đúng thứ tự) nhưng đổi lại <strong>tìm kiếm nhanh hơn rất nhiều</strong>. Đây là một sự đánh đổi bạn sẽ gặp lại suốt môn học: tốn công lúc ghi để tiết kiệm lúc đọc.</p>
+
+          <h4>Ví dụ thực tế về dữ liệu có thứ tự</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">📖</span><h4>Từ điển giấy</h4><p>Các từ xếp theo bảng chữ cái. Nhờ vậy bạn không bao giờ đọc từ trang 1 — bạn lật đến khoảng giữa rồi quyết định đi tới hay lui.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🏆</span><h4>Bảng xếp hạng game</h4><p>Mỗi khi có điểm mới, game phải <em>chèn</em> điểm đó vào đúng vị trí để bảng vẫn giảm dần — đúng thao tác INSERT của mảng có thứ tự.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗂️</span><h4>Danh sách phòng thi</h4><p>Danh sách dán trước phòng thi xếp theo MSSV hoặc tên. Bạn dò rất nhanh vì biết tên mình phải nằm sau "Nguyễn A" và trước "Nguyễn C".</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📅</span><h4>Lịch hẹn, lịch sử giao dịch</h4><p>Ứng dụng ngân hàng lưu giao dịch theo thời gian. Muốn xem giao dịch ngày 15/11, hệ thống tìm theo ngày trên dữ liệu đã có thứ tự.</p></div>
+          </div>
+
+          <h3 id="chen">Chèn vào mảng có thứ tự (INSERT)</h3>
+          <p>Thuật toán theo slide:</p>
+          <ol>
+            <li><strong>Bước 1:</strong> Xét từ <code>i = 0</code> đến <code>n − 1</code>: nếu <code>array[i] &lt; value</code> thì <code>i++</code>.</li>
+            <li><strong>Bước 2:</strong> Nếu <code>array[i] &gt;= value</code> thì chèn value tại vị trí <code>i</code>. Nếu đã duyệt hết mảng mà vẫn thỏa bước 1 thì chèn value vào cuối mảng.</li>
+          </ol>
+          <p>"Chèn tại vị trí <code>i</code>" nghĩa là phải <strong>dời các phần tử từ <code>i</code> đến cuối sang phải một ô</strong> để lấy chỗ trống, rồi mới gán <code>array[i] = value</code> và tăng <code>n</code>. Hãy bấm từng bước để thấy:</p>
+
+          <div class="stepper" data-stepper="insert" data-array="-1,3,12,27,36,100" data-value="30" data-title="Chạy tay: chèn value vào mảng có thứ tự"></div>
+
+          <div class="callout callout--warn"><span class="callout__label">Bẫy hay gặp</span><p>Phải dời <strong>từ cuối về</strong> (<code>j = n</code> giảm dần đến <code>i + 1</code>). Nếu dời từ <code>i</code> đi lên, bạn sẽ ghi đè lên phần tử chưa kịp dời và cả mảng phía sau biến thành một giá trị lặp lại.</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Chèn 4 vào mảng [-1, 3, 12, 27, 36, 100]</h4><span class="exercise__level">2 phút</span></div>
+            <div class="exercise__body">
+              <p>(a) Bước 1 dừng ở <code>i</code> bằng bao nhiêu? (b) Phải dời bao nhiêu phần tử? (c) Mảng sau khi chèn?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) <code>-1 &lt; 4</code>, <code>3 &lt; 4</code>, đến <code>12 &gt;= 4</code> → dừng ở <code>i = 2</code>.</p>
+                <p>(b) Dời 4 phần tử: 100, 36, 27, 12 (theo thứ tự đó).</p>
+                <p>(c) <code>-1 3 4 12 27 36 100</code> — khớp test case 1 của bài tập tại lớp 1.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Nếu value bằng một phần tử đã có (ví dụ chèn 3 vào [1, 2, 3, 3, 4]) thì đặt trước hay sau?</summary><div class="ans"><p>Theo slide, ta dừng khi <code>array[i] &gt;= value</code>, nên value được đặt <strong>trước</strong> phần tử đầu tiên bằng nó. Đặt trước hay sau thì mảng vẫn có thứ tự và output in ra giống hệt nhau (vì các số 3 không phân biệt được), nên cả hai cách đều đúng. Test case 2 của bài 1 (chèn 3 vào <code>1 2 3 3 4 9 15 22</code>) cho ra <code>1 2 3 3 3 4 9 15 22</code>.</p></div></details>
+            <details><summary>Mảng khai báo <code>int array[100]</code> mà đã có đủ 100 phần tử thì sao?</summary><div class="ans"><p>Không còn ô trống để dời, ghi vào <code>array[100]</code> là <strong>ghi ra ngoài mảng</strong> — chương trình có thể chạy sai hoặc bị crash mà không báo lỗi. Luôn kiểm tra <code>if (n &gt;= SIZE)</code> trước khi chèn, như hàm mẫu ở bài tập tại lớp 1.</p></div></details>
+            <details><summary>Vì sao chèn vào mảng có thứ tự lại chậm hơn chèn vào mảng thường?</summary><div class="ans"><p>Mảng thường có thể chèn ngay vào cuối (1 bước). Mảng có thứ tự thì value phải nằm đúng chỗ: tốn bước để <strong>tìm vị trí</strong> và tốn bước để <strong>dời phần tử</strong>. Cộng lại luôn khoảng <code>n + 1</code> bước dù value nằm ở đâu: nếu value nhỏ thì tìm nhanh nhưng dời nhiều, nếu value lớn thì tìm lâu nhưng dời ít. Vì vậy chèn là <strong>O(n)</strong>.</p></div></details>
+          </div>
+
+          <h3 id="linear-cai-tien">Linear search cải tiến</h3>
+          <p>Trên mảng thường, muốn biết value có trong mảng không thì phải xét <em>hết</em> mảng. Trên mảng có thứ tự, ta có thể <strong>dừng sớm</strong>:</p>
+          <ol>
+            <li><strong>Bước 1:</strong> Xét từ <code>i = 0</code>: nếu <code>array[i] &lt; value</code> thì <code>i++</code>.</li>
+            <li><strong>Bước 2:</strong> Nếu <code>array[i] == value</code> thì trả <code>i</code> về hàm. Nếu <code>array[i] &gt; value</code> thì trả <code>−1</code> về hàm.</li>
+          </ol>
+          <p>Ví dụ tìm 5 trong <code>[-1, 3, 12, 27, 36, 100]</code>: so với -1, 3, đến 12 thì 12 &gt; 5 → kết luận "không có" sau <strong>3 lượt</strong> thay vì 6.</p>
+
+          <div class="stepper" data-stepper="linear" data-array="-1,3,12,27,36,100" data-value="5" data-title="Chạy tay: linear search cải tiến"></div>
+
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">📚</span><h4>Kệ sách thư viện</h4><p>Sách xếp theo mã số. Đang tìm mã 520 mà đã đi tới kệ 600 thì quay về ngay — chắc chắn không có ở phía sau.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🧾</span><h4>Dò hóa đơn theo ngày</h4><p>Lật sổ chi tiêu từ đầu tháng tìm khoản chi ngày 12. Lật tới ngày 13 mà chưa thấy thì dừng: hôm đó không chi gì.</p></div>
+          </div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Đếm số lượt so sánh</h4><span class="exercise__level">2 phút</span></div>
+            <div class="exercise__body">
+              <p>Mảng <code>-17 -16 -10 3 9 10 126 130 290</code>. Linear search cải tiến cần bao nhiêu lượt so sánh <code>array[i]</code> với value khi tìm (a) <code>10</code>, (b) <code>11</code>, (c) <code>291</code>?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) <strong>6 lượt</strong> — so với -17, -16, -10, 3, 9, 10 → tìm thấy tại chỉ số 5.</p>
+                <p>(b) <strong>7 lượt</strong> — đến 126 &gt; 11 thì dừng, trả về −1 (khớp <code>stepLinear = 7</code> trong bài tại lớp 4).</p>
+                <p>(c) <strong>9 lượt</strong> — 291 lớn hơn mọi phần tử nên phải duyệt hết mảng. Đây là trường hợp xấu nhất, nên linear search cải tiến vẫn là <strong>O(n)</strong>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Cải tiến rồi mà vẫn O(n), vậy cải tiến để làm gì?</summary><div class="ans"><p>Big O chỉ nói về <strong>trường hợp xấu nhất</strong>. Cải tiến này giúp trường hợp "không tìm thấy" kết thúc sớm trong đa số trường hợp (ví dụ tìm 5 chỉ tốn 3 lượt thay vì 6). Nhưng nếu value lớn hơn mọi phần tử thì vẫn phải duyệt hết → vẫn O(n). Muốn nhanh hơn hẳn thì cần binary search.</p></div></details>
+            <details><summary>Mảng có phần tử trùng thì hàm trả về chỉ số nào?</summary><div class="ans"><p>Chỉ số <strong>đầu tiên</strong>, vì duyệt từ trái sang và gặp là trả về ngay. Tìm 3 trong <code>1 2 3 3 4 9 15 22</code> cho kết quả <code>2</code> — đúng output test case 2 của bài tại lớp 2.</p></div></details>
+            <details><summary>Dùng <code>break</code> hay <code>return -1</code> khi gặp <code>array[i] &gt; value</code>?</summary><div class="ans"><p>Cả hai đều đúng. <code>return -1</code> ngay tại đó ngắn gọn hơn; <code>break</code> rồi <code>return -1</code> ở cuối hàm thì hàm chỉ có một chỗ trả về "không tìm thấy", dễ đọc hơn khi hàm dài. Hãy chọn một kiểu và dùng nhất quán.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 03 Binary search ========== -->
+        <section id="binary-search">
+          <h2 data-toc="Thuật toán tìm kiếm nhị phân"><span class="sec">03</span>Thuật toán tìm kiếm nhị phân (Binary Search)</h2>
+
+          <h3 id="y-tuong">Ý tưởng: trò chơi đoán số</h3>
+          <p class="lead">Bạn nghĩ một số từ 1 đến 100, mình đoán, bạn chỉ trả lời "lớn hơn" hoặc "nhỏ hơn". Cách đoán thông minh nhất là luôn đoán <strong>số ở giữa</strong>: 50 → 25 → 37 → … Mỗi câu trả lời loại bỏ một nửa số khả năng, nên <strong>tối đa 7 lần</strong> là đoán trúng.</p>
+          <p>Binary search chính là trò chơi đó trên mảng có thứ tự. Thuật toán theo slide — hàm <code>binarySearch(array, n, value)</code>:</p>
+          <ol>
+            <li><strong>Bước 1:</strong> Gán chỉ số trung vị của mảng cho biến <code>midPoint</code>.</li>
+            <li><strong>Bước 2:</strong> Nếu <code>array[midPoint] == value</code> thì <code>return midPoint</code>.</li>
+            <li><strong>Bước 3:</strong>
+              <ul>
+                <li>Nếu <code>array[midPoint] &gt; value</code>: value chỉ có thể nằm ở <strong>nửa trái</strong> → bỏ toàn bộ nửa phải (<code>upperBound = midPoint − 1</code>).</li>
+                <li>Nếu <code>array[midPoint] &lt; value</code>: value chỉ có thể nằm ở <strong>nửa phải</strong> → bỏ toàn bộ nửa trái (<code>lowerBound = midPoint + 1</code>).</li>
+                <li>Nếu phần còn lại không còn phần tử nào thì value không có trong mảng → <code>return −1</code>. Ngược lại, tính lại <code>midPoint</code> của phần còn lại và quay về Bước 2.</li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="callout callout--info"><span class="callout__label">Về cách diễn đạt trong slide</span><p>Slide viết "nếu <code>array[midPoint] &lt; value</code> thì không xét các phần tử bên phải". Theo đúng ý thuật toán thì phải là ngược lại: khi phần tử giữa <strong>nhỏ hơn</strong> value thì value nằm bên <strong>phải</strong>, ta bỏ nửa <strong>trái</strong>. Pseudocode và ví dụ chạy tay trong slide đều làm đúng như vậy. Khi đi thi, hãy viết theo pseudocode.</p></div>
+
+          <h4>Ví dụ thực tế dùng đúng ý tưởng "chia đôi"</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🐞</span><h4>Tìm commit gây lỗi (git bisect)</h4><p>Phần mềm chạy tốt ở phiên bản 1, lỗi ở phiên bản 1000. Thử bản 500: lỗi → lỗi nằm trong 1–500. Chỉ cần khoảng 10 lần thử thay vì 1000.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗃️</span><h4>Chỉ mục (index) trong cơ sở dữ liệu</h4><p>Khi tra MSSV trong bảng hàng triệu sinh viên, cơ sở dữ liệu dùng chỉ mục đã sắp xếp (cây B-tree) và chia nhỏ phạm vi tìm như binary search, thay vì đọc từng dòng.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🎯</span><h4>Tra điểm chuẩn, xếp hạng</h4><p>Có danh sách điểm đã sắp xếp của 1 triệu thí sinh, tìm thứ hạng của 26,5 điểm chỉ cần khoảng 20 lần so sánh.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🌡️</span><h4>Chỉnh nhiệt độ, dò thông số</h4><p>Nấu chè thử 50 phút thấy chưa chín, 100 phút thấy quá nhừ → thử 75 phút. Kỹ sư dò thông số máy theo cách này để ít lần thử nhất.</p></div>
+          </div>
+
+          <h3 id="vi-du-slide">Ví dụ trong slide: tìm số 3 trong mảng 1..9</h3>
+          <p>Mảng <code>1 2 3 4 5 6 7 8 9</code>, <code>n = 9</code>, <code>value = 3</code>, <code>midPoint = (upperBound + lowerBound) / 2</code> (chia nguyên).</p>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lượt</th><th>lowerBound</th><th>upperBound</th><th>midPoint</th><th>array[midPoint]</th><th>So sánh với 3</th><th>Hành động</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td class="mono">0</td><td class="mono">8</td><td class="mono">4</td><td class="mono">5</td><td>5 &gt; 3</td><td>Bỏ nửa phải → <code>upperBound = 3</code></td></tr>
+                <tr><td>2</td><td class="mono">0</td><td class="mono">3</td><td class="mono">1</td><td class="mono">2</td><td>2 &lt; 3</td><td>Bỏ nửa trái → <code>lowerBound = 2</code></td></tr>
+                <tr><td>3</td><td class="mono">2</td><td class="mono">3</td><td class="mono">2</td><td class="mono">3</td><td class="hit">3 == 3</td><td class="hit">return 2 — số 3 nằm ở chỉ số 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Tự chạy lại ví dụ trên, hoặc đổi <code>value</code> và đổi luôn mảng để luyện:</p>
+          <div class="stepper" data-stepper="binary" data-array="1,2,3,4,5,6,7,8,9" data-value="3" data-editable="1" data-title="Chạy tay: binary search (tên biến theo slide)"></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Trace bằng tay trước khi bấm</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Trên mảng <code>-17 -16 -10 3 9 10 126 130 290</code>, lập bảng lowerBound / upperBound / midPoint khi tìm (a) <code>130</code> và (b) <code>11</code>. Viết ra giấy trước, rồi nhập vào ô chạy tay ở trên để kiểm tra.</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p><strong>(a) value = 130:</strong> (0, 8, mid 4 → 9 &lt; 130 → lower = 5) → (5, 8, mid 6 → 126 &lt; 130 → lower = 7) → (7, 8, mid 7 → 130 == 130) → <strong>return 7</strong>, 3 lượt.</p>
+                <p><strong>(b) value = 11:</strong> (0, 8, mid 4 → 9 &lt; 11 → lower = 5) → (5, 8, mid 6 → 126 &gt; 11 → upper = 5) → (5, 5, mid 5 → 10 &lt; 11 → lower = 6) → lower 6 &gt; upper 5 → <strong>return −1</strong>, 3 lượt.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Khi đoạn đang xét có số phần tử chẵn thì <code>midPoint</code> là phần tử nào?</summary><div class="ans"><p>Phép chia số nguyên trong C <strong>bỏ phần lẻ</strong>, nên midPoint lệch về bên trái. Ví dụ <code>lowerBound = 0</code>, <code>upperBound = 3</code> → <code>midPoint = 3 / 2 = 1</code>, không phải 2. Khi trace tay trong bài thi, nhớ làm tròn xuống như máy.</p></div></details>
+            <details><summary>Tại sao trường hợp không tìm thấy lại kết thúc với lowerBound &gt; upperBound?</summary><div class="ans"><p>Mỗi lượt, một trong hai biên dịch qua <code>midPoint</code>, nên đoạn <code>[lowerBound, upperBound]</code> luôn hẹp lại. Khi đoạn chỉ còn 1 phần tử mà vẫn khác value, biên này sẽ vượt qua biên kia: đoạn rỗng, nghĩa là không còn chỗ nào để value có thể nằm.</p></div></details>
+            <details><summary>Mảng sắp xếp <strong>giảm dần</strong> thì có dùng binary search được không?</summary><div class="ans"><p>Được, chỉ cần <strong>đảo hướng</strong>: nếu <code>array[midPoint] &gt; value</code> thì value nằm bên <em>phải</em> (vì càng về sau càng nhỏ), nên <code>lowerBound = midPoint + 1</code>, và ngược lại. Còn mảng <em>không</em> sắp xếp thì không dùng được — kết quả sẽ sai vì giả thiết "bỏ một nửa" không còn đúng.</p></div></details>
+          </div>
+
+          <h3 id="pseudocode">Pseudocode (theo slide)</h3>
+          <div class="codeblock codeblock--pseudo">
+            <div class="codeblock__bar"><span class="codeblock__name">pseudocode</span></div>
+<pre data-lang="pseudo"><code>def binary_search(array, value)
+  lower_bound = 0
+  upper_bound = array.length - 1
+
+  while lower_bound &lt;= upper_bound do
+    midpoint = (upper_bound + lower_bound) / 2
+    value_at_midpoint = array[midpoint]
+
+    if value &lt; value_at_midpoint
+      upper_bound = midpoint - 1
+    elsif value &gt; value_at_midpoint
+      lower_bound = midpoint + 1
+    elsif value == value_at_midpoint
+      return midpoint
+    end
+  end
+
+  return nil
+end</code></pre>
+          </div>
+
+          <h3 id="code-c">Code C (vòng lặp)</h3>
+          <p>Hàm dưới đây dùng đúng tên biến của slide. Chương trình đầy đủ (có nhập/xuất, chạy đúng mọi test case) nằm ở <a href="#bt-lop-3">bài tập tại lớp 3</a>.</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">binarySearch()</span></div>
+<pre data-lang="c" data-hl="8,10"><code>/* Tìm value trong mảng tăng dần array[0..n-1].
+   Trả về chỉ số tìm thấy, hoặc -1 nếu không có. */
+int binarySearch(int array[], int n, int value) {
+    int lowerBound = 0;
+    int upperBound = n - 1;
+
+    while (lowerBound &lt;= upperBound) {               // còn ít nhất 1 phần tử để xét
+        int midPoint = lowerBound + (upperBound - lowerBound) / 2;
+
+        if (array[midPoint] == value) return midPoint; // Bước 2: tìm thấy
+        if (value &lt; array[midPoint])
+            upperBound = midPoint - 1;                 // bỏ nửa phải
+        else
+            lowerBound = midPoint + 1;                 // bỏ nửa trái
+    }
+    return -1;                                         // đoạn rỗng: không có value
+}</code></pre>
+          </div>
+          <div class="callout callout--tip"><span class="callout__label">Mẹo thi</span><p><code>lowerBound + (upperBound − lowerBound) / 2</code> cho kết quả <strong>giống hệt</strong> <code>(upperBound + lowerBound) / 2</code> trong slide khi chỉ số không âm, nhưng không bị tràn số khi mảng cực lớn. Trong bài thi, viết cách nào cũng được — nếu viết cách trên, thêm một dòng chú thích để người chấm hiểu.</p></div>
+
+          <h3 id="de-quy-bs">Phiên bản đệ quy</h3>
+          <p>Binary search cũng có thể viết bằng đệ quy (bạn sẽ học kỹ ở chương 07): mỗi lời gọi xử lý một đoạn <code>[lowerBound, upperBound]</code>, điều kiện dừng là đoạn rỗng hoặc tìm thấy.</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">binary_search_recursive.c</span></div>
+<pre data-lang="c" data-check="binary_search_recursive.c"><code>#include &lt;stdio.h&gt;
+
+/* Binary search đệ quy trên đoạn array[lowerBound..upperBound] */
+int binarySearchRec(int array[], int lowerBound, int upperBound, int value) {
+    if (lowerBound &gt; upperBound) return -1;            // điều kiện dừng: đoạn rỗng
+
+    int midPoint = lowerBound + (upperBound - lowerBound) / 2;
+    if (array[midPoint] == value) return midPoint;     // điều kiện dừng: tìm thấy
+
+    if (value &lt; array[midPoint])
+        return binarySearchRec(array, lowerBound, midPoint - 1, value);   // tìm nửa trái
+    return binarySearchRec(array, midPoint + 1, upperBound, value);       // tìm nửa phải
+}
+
+int main() {
+    int array[] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    int n = 9;
+
+    printf("Vi tri cua 3: %d\n", binarySearchRec(array, 0, n - 1, 3));
+    printf("Vi tri cua 10: %d\n", binarySearchRec(array, 0, n - 1, 10));
+    return 0;
+}</code></pre>
+          </div>
+          <div class="output">Vi tri cua 3: 2
+Vi tri cua 10: -1</div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Nên viết bằng vòng lặp hay đệ quy khi đi thi?</summary><div class="ans"><p>Nếu đề không yêu cầu, hãy viết <strong>vòng lặp</strong>: ngắn, khó sai, không tốn bộ nhớ cho call stack. Đệ quy tốn thêm O(log n) bộ nhớ cho các lời gọi — rất nhỏ, nhưng dễ quên điều kiện dừng. Đề ghi "viết hàm đệ quy" thì mới dùng bản đệ quy.</p></div></details>
+            <details><summary>Vì sao in ra "Vi tri" không dấu?</summary><div class="ans"><p>Console Windows mặc định không hiển thị đúng tiếng Việt từ chương trình C (chữ bị lỗi kiểu <code>V?? tr??</code>). Trong code mẫu, mình in không dấu cho chắc. Muốn in có dấu trên Visual Studio: lưu file dạng <em>UTF-8 with BOM</em> và gọi <code>SetConsoleOutputCP(65001);</code> (cần <code>#include &lt;windows.h&gt;</code>) ở đầu <code>main</code>.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 04 So sánh ========== -->
+        <section id="so-sanh">
+          <h2 data-toc="So sánh &amp; đếm số bước"><span class="sec">04</span>So sánh linear search và binary search</h2>
+          <div class="compare">
+            <div>
+              <h4>Linear search</h4>
+              <ul>
+                <li>Dùng được cho <strong>mọi mảng</strong>.</li>
+                <li>Tìm giá trị có trong mảng: <strong>nhiều</strong> bước.</li>
+                <li>Tìm giá trị không có: <strong>rất nhiều</strong> bước (bản cải tiến đỡ hơn khi mảng có thứ tự).</li>
+                <li>Độ phức tạp: <span class="o o--n">O(n)</span></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Binary search</h4>
+              <ul>
+                <li>Chỉ dùng cho <strong>mảng có thứ tự</strong>.</li>
+                <li>Tìm giá trị có trong mảng: <strong>rất ít</strong> bước.</li>
+                <li>Tìm giá trị không có: <strong>rất ít</strong> bước.</li>
+                <li>Độ phức tạp: <span class="o o--log">O(log n)</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 id="dem-buoc">Số lượt so sánh trong trường hợp xấu nhất</h3>
+          <p>Binary search cần tối đa <code>⌊log₂n⌋ + 1</code> lượt. Mỗi khi <strong>n tăng gấp đôi</strong>, chỉ thêm <strong>1 lượt</strong>. Nhập n bất kỳ để so sánh:</p>
+          <div class="calc">
+            <div class="calc__row">
+              <label for="calc-n">Số phần tử n =</label>
+              <input class="field" id="calc-n" type="text" inputmode="numeric" value="1000000">
+              <button class="btn btn--secondary" type="button" data-n="100" style="height:36px">100</button>
+              <button class="btn btn--secondary" type="button" data-n="1000000" style="height:36px">1 triệu</button>
+              <button class="btn btn--secondary" type="button" data-n="1000000000" style="height:36px">1 tỉ</button>
+            </div>
+            <div class="calc__bars">
+              <div class="calc__bar"><span>Linear search</span><span class="calc__track"><span class="calc__fill" data-bar="lin" style="background:var(--viz-swap)"></span></span><span class="calc__num" data-out="lin"></span></div>
+              <div class="calc__bar"><span>Binary search</span><span class="calc__track"><span class="calc__fill" data-bar="bin" style="background:var(--accent)"></span></span><span class="calc__num" data-out="bin"></span></div>
+            </div>
+            <p style="margin:0;font-size:.875rem;color:var(--text-muted)" data-out="ratio" aria-live="polite"></p>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>n</th><th>Linear search (xấu nhất)</th><th>Binary search (xấu nhất)</th><th>Ví dụ thực tế cỡ này</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">10</td><td class="mono">10</td><td class="mono">4</td><td>Danh sách một tổ</td></tr>
+                <tr><td class="mono">100</td><td class="mono">100</td><td class="mono">7</td><td>Đoán số 1–100</td></tr>
+                <tr><td class="mono">1.000</td><td class="mono">1.000</td><td class="mono">10</td><td>Sinh viên một khoa</td></tr>
+                <tr><td class="mono">1.000.000</td><td class="mono">1.000.000</td><td class="mono">20</td><td>Thí sinh thi tốt nghiệp THPT</td></tr>
+                <tr><td class="mono">1.000.000.000</td><td class="mono">1.000.000.000</td><td class="mono">30</td><td>Tài khoản một mạng xã hội lớn</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout--exam"><span class="callout__label">Hay ra thi</span><p>"Mảng có 1024 phần tử, binary search cần tối đa bao nhiêu lượt so sánh?" → <code>⌊log₂1024⌋ + 1 = 10 + 1 = 11</code>. "Gấp đôi mảng thì thêm mấy lượt?" → <strong>1 lượt</strong>.</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Ước lượng số lượt</h4><span class="exercise__level">2 phút</span></div>
+            <div class="exercise__body">
+              <p>(a) Mảng 64 phần tử: binary search tối đa mấy lượt? (b) 65 phần tử? (c) Muốn tìm trong tối đa 5 lượt thì mảng có tối đa bao nhiêu phần tử?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>(a) <code>log₂64 = 6</code> → <strong>7 lượt</strong>. (b) <code>⌊log₂65⌋ = 6</code> → vẫn <strong>7 lượt</strong>. (c) 5 lượt xử lý được tối đa <code>2⁵ − 1 = 31</code> phần tử (với 32 phần tử thì <code>⌊log₂32⌋ + 1 = 6</code>).</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>log₂n là gì, tính nhanh thế nào khi không có máy tính?</summary><div class="ans"><p><code>log₂n</code> trả lời câu hỏi "phải chia đôi n bao nhiêu lần thì còn 1?". Nhớ mốc: 2¹⁰ = 1024 ≈ nghìn, 2²⁰ ≈ triệu, 2³⁰ ≈ tỉ. Vậy log₂(1 triệu) ≈ 20. Với số lẻ, tìm lũy thừa của 2 gần nhất <em>không vượt quá</em> n.</p></div></details>
+            <details><summary>Binary search nhanh vậy, sao không luôn dùng nó?</summary><div class="ans"><p>Vì nó đòi hỏi mảng <strong>đã sắp xếp</strong>, và giữ mảng luôn có thứ tự thì tốn công (chèn O(n), sắp xếp từ đầu còn tốn hơn — chương 04, 05, 08). Nếu chỉ tìm một lần trên mảng lộn xộn thì linear search O(n) lại rẻ hơn "sắp xếp rồi mới binary search". Dữ liệu được tìm <em>nhiều lần</em> thì mới đáng sắp xếp.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 05 Bẫy ========== -->
+        <section id="bay">
+          <h2 data-toc="Bẫy hay gặp khi thi"><span class="sec">05</span>Bẫy hay gặp khi thi</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lỗi</th><th>Hậu quả</th><th>Cách đúng</th></tr></thead>
+              <tbody>
+                <tr><td><code>while (lowerBound &lt; upperBound)</code></td><td class="miss">Bỏ sót khi đoạn còn đúng 1 phần tử — tìm 9 trong [1..9] trả về −1</td><td><code>&lt;=</code></td></tr>
+                <tr><td><code>lowerBound = midPoint</code> (quên +1)</td><td class="miss">Vòng lặp vô hạn khi lowerBound + 1 == upperBound</td><td><code>midPoint + 1</code> / <code>midPoint − 1</code></td></tr>
+                <tr><td><code>upperBound = n</code></td><td class="miss">Truy cập <code>array[n]</code> ngoài mảng</td><td><code>upperBound = n − 1</code></td></tr>
+                <tr><td>Binary search trên mảng chưa sắp xếp</td><td class="miss">Kết quả sai, không báo lỗi</td><td>Kiểm tra / sắp xếp trước</td></tr>
+                <tr><td>Chèn: dời phần tử từ <code>i</code> đi lên</td><td class="miss">Ghi đè, mảng sau vị trí chèn bị lặp một giá trị</td><td>Dời từ <code>n</code> giảm về <code>i + 1</code></td></tr>
+                <tr><td>Chèn xong quên <code>n++</code> (hoặc truyền <code>n</code> không qua con trỏ)</td><td class="miss">In ra thiếu phần tử cuối</td><td>Tham số <code>int *n</code>, gọi <code>(*n)++</code></td></tr>
+                <tr><td><code>scanf("%c", &amp;c)</code> ngay sau <code>scanf("%s")</code></td><td class="miss">Đọc nhầm ký tự xuống dòng <code>'\n'</code></td><td><code>scanf(" %c", &amp;c)</code> (có dấu cách)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 06 Bài tập tại lớp ========== -->
+        <section id="bai-tap-lop">
+          <h2 data-toc="Bài tập tại lớp"><span class="sec">06</span>Bài tập tại lớp</h2>
+          <p>Đề và test case giữ nguyên theo slide. Mọi lời giải đã được biên dịch bằng Visual Studio (MSVC, <code>/W4</code>, không cảnh báo) và chạy đúng toàn bộ test case bên dưới.</p>
+          <div class="callout callout--info"><span class="callout__label">Dòng đầu tiên trong mọi lời giải</span><p><code>#define _CRT_SECURE_NO_WARNINGS</code> giúp Visual Studio không báo lỗi C4996 khi dùng <code>scanf</code>. Với gcc / Dev-C++ / Code::Blocks dòng này vô hại.</p></div>
+
+          <!-- Bài 1 -->
+          <div class="exercise" id="bt-lop-1">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 1</span><h3 class="exercise__title" id="bt1" data-toc="Bài 1 · INSERT">INSERT — chèn vào mảng có thứ tự</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cho một mảng thứ tự kiểu nguyên nhập từ bàn phím và một số nguyên. Xây dựng hàm <code>insertOrderedArray</code> chèn số nguyên đó vào mảng thứ tự. Viết chương trình C để thử nghiệm hàm.</p>
+              <p><strong>INPUT:</strong> kích thước mảng <code>n</code>; mảng số nguyên <code>array</code>; số nguyên <code>value</code> cần chèn. <strong>OUTPUT:</strong> mảng sau khi chèn.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">6
+-1 3 12 27 36 100
+4</td><td class="mono">-1 3 4 12 27 36 100</td></tr>
+                  <tr><td>2</td><td class="mono">8
+1 2 3 3 4 9 15 22
+3</td><td class="mono">1 2 3 3 3 4 9 15 22</td></tr>
+                  <tr><td>3</td><td class="mono">9
+-17 -16 -10 3 9 10 126 130 290
+-100</td><td class="mono">-100 -17 -16 -10 3 9 10 126 130 290</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Hàm cần <strong>thay đổi n</strong> nên tham số phải là con trỏ: <code>int insertOrderedArray(int array[], int *n, int value)</code>. Chia thành 3 việc: tìm <code>i</code> → dời từ cuối về → gán và tăng <code>*n</code>. Test 3 kiểm tra trường hợp chèn vào <strong>đầu</strong> mảng (dời toàn bộ).</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock">
+                  <div class="codeblock__bar"><span class="codeblock__name">bai1_insert.c</span></div>
+<pre data-lang="c" data-check="bai1_insert.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+
+#define SIZE 100
+
+/* Nhập n số nguyên vào mảng */
+void inputArray(int array[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;array[i]);
+    }
+}
+
+/* Xuất n phần tử của mảng trên một dòng */
+void outputArray(int array[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d ", array[i]);
+    }
+    printf("\n");
+}
+
+/* Chèn value vào mảng có thứ tự tăng dần, giữ nguyên thứ tự.
+   n truyền bằng con trỏ vì số phần tử tăng thêm 1.
+   Trả về 1 nếu chèn được, 0 nếu mảng đã đầy. */
+int insertOrderedArray(int array[], int *n, int value) {
+    if (*n &gt;= SIZE) return 0;                 // mảng đầy, không còn chỗ
+
+    /* Bước 1: tìm vị trí i đầu tiên có array[i] &gt;= value */
+    int i = 0;
+    while (i &lt; *n &amp;&amp; array[i] &lt; value) {
+        i++;
+    }
+
+    /* Bước 2: dời array[i..n-1] sang phải 1 ô, dời TỪ CUỐI VỀ */
+    for (int j = *n; j &gt; i; j--) {
+        array[j] = array[j - 1];
+    }
+
+    array[i] = value;                         // đặt value vào chỗ vừa trống
+    (*n)++;                                   // mảng có thêm 1 phần tử
+    return 1;
+}
+
+int main() {
+    int array[SIZE], n, value;
+
+    scanf("%d", &amp;n);                         // kích thước mảng
+    inputArray(array, n);                     // mảng có thứ tự
+    scanf("%d", &amp;value);                     // số cần chèn
+
+    if (insertOrderedArray(array, &amp;n, value)) {
+        outputArray(array, n);
+    } else {
+        printf("Mang da day, khong the chen!\n");
+    }
+    return 0;
+}</code></pre>
+                </div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 1</p>
+            <details><summary>Điều kiện <code>i &lt; *n &amp;&amp; array[i] &lt; value</code> — đổi thứ tự hai vế có sao không?</summary><div class="ans"><p>Có. <code>&amp;&amp;</code> trong C <strong>dừng ngay</strong> khi vế trái sai. Viết <code>i &lt; *n</code> trước đảm bảo khi <code>i == n</code> ta không đọc <code>array[n]</code> (ô chưa có dữ liệu). Đảo lại thì ở test 3 trường hợp chèn cuối, chương trình sẽ đọc một ô rác trước khi dừng.</p></div></details>
+            <details><summary>Vì sao viết <code>(*n)++</code> mà không phải <code>*n++</code>?</summary><div class="ans"><p><code>*n++</code> được hiểu là <code>*(n++)</code>: tăng <strong>con trỏ</strong> chứ không tăng giá trị, nên n trong main không đổi và mảng in ra thiếu 1 phần tử. Dấu ngoặc trong <code>(*n)++</code> là bắt buộc.</p></div></details>
+            <details><summary>Có cần in câu nhắc như "Nhập n:" không? Output của mình có thêm dấu cách cuối dòng.</summary><div class="ans"><p>Test case trong slide chỉ ghi phần dữ liệu. Khi nộp bài chụp màn hình, in thêm câu nhắc cho dễ đọc là được (file mẫu <code>arrayinout.c</code> của thầy cô cũng in câu nhắc). Dấu cách cuối dòng không ảnh hưởng khi chấm bằng mắt. Nếu lớp dùng hệ thống chấm tự động thì in đúng định dạng output, không in câu nhắc.</p></div></details>
+            <details><summary>Visual Studio báo lỗi "scanf: This function or variable may be unsafe" (C4996)?</summary><div class="ans"><p>Thêm <code>#define _CRT_SECURE_NO_WARNINGS</code> ở <strong>dòng đầu tiên</strong> của file (trước mọi <code>#include</code>). Hoặc vào Project → Properties → C/C++ → Preprocessor → thêm <code>_CRT_SECURE_NO_WARNINGS</code>. Không nên đổi sang <code>scanf_s</code> vì code sẽ không chạy được trên gcc.</p></div></details>
+          </div>
+
+          <!-- Bài 2 -->
+          <div class="exercise" id="bt-lop-2">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 2</span><h3 class="exercise__title" id="bt2" data-toc="Bài 2 · LINEAR SEARCH">LINEAR SEARCH trên mảng thứ tự</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cho một mảng thứ tự kiểu nguyên nhập từ bàn phím và một số nguyên. Xây dựng hàm <code>orderedLinearSearch</code> tìm số nguyên đó trong mảng thứ tự.</p>
+              <p><strong>INPUT:</strong> <code>n</code>; mảng <code>array</code>; số nguyên <code>value</code> cần tìm. <strong>OUTPUT:</strong> chỉ số <strong>đầu tiên</strong> tìm thấy trong mảng.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">6
+-1 3 12 27 36 100
+12</td><td class="mono">2</td></tr>
+                  <tr><td>2</td><td class="mono">8
+1 2 3 3 4 9 15 22
+3</td><td class="mono">2</td></tr>
+                  <tr><td>3</td><td class="mono">9
+-17 -16 -10 3 9 10 126 130 290
+291</td><td class="mono">Not found!</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Hàm trả về <code>int</code>: chỉ số nếu tìm thấy, <code>-1</code> nếu không. Việc in "Not found!" để cho <code>main</code> làm — hàm tìm kiếm không nên tự in.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock">
+                  <div class="codeblock__bar"><span class="codeblock__name">bai2_linear.c</span></div>
+<pre data-lang="c" data-check="bai2_linear.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+
+#define SIZE 100
+
+/* Nhập n số nguyên vào mảng */
+void inputArray(int array[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;array[i]);
+    }
+}
+
+/* Linear search cải tiến trên mảng tăng dần.
+   Trả về chỉ số ĐẦU TIÊN của value, hoặc -1 nếu không có. */
+int orderedLinearSearch(int array[], int n, int value) {
+    for (int i = 0; i &lt; n; i++) {
+        if (array[i] == value) return i;      // tìm thấy
+        if (array[i] &gt; value) break;          // đã vượt qua value: phía sau chỉ toàn số lớn hơn
+    }
+    return -1;
+}
+
+int main() {
+    int array[SIZE], n, value;
+
+    scanf("%d", &amp;n);
+    inputArray(array, n);
+    scanf("%d", &amp;value);
+
+    int index = orderedLinearSearch(array, n, value);
+    if (index != -1) {
+        printf("%d\n", index);
+    } else {
+        printf("Not found!\n");
+    }
+    return 0;
+}</code></pre>
+                </div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 2</p>
+            <details><summary>Vì sao trả về −1 mà không phải 0 khi không tìm thấy?</summary><div class="ans"><p>Vì <strong>0 là một chỉ số hợp lệ</strong> (phần tử đầu mảng). Nếu trả về 0 thì main không phân biệt được "tìm thấy ở đầu mảng" với "không tìm thấy". −1 không bao giờ là chỉ số mảng nên dùng làm tín hiệu "không có" là an toàn.</p></div></details>
+            <details><summary>Test 3 tìm 291 — chương trình có dừng sớm không?</summary><div class="ans"><p>Không. 291 lớn hơn mọi phần tử, nên không bao giờ gặp <code>array[i] &gt; value</code>: vòng lặp chạy hết 9 phần tử rồi mới trả về −1. Đây là trường hợp xấu nhất O(n) của linear search cải tiến.</p></div></details>
+            <details><summary>Nhập mảng chưa có thứ tự thì hàm này còn đúng không?</summary><div class="ans"><p>Không đảm bảo. Ví dụ mảng <code>5 1 3</code>, tìm 3: gặp 5 &gt; 3 là dừng và báo "Not found!" dù 3 có trong mảng. Phần "dừng sớm" chỉ đúng khi mảng có thứ tự — đề đã cho mảng thứ tự nên không cần kiểm tra lại.</p></div></details>
+          </div>
+
+          <!-- Bài 3 -->
+          <div class="exercise" id="bt-lop-3">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 3</span><h3 class="exercise__title" id="bt3" data-toc="Bài 3 · BINARY SEARCH">BINARY SEARCH</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Cho một mảng thứ tự kiểu nguyên nhập từ bàn phím và một số nguyên. Xây dựng hàm <code>binarySearch</code> tìm số nguyên đó trong mảng.</p>
+              <p><strong>INPUT:</strong> <code>n</code>; mảng <code>array</code>; số nguyên <code>value</code> cần tìm. <strong>OUTPUT:</strong> chỉ số tìm thấy trong mảng.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">6
+-1 3 12 27 36 100
+12</td><td class="mono">2</td></tr>
+                  <tr><td>2</td><td class="mono">8
+1 2 3 3 4 9 15 22
+3</td><td class="mono">3</td></tr>
+                  <tr><td>3</td><td class="mono">9
+-17 -16 -10 3 9 10 126 130 290
+291</td><td class="mono">Not found!</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Copy hàm <code>main</code> của bài 2, chỉ thay hàm tìm kiếm. Trace tay test 2 trước: <code>lowerBound = 0</code>, <code>upperBound = 7</code> → <code>midPoint = 3</code> → <code>array[3] = 3</code>. Vì vậy output là 3, không phải 2.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock">
+                  <div class="codeblock__bar"><span class="codeblock__name">bai3_binary.c</span></div>
+<pre data-lang="c" data-check="bai3_binary.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+
+#define SIZE 100
+
+/* Nhập n số nguyên vào mảng */
+void inputArray(int array[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;array[i]);
+    }
+}
+
+/* Tìm kiếm nhị phân trên mảng tăng dần.
+   Trả về chỉ số tìm thấy, hoặc -1 nếu không có. */
+int binarySearch(int array[], int n, int value) {
+    int lowerBound = 0;
+    int upperBound = n - 1;
+
+    while (lowerBound &lt;= upperBound) {
+        int midPoint = lowerBound + (upperBound - lowerBound) / 2;   // trung vị của đoạn đang xét
+
+        if (array[midPoint] == value) return midPoint;  // tìm thấy
+        if (value &lt; array[midPoint])
+            upperBound = midPoint - 1;                  // value ở nửa trái
+        else
+            lowerBound = midPoint + 1;                  // value ở nửa phải
+    }
+    return -1;                                          // đoạn rỗng: không có value
+}
+
+int main() {
+    int array[SIZE], n, value;
+
+    scanf("%d", &amp;n);
+    inputArray(array, n);
+    scanf("%d", &amp;value);
+
+    int index = binarySearch(array, n, value);
+    if (index != -1) {
+        printf("%d\n", index);
+    } else {
+        printf("Not found!\n");
+    }
+    return 0;
+}</code></pre>
+                </div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 3</p>
+            <details><summary>Test 2: tại sao binary search ra 3 còn linear search ra 2? Có phải code sai không?</summary><div class="ans"><p>Không sai. Mảng có hai số 3 (chỉ số 2 và 3). Linear search duyệt từ trái nên gặp chỉ số 2 trước. Binary search nhảy thẳng vào giữa (<code>midPoint = 3</code>) và trúng ngay số 3 ở đó. Binary search chỉ đảm bảo trả về <strong>một</strong> vị trí có value, không đảm bảo vị trí đầu tiên. Test case của slide cũng ghi output là 3.</p></div></details>
+            <details><summary>Vậy muốn binary search trả về vị trí <em>đầu tiên</em> thì sửa thế nào?</summary><div class="ans">
+              <p>Khi gặp <code>array[midPoint] == value</code>, <strong>đừng return ngay</strong>: ghi nhận kết quả rồi tiếp tục tìm ở nửa trái xem còn vị trí nhỏ hơn không:</p>
+              <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">binarySearchFirst()</span></div>
+<pre data-lang="c"><code>int binarySearchFirst(int array[], int n, int value) {
+    int lowerBound = 0, upperBound = n - 1, result = -1;
+    while (lowerBound &lt;= upperBound) {
+        int midPoint = lowerBound + (upperBound - lowerBound) / 2;
+        if (array[midPoint] == value) {
+            result = midPoint;          // ghi nhận, nhưng còn tìm tiếp bên trái
+            upperBound = midPoint - 1;
+        } else if (value &lt; array[midPoint]) {
+            upperBound = midPoint - 1;
+        } else {
+            lowerBound = midPoint + 1;
+        }
+    }
+    return result;
+}</code></pre></div>
+              <p>Vẫn là O(log n). Với test 2, hàm này trả về 2.</p>
+            </div></details>
+            <details><summary>Có cần kiểm tra mảng nhập vào đã có thứ tự chưa?</summary><div class="ans"><p>Đề cho "mảng thứ tự" nên không bắt buộc. Nhưng nếu muốn chương trình chắc chắn hơn (và gây ấn tượng với người chấm), viết thêm hàm <code>isSorted</code> giống <a href="#bt-nha-2">bài về nhà 2</a> và báo lỗi khi mảng chưa sắp xếp.</p></div></details>
+          </div>
+
+          <!-- Bài 4 -->
+          <div class="exercise" id="bt-lop-4">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 4</span><h3 class="exercise__title" id="bt4" data-toc="Bài 4 · COUNTING STEPS">COUNTING STEPS — đếm số lần so sánh</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Thêm biến <code>compsLinear</code> và <code>compsBinary</code> để đếm số lần so sánh giữa <code>array[i]</code> và <code>value</code> lần lượt trong hai hàm <code>orderedLinearSearch</code> và <code>binarySearch</code> đã làm ở bài 2 và bài 3. Có nhận xét gì?</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output (slide)</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">6
+-1 3 12 27 36 100
+12</td><td class="mono">stepLinear = 3
+stepBinary = 1</td></tr>
+                  <tr><td>2</td><td class="mono">8
+1 2 3 3 4 9 15 22
+3</td><td class="mono">stepLinear = 3
+stepBinary = 1</td></tr>
+                  <tr><td>3</td><td class="mono">9
+-17 -16 -10 3 9 10 126 130 290
+11</td><td class="mono">stepLinear = 7
+stepBinary = 4</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Truyền thêm tham số <code>int *comps</code> cho mỗi hàm. Mỗi lần xét một phần tử (mỗi vòng lặp) thì <code>(*comps)++</code>. Đặt <code>*comps = 0</code> ở đầu hàm để không bị cộng dồn khi gọi nhiều lần.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock">
+                  <div class="codeblock__bar"><span class="codeblock__name">bai4_counting.c</span></div>
+<pre data-lang="c" data-check="bai4_counting.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+
+#define SIZE 100
+
+/* Nhập n số nguyên vào mảng */
+void inputArray(int array[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;array[i]);
+    }
+}
+
+/* Linear search cải tiến, đếm số lần xét array[i] với value vào *comps */
+int orderedLinearSearch(int array[], int n, int value, int *comps) {
+    *comps = 0;
+    for (int i = 0; i &lt; n; i++) {
+        (*comps)++;                           // xét array[i] với value: tính 1 lần
+        if (array[i] == value) return i;
+        if (array[i] &gt; value) break;
+    }
+    return -1;
+}
+
+/* Binary search, đếm số lần xét array[midPoint] với value vào *comps */
+int binarySearch(int array[], int n, int value, int *comps) {
+    int lowerBound = 0, upperBound = n - 1;
+    *comps = 0;
+    while (lowerBound &lt;= upperBound) {
+        int midPoint = lowerBound + (upperBound - lowerBound) / 2;
+        (*comps)++;                           // xét array[midPoint] với value: tính 1 lần
+        if (array[midPoint] == value) return midPoint;
+        if (value &lt; array[midPoint]) upperBound = midPoint - 1;
+        else lowerBound = midPoint + 1;
+    }
+    return -1;
+}
+
+int main() {
+    int array[SIZE], n, value;
+    int compsLinear, compsBinary;
+
+    scanf("%d", &amp;n);
+    inputArray(array, n);
+    scanf("%d", &amp;value);
+
+    orderedLinearSearch(array, n, value, &amp;compsLinear);
+    binarySearch(array, n, value, &amp;compsBinary);
+
+    printf("stepLinear = %d\n", compsLinear);
+    printf("stepBinary = %d\n", compsBinary);
+    return 0;
+}</code></pre>
+                </div>
+                <p><strong>Nhận xét:</strong> binary search luôn cần ít lượt hơn hoặc bằng linear search. Chênh lệch tăng rất nhanh theo n — mảng 1 triệu phần tử: tối đa 1.000.000 so với 20.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 4</p>
+            <details><summary>Test 3: chương trình của mình in <code>stepBinary = 3</code>, slide ghi 4. Ai đúng?</summary><div class="ans">
+              <p>Trace tay với value = 11: midPoint 4 (9 &lt; 11) → midPoint 6 (126 &gt; 11) → midPoint 5 (10 &lt; 11) → lowerBound 6 &gt; upperBound 5, dừng. Có đúng <strong>3 lần</strong> xét <code>array[midPoint]</code> với value, nên lời giải trên in 3. Các test 1, 2 và toàn bộ cột stepLinear thì khớp slide.</p>
+              <p>Con số 4 trong slide nhiều khả năng do <strong>cách đếm khác</strong>, ví dụ đếm thêm lần kiểm tra <code>lowerBound &lt;= upperBound</code> cuối cùng khi vòng lặp kết thúc, hoặc đếm cả hai phép so sánh <code>==</code> và <code>&lt;</code> trong cùng một lượt. Lời khuyên: <strong>hỏi trợ giảng quy ước đếm</strong> của lớp, và khi nộp bài ghi một dòng chú thích nói rõ bạn đếm cái gì. Dù đếm kiểu nào thì nhận xét "binary ít hơn linear rất nhiều" vẫn đúng.</p>
+            </div></details>
+            <details><summary>Vì sao phải dùng con trỏ <code>int *comps</code>? Dùng biến toàn cục được không?</summary><div class="ans"><p>Hàm đã dùng giá trị trả về cho chỉ số, nên cần một "kênh" thứ hai để gửi số lần đếm ra ngoài — con trỏ là cách chuẩn trong C. Biến toàn cục cũng chạy được nhưng dễ quên reset về 0 giữa các lần gọi, và nhiều thầy cô trừ điểm vì làm hàm phụ thuộc trạng thái bên ngoài.</p></div></details>
+            <details><summary>Đếm số lần so sánh để làm gì, liên quan gì đến Big O?</summary><div class="ans"><p>Đây chính là cách đo "số bước" của thuật toán ở <a href="big-o.html">chương 03 · Big O</a>: thay vì bấm giờ (phụ thuộc máy nhanh hay chậm), ta đếm số thao tác chính. Linear tăng tỉ lệ với n → O(n); binary tăng theo log₂n → O(log n).</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 07 Bài về nhà ========== -->
+        <section id="bai-ve-nha">
+          <h2 data-toc="Bài tập về nhà"><span class="sec">07</span>Bài tập về nhà</h2>
+
+          <!-- HW1 -->
+          <div class="exercise" id="bt-nha-1">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 1</span><h3 class="exercise__title" id="hw1" data-toc="Về nhà 1 · Số thực">Làm lại bài 1, 2, 3 với số thực</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Làm lại bài tập tại lớp 1, 2, 3 với kiểu dữ liệu số thực.</p>
+              <p>Test tự soạn: input <code>6</code> / <code>-1.5 3 12.25 27 36 100</code> / <code>4.5</code> → chèn 4.5 rồi tìm lại 4.5 bằng cả hai cách.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Đổi <code>int</code> → <code>double</code>, <code>%d</code> → <code>%lf</code> khi nhập và <code>%.2f</code> khi in. Điểm khó duy nhất: <strong>so sánh bằng</strong> giữa hai số thực — dùng sai số <code>EPS</code> thay vì <code>==</code>.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock">
+                  <div class="codeblock__bar"><span class="codeblock__name">venha1_float.c</span></div>
+<pre data-lang="c" data-check="venha1_float.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+#define SIZE 100
+#define EPS 1e-9                              // sai số cho phép khi so sánh số thực
+
+/* So sánh 2 số thực: 0 nếu xem như bằng nhau, -1 nếu a &lt; b, 1 nếu a &gt; b */
+int compareDouble(double a, double b) {
+    if (fabs(a - b) &lt; EPS) return 0;
+    return (a &lt; b) ? -1 : 1;
+}
+
+/* Nhập n số thực */
+void inputArray(double array[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%lf", &amp;array[i]);
+    }
+}
+
+/* Xuất mảng số thực, 2 chữ số thập phân */
+void outputArray(double array[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        printf("%.2f ", array[i]);
+    }
+    printf("\n");
+}
+
+/* Bài 1: chèn value vào mảng tăng dần */
+int insertOrderedArray(double array[], int *n, double value) {
+    if (*n &gt;= SIZE) return 0;
+    int i = 0;
+    while (i &lt; *n &amp;&amp; compareDouble(array[i], value) &lt; 0) i++;   // tìm vị trí chèn
+    for (int j = *n; j &gt; i; j--) array[j] = array[j - 1];       // dời từ cuối về
+    array[i] = value;
+    (*n)++;
+    return 1;
+}
+
+/* Bài 2: linear search cải tiến */
+int orderedLinearSearch(double array[], int n, double value) {
+    for (int i = 0; i &lt; n; i++) {
+        int c = compareDouble(array[i], value);
+        if (c == 0) return i;                 // tìm thấy
+        if (c &gt; 0) break;                     // đã vượt qua value
+    }
+    return -1;
+}
+
+/* Bài 3: binary search */
+int binarySearch(double array[], int n, double value) {
+    int lowerBound = 0, upperBound = n - 1;
+    while (lowerBound &lt;= upperBound) {
+        int midPoint = lowerBound + (upperBound - lowerBound) / 2;
+        int c = compareDouble(array[midPoint], value);
+        if (c == 0) return midPoint;
+        if (c &gt; 0) upperBound = midPoint - 1; // array[midPoint] &gt; value: tìm bên trái
+        else lowerBound = midPoint + 1;       // array[midPoint] &lt; value: tìm bên phải
+    }
+    return -1;
+}
+
+int main() {
+    double array[SIZE], value;
+    int n;
+
+    scanf("%d", &amp;n);
+    inputArray(array, n);
+    scanf("%lf", &amp;value);
+
+    insertOrderedArray(array, &amp;n, value);
+    outputArray(array, n);
+    printf("Linear: %d\n", orderedLinearSearch(array, n, value));
+    printf("Binary: %d\n", binarySearch(array, n, value));
+    return 0;
+}</code></pre>
+                </div>
+                <div class="output">-1.50 3.00 4.50 12.25 27.00 36.00 100.00
+Linear: 2
+Binary: 2</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 1</p>
+            <details><summary>Tại sao không so sánh số thực bằng <code>==</code>?</summary><div class="ans"><p>Máy tính lưu số thực ở hệ nhị phân nên nhiều số chỉ là <strong>xấp xỉ</strong>. Ví dụ <code>0.1 + 0.2 == 0.3</code> cho kết quả <strong>sai</strong> trong C. Với số nhập trực tiếp từ bàn phím, <code>==</code> thường vẫn đúng, nhưng nếu giá trị là kết quả của phép tính thì sẽ trượt. So sánh <code>fabs(a - b) &lt; EPS</code> an toàn trong mọi trường hợp — đây là thói quen mà người chấm đánh giá cao.</p></div></details>
+            <details><summary><code>float</code> hay <code>double</code>? <code>%f</code> hay <code>%lf</code>?</summary><div class="ans"><p>Dùng <code>double</code> (chính xác hơn, khoảng 15 chữ số). Với <code>scanf</code>: <code>double</code> phải dùng <code>%lf</code>, <code>float</code> dùng <code>%f</code> — nhầm là đọc ra số rác. Với <code>printf</code> thì <code>%f</code> dùng được cho cả hai.</p></div></details>
+            <details><summary>Chọn EPS bao nhiêu là hợp lý?</summary><div class="ans"><p>Tùy độ lớn dữ liệu. Với điểm số, giá tiền… (vài chữ số thập phân) thì <code>1e-6</code> đến <code>1e-9</code> đều ổn. Nguyên tắc: EPS phải nhỏ hơn nhiều so với khoảng cách nhỏ nhất giữa hai giá trị bạn coi là khác nhau.</p></div></details>
+          </div>
+
+          <!-- HW2 -->
+          <div class="exercise" id="bt-nha-2">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 2</span><h3 class="exercise__title" id="hw2" data-toc="Về nhà 2 · Chuỗi ký tự">Tìm kiếm trên chuỗi ký tự</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Cho một chuỗi ký tự và một ký tự <code>value</code>.</p>
+              <ol type="a">
+                <li>Kiểm tra chuỗi đã được sắp xếp tăng dần chưa? Nếu chưa thì không làm câu b và c.</li>
+                <li>Dùng và biến đổi hàm linear search ở bài tại lớp 2, tìm chỉ số của <code>value</code>.</li>
+                <li>Dùng và biến đổi hàm binarySearch ở bài tại lớp 3, tìm chỉ số của <code>value</code> và so sánh kết quả với câu b.</li>
+              </ol>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test (tự soạn)</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">abcdfgh
+f</td><td class="mono">Chuoi da sap xep tang dan.
+Linear search: 4
+Binary search: 4</td></tr>
+                  <tr><td>2</td><td class="mono">aabbbcd
+b</td><td class="mono">Chuoi da sap xep tang dan.
+Linear search: 2
+Binary search: 3</td></tr>
+                  <tr><td>3</td><td class="mono">hello
+l</td><td class="mono">Chuoi chua sap xep tang dan.</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Trong C, <code>char</code> thực chất là số nguyên (mã ASCII: <code>'a' = 97</code>, <code>'b' = 98</code>…), nên so sánh <code>&lt;</code>, <code>&gt;</code>, <code>==</code> giữa các ký tự giống hệt so sánh số. Chỉ cần đổi kiểu mảng từ <code>int</code> sang <code>char</code> và lấy <code>n = strlen(s)</code>.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock">
+                  <div class="codeblock__bar"><span class="codeblock__name">venha2_string.c</span></div>
+<pre data-lang="c" data-check="venha2_string.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+/* a) Chuỗi tăng dần? (cho phép ký tự bằng nhau). Trả về 1 nếu đúng */
+int isSorted(char s[], int n) {
+    for (int i = 1; i &lt; n; i++) {
+        if (s[i - 1] &gt; s[i]) return 0;      // có cặp đứng sai thứ tự
+    }
+    return 1;
+}
+
+/* b) Linear search cải tiến trên chuỗi đã sắp xếp */
+int linearSearchChar(char s[], int n, char value) {
+    for (int i = 0; i &lt; n; i++) {
+        if (s[i] == value) return i;
+        if (s[i] &gt; value) break;
+    }
+    return -1;
+}
+
+/* c) Binary search trên chuỗi đã sắp xếp */
+int binarySearchChar(char s[], int n, char value) {
+    int lowerBound = 0, upperBound = n - 1;
+    while (lowerBound &lt;= upperBound) {
+        int midPoint = lowerBound + (upperBound - lowerBound) / 2;
+        if (s[midPoint] == value) return midPoint;
+        if (value &lt; s[midPoint]) upperBound = midPoint - 1;
+        else lowerBound = midPoint + 1;
+    }
+    return -1;
+}
+
+int main() {
+    char s[1000], value;
+
+    scanf("%999s", s);                        // chuỗi không chứa khoảng trắng
+    scanf(" %c", &amp;value);                    // dấu cách trước %c: bỏ qua '\n' còn sót
+    int n = (int)strlen(s);
+
+    if (!isSorted(s, n)) {
+        printf("Chuoi chua sap xep tang dan.\n");
+        return 0;                             // không làm câu b, c
+    }
+    printf("Chuoi da sap xep tang dan.\n");
+    printf("Linear search: %d\n", linearSearchChar(s, n, value));
+    printf("Binary search: %d\n", binarySearchChar(s, n, value));
+    return 0;
+}</code></pre>
+                </div>
+                <p><strong>So sánh b và c:</strong> khi ký tự chỉ xuất hiện một lần, hai cách cho cùng kết quả. Khi ký tự lặp lại (test 2), linear search trả về vị trí đầu tiên còn binary search có thể trả về vị trí khác — cả hai đều là vị trí hợp lệ của <code>value</code>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 2</p>
+            <details><summary>Chương trình bỏ qua bước nhập ký tự, value luôn là ký tự xuống dòng?</summary><div class="ans"><p>Sau <code>scanf("%s", s)</code>, ký tự Enter (<code>'\n'</code>) vẫn nằm lại trong bộ đệm. <code>scanf("%c")</code> đọc ngay ký tự đó. Cách sửa: thêm <strong>một dấu cách</strong> trước <code>%c</code> — <code>scanf(" %c", &amp;value)</code> — để bỏ qua mọi khoảng trắng. File mẫu <code>stringinout.c</code> của lớp dùng <code>while (getchar() != '\n');</code> cũng với mục đích này.</p></div></details>
+            <details><summary>Chữ hoa và chữ thường lẫn lộn thì "tăng dần" tính thế nào?</summary><div class="ans"><p>Theo mã ASCII: mọi chữ hoa (<code>'A'..'Z'</code> = 65..90) đứng <strong>trước</strong> mọi chữ thường (<code>'a'..'z'</code> = 97..122). Vì vậy <code>"Zab"</code> là tăng dần nhưng <code>"aZ"</code> thì không. Nếu muốn không phân biệt hoa thường thì đổi hết về chữ thường bằng <code>tolower()</code> (<code>&lt;ctype.h&gt;</code>) trước khi xử lý.</p></div></details>
+            <details><summary>Chuỗi có dấu cách (ví dụ "a b c") thì sao?</summary><div class="ans"><p><code>scanf("%s")</code> dừng ở dấu cách nên chỉ đọc được "a". Muốn đọc cả dòng, dùng <code>fgets(s, 1000, stdin)</code> rồi xóa ký tự <code>'\n'</code> ở cuối: <code>s[strcspn(s, "\n")] = '\0';</code>. Không dùng <code>gets()</code> — hàm này đã bị loại khỏi chuẩn C vì có thể ghi tràn mảng.</p></div></details>
+          </div>
+
+          <!-- HW3 -->
+          <div class="exercise" id="bt-nha-3">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 3</span><h3 class="exercise__title" id="hw3" data-toc="Về nhà 3 · Chữ cái còn thiếu">Tìm chữ cái còn thiếu</h3><span class="exercise__level">Khó</span></div>
+            <div class="exercise__body">
+              <p>Cho một chuỗi có 25 ký tự, mỗi ký tự là một chữ cái thường và không xuất hiện quá 1 lần trong chuỗi (theo thứ tự alphabet). Hãy phát hiện chữ cái còn thiếu để hoàn thành chuỗi 26 ký tự đầy đủ.</p>
+              <p><strong>Câu hỏi phụ:</strong> Em đã dùng những thuật toán nào? Hãy dùng binarySearch để phát hiện chữ cái còn thiếu, rồi đánh giá binarySearch có phù hợp với vấn đề này không.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">bcdefghijklmnopqrstuvwxyz</td><td class="mono">a at 0 is missing!
+abcdefghijklmnopqrstuvwxyz</td></tr>
+                  <tr><td>2</td><td class="mono">abcdefghiklmnopqrstuvwxyz</td><td class="mono">j at 9 is missing!
+abcdefghijklmnopqrstuvwxyz</td></tr>
+                  <tr><td>3</td><td class="mono">abcdefghijklmnopqrstuvwxy</td><td class="mono">z at 25 is missing!
+abcdefghijklmnopqrstuvwxyz</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Nếu không thiếu chữ nào thì <code>s[i] == 'a' + i</code> với mọi i. Trước chữ bị thiếu, đẳng thức này <strong>đúng</strong>; từ chữ bị thiếu trở đi, nó <strong>sai</strong> (mọi chữ bị đẩy lùi 1). Vậy bài toán trở thành: tìm chỉ số <em>đầu tiên</em> mà <code>s[i] != 'a' + i</code>.</p>
+                <p>Dãy "đúng, đúng, …, đúng, sai, sai, …, sai" cũng có thứ tự → binary search được!</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock">
+                  <div class="codeblock__bar"><span class="codeblock__name">venha3_missing.c</span></div>
+<pre data-lang="c" data-check="venha3_missing.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+
+#define LEN 25                                // chuỗi đầu vào có 25 chữ cái
+
+/* Cách 1 - Linear search: chỉ số đầu tiên mà s[i] != 'a' + i.
+   Không lệch chỗ nào thì chữ thiếu là 'z' ở vị trí 25. O(n) */
+int findMissingLinear(char s[]) {
+    for (int i = 0; i &lt; LEN; i++) {
+        if (s[i] != 'a' + i) return i;
+    }
+    return LEN;
+}
+
+/* Cách 2 - Binary search trên tính chất "đã lệch hay chưa". O(log n)
+   Trước chữ thiếu: s[i] == 'a' + i; từ chữ thiếu trở đi: s[i] != 'a' + i */
+int findMissingBinary(char s[]) {
+    int lowerBound = 0, upperBound = LEN - 1;
+    int result = LEN;                         // mặc định: thiếu 'z'
+    while (lowerBound &lt;= upperBound) {
+        int midPoint = lowerBound + (upperBound - lowerBound) / 2;
+        if (s[midPoint] != 'a' + midPoint) {
+            result = midPoint;                // đã lệch: chữ thiếu ở midPoint hoặc bên trái
+            upperBound = midPoint - 1;
+        } else {
+            lowerBound = midPoint + 1;        // chưa lệch: chữ thiếu ở bên phải
+        }
+    }
+    return result;
+}
+
+int main() {
+    char s[100];
+    scanf("%99s", s);
+
+    int k = findMissingBinary(s);             // có thể thay bằng findMissingLinear(s)
+    printf("%c at %d is missing!\n", 'a' + k, k);
+
+    /* In chuỗi đầy đủ: s[0..k-1], chữ bị thiếu, rồi phần còn lại */
+    for (int i = 0; i &lt; k; i++) printf("%c", s[i]);
+    printf("%c", 'a' + k);
+    for (int i = k; i &lt; LEN; i++) printf("%c", s[i]);
+    printf("\n");
+    return 0;
+}</code></pre>
+                </div>
+                <p><strong>Trả lời câu hỏi phụ:</strong> dùng được cả linear search (O(n), tối đa 25 lượt) và binary search (O(log n), tối đa 5 lượt). Binary search <strong>phù hợp</strong> vì tính chất "đã lệch / chưa lệch" có thứ tự: một khi đã lệch thì lệch đến hết. Tuy nhiên với chỉ 25 phần tử, chênh lệch 25 và 5 lượt là không đáng kể; binary search chỉ thực sự đáng giá khi dữ liệu lớn (ví dụ tìm số còn thiếu trong dãy 1..1.000.000).</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 3</p>
+            <details><summary>Binary search vốn để "tìm một giá trị", sao lại dùng để tìm "vị trí bắt đầu lệch"?</summary><div class="ans"><p>Bản chất của binary search là: <strong>nếu nhìn vào phần tử giữa mà biết được đáp án nằm bên trái hay bên phải</strong>, ta loại được một nửa. Mảng có thứ tự chỉ là một trường hợp. Ở đây, nhìn <code>s[midPoint]</code> ta biết đã lệch (đáp án ở midPoint hoặc bên trái) hay chưa lệch (đáp án bên phải) — đủ điều kiện để chia đôi. Ý tưởng này gặp lại nhiều trong lập trình thi đấu ("binary search trên đáp án").</p></div></details>
+            <details><summary>Vì sao biến <code>result</code> khởi tạo bằng 25?</summary><div class="ans"><p>Đó là trường hợp test 3: chữ thiếu là <code>'z'</code>, nên cả 25 ký tự đều "chưa lệch" và vòng lặp không bao giờ gán <code>result</code>. Khởi tạo bằng 25 (<code>LEN</code>) giúp kết quả mặc định đúng là "z ở vị trí 25". Đây là kiểu <strong>trường hợp biên</strong> mà đề cố tình đưa vào để bắt lỗi.</p></div></details>
+            <details><summary>Có cách nào không cần tìm kiếm không?</summary><div class="ans"><p>Có — dùng tổng: tổng mã ASCII của a..z là <code>97 + 98 + … + 122 = 2847</code>. Lấy 2847 trừ tổng 25 ký tự đã cho là ra mã của chữ thiếu. Cách này O(n) và vẫn đúng kể cả khi chuỗi không theo thứ tự. Nhưng đề yêu cầu dùng binarySearch, nên hãy trình bày cách binary search và nhắc đến cách này như một nhận xét thêm.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 08 Trắc nghiệm ========== -->
+        <section id="trac-nghiem">
+          <h2 data-toc="Trắc nghiệm"><span class="sec">08</span>Trắc nghiệm tự kiểm tra</h2>
+          <p>Bảy câu, mỗi câu có giải thích ngay sau khi chọn. Sai câu nào, quay lại đúng mục đó đọc lại.</p>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">01</span>Điều kiện bắt buộc để dùng binary search là gì?</p>
+            <div class="cq__opts"><button class="opt">A. Mảng có số phần tử chẵn</button><button class="opt">B. Mảng không có phần tử trùng</button><button class="opt">C. Mảng đã được sắp xếp</button><button class="opt">D. Mảng có ít hơn 1000 phần tử</button></div>
+            <p class="cq__ex">Binary search dựa vào thứ tự để biết bỏ nửa nào. Mảng có phần tử trùng vẫn dùng được (bài tại lớp 3, test 2).</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">02</span>Tìm 3 trong mảng <code>1 2 3 4 5 6 7 8 9</code>. midPoint ở lượt đầu tiên là?</p>
+            <div class="cq__opts"><button class="opt">A. 5</button><button class="opt">B. 4</button><button class="opt">C. 3</button><button class="opt">D. 2</button></div>
+            <p class="cq__ex">(0 + 8) / 2 = 4 — đây là <em>chỉ số</em>; giá trị tại đó là array[4] = 5. Đề hỏi midPoint (chỉ số) nên chọn 4. Phân biệt chỉ số và giá trị là bẫy rất hay gặp.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">03</span>Mảng 1000 phần tử, binary search cần tối đa bao nhiêu lượt so sánh?</p>
+            <div class="cq__opts"><button class="opt">A. 500</button><button class="opt">B. 100</button><button class="opt">C. 9</button><button class="opt">D. 10</button></div>
+            <p class="cq__ex">⌊log₂1000⌋ + 1 = 9 + 1 = 10 (vì 2⁹ = 512 ≤ 1000 &lt; 1024 = 2¹⁰).</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">04</span>Khi <code>array[midPoint] &lt; value</code>, ta cập nhật thế nào?</p>
+            <div class="cq__opts"><button class="opt">A. lowerBound = midPoint + 1</button><button class="opt">B. upperBound = midPoint − 1</button><button class="opt">C. lowerBound = midPoint</button><button class="opt">D. upperBound = midPoint</button></div>
+            <p class="cq__ex">Phần tử giữa nhỏ hơn value → value nằm bên phải → bỏ nửa trái kể cả midPoint. Quên +1 (đáp án C) có thể gây vòng lặp vô hạn.</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">05</span>Linear search cải tiến tìm 5 trong <code>-1 3 12 27 36 100</code> dừng sau bao nhiêu lượt so sánh?</p>
+            <div class="cq__opts"><button class="opt">A. 6</button><button class="opt">B. 2</button><button class="opt">C. 3</button><button class="opt">D. 1</button></div>
+            <p class="cq__ex">So với -1, 3, rồi 12 &gt; 5 → dừng. Tổng 3 lượt.</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">06</span>Chèn 30 vào mảng có thứ tự <code>-1 3 12 27 36 100</code> phải dời bao nhiêu phần tử?</p>
+            <div class="cq__opts"><button class="opt">A. 0</button><button class="opt">B. 2</button><button class="opt">C. 4</button><button class="opt">D. 6</button></div>
+            <p class="cq__ex">Vị trí chèn là i = 4 (36 là phần tử đầu tiên ≥ 30). Dời 100 và 36 → 2 phần tử.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">07</span>Viết <code>while (lowerBound &lt; upperBound)</code> thay vì <code>&lt;=</code> thì điều gì xảy ra khi tìm 9 trong <code>1 2 … 9</code>?</p>
+            <div class="cq__opts"><button class="opt">A. Vẫn tìm thấy ở chỉ số 8</button><button class="opt">B. Vòng lặp vô hạn</button><button class="opt">C. Truy cập ngoài mảng</button><button class="opt">D. Trả về −1 dù 9 có trong mảng</button></div>
+            <p class="cq__ex">Đoạn thu hẹp dần đến lowerBound = upperBound = 8, nhưng điều kiện &lt; đã sai nên vòng lặp thoát trước khi xét array[8] → trả về −1.</p></div>
+
+          <p class="cq-score"><span aria-live="polite">Chưa trả lời câu nào</span></p>
+
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Trắc nghiệm</p>
+            <details><summary>Câu 3: có tài liệu ghi log₂1000 ≈ 10 lượt, có tài liệu ghi 9 — dùng con số nào?</summary><div class="ans"><p>Số lượt <strong>tối đa</strong> chính xác là <code>⌊log₂n⌋ + 1 = 10</code>. Con số 9 là số lần <em>chia đôi</em> (log₂1000 ≈ 9,97 làm tròn xuống). Khi làm bài, ghi rõ công thức bạn dùng để người chấm theo dõi được.</p></div></details>
+            <details><summary>Đề thi tự luận về binary search thường hỏi gì?</summary><div class="ans"><p>Ba dạng hay gặp: (1) <strong>trace</strong> — cho mảng và value, lập bảng lowerBound / upperBound / midPoint từng lượt (luyện bằng ô chạy tay ở mục 03); (2) <strong>viết hàm</strong> binarySearch bằng C; (3) <strong>so sánh / đếm bước</strong> với linear search và giải thích O(log n). Ôn đủ mục 03, 04 và bài tại lớp 3, 4 là bao trọn.</p></div></details>
+          </div>
+        </section>
+
+        <section class="ask" id="hoi-dap" hidden>
+          <h2 data-toc="Hỏi đáp">Hỏi đáp cùng mọi người</h2>
+          <p>Chưa hiểu chỗ nào, hay muốn góp một cách giải khác? Đăng nhập GitHub rồi đặt câu hỏi ở đây. Ai đã hiểu thì trả lời giúp nhau.</p>
+          <div class="giscus"></div>
+        </section>
+
+        <div class="done-box">
+          <p>Đã nắm chắc chương này?</p>
+          <button class="btn btn--secondary done-btn" type="button" data-slug="tim-kiem-nhi-phan" aria-pressed="false">Đánh dấu đã học xong</button>
+        </div>
+        <nav class="pager lesson-end" aria-label="Chương trước và sau">
+          <a href="mang.html"><small>← Chương trước</small><span>01 · Mảng</span></a>
+          <a class="next" href="big-o.html"><small>Chương sau →</small><span>03 · Big O</span></a>
+        </nav>
+      </article>
+
+      <aside class="lesson__toc" aria-label="Mục lục trang">
+        <div class="sticky">
+          <p class="side-label">Trong chương này</p>
+          <ol></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p style="margin:0">DSA Ôn thi — tài liệu ôn tập do sinh viên tự soạn, bám theo nội dung môn Thực hành CTDL &amp; GT.</p>
+      <nav aria-label="Liên kết cuối trang">
+        <a href="../index.html#chuong">Các chương</a>
+        <a href="../de-thi-thu.html">Đề thi thử</a>
+        <a href="../cheatsheet.html">Cheatsheet</a>
+        <a href="../index.html#big-o">Big O</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/hero.js"></script>
+  <script src="../assets/js/chapter.js"></script>
+</body>
+</html>

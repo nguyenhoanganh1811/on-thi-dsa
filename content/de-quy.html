@@ -1,0 +1,621 @@
+<!--
+description: Đệ quy (Recursion) trong C: hàm gọi lại chính nó, base case, call stack, quy trình 4 bước đọc một hàm đệ quy theo slide, chuyển đệ quy sang vòng lặp, độ phức tạp, đệ quy trên mảng / stack / queue / binary search, bài tập và giải đáp thắc mắc.
+meta: Chương 07 · Tuần 08 | Đọc khoảng 45 phút | 2 bài thực hành · 3 bài về nhà | Code C đã chạy đúng test case
+jump: doc-4-buoc | Đọc hàm đệ quy — 4 bước
+-->
+        <!-- ========== 01 Tóm tắt ========== -->
+        <section id="tom-tat">
+          <h2 data-toc="Tóm tắt 30 giây"><span class="sec">01</span>Tóm tắt 30 giây</h2>
+          <div class="tldr">
+            <ol>
+              <li><span>Hàm <strong>đệ quy</strong> là hàm có lệnh <strong>gọi lại chính nó</strong>, với đối số "nhỏ hơn" (gần base case hơn).</span></li>
+              <li><span>Mọi hàm đệ quy phải có ít nhất một <strong>BASE CASE</strong> — trường hợp trả kết quả ngay, không gọi tiếp. Thiếu hoặc không bao giờ chạm tới base case → đệ quy vô hạn → <strong>stack overflow</strong>.</span></li>
+              <li><span><strong>4 bước đọc hàm đệ quy</strong> (slide): (1) base case là gì? (2) kết quả ở base case? (3) trường hợp ngay trước base case? (4) trường hợp trước nữa, tính từ bước 3 — rồi đoán quy luật.</span></li>
+              <li><span>Mỗi lời gọi chiếm một <strong>khung trên call stack</strong> (chương 06): đệ quy sâu n tầng tốn bộ nhớ <strong>O(n)</strong>.</span></li>
+              <li><span>Viết lệnh <strong>trước</strong> lời gọi đệ quy → chạy theo thứ tự "đi xuống"; viết <strong>sau</strong> → chạy theo thứ tự "quay lên" (ngược lại).</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 02 Đệ quy là gì ========== -->
+        <section id="de-quy">
+          <h2 data-toc="Đệ quy là gì"><span class="sec">02</span>Đệ quy là gì</h2>
+          <blockquote class="quote"><p>"However, recursion is a natural fit in any situation where you find yourself having to <strong>repeat an algorithm within the same algorithm</strong>. In these cases, recursion can make for more readable code…"</p><cite>— Jay Wengrow, <em>A Common-Sense Guide to Data Structures and Algorithms</em> (trích trên slide)</cite></blockquote>
+          <p class="lead">Theo slide: một hàm được gọi là <strong>đệ quy</strong> khi trong hàm đó có chứa lệnh <strong>gọi lại chính nó</strong>. Mỗi hàm đệ quy đều chứa ít nhất một <strong>BASE CASE</strong> để hàm không đệ quy đến vô hạn lần. BASE CASE là trường hợp mà hàm đệ quy không thực hiện đệ quy nữa, giống với điều kiện dừng khi ta cài đặt một cấu trúc lặp.</p>
+
+          <h4>Đệ quy ngoài đời và trong phần mềm</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🪆</span><h4>Búp bê Nga (Matryoshka)</h4><p>Hình trên slide: mở một con búp bê thấy con nhỏ hơn bên trong, mở tiếp… cho đến con nhỏ nhất, đặc ruột, không mở được — đó là <strong>base case</strong>.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🧍</span><h4>"Bạn đứng thứ mấy trong hàng?"</h4><p>Không đếm được cả hàng, bạn hỏi người phía trước "bạn thứ mấy?", người đó lại hỏi người trước nữa… Người đầu hàng trả lời "1" (base case). Câu trả lời truyền ngược về, mỗi người cộng thêm 1.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📁</span><h4>Thư mục lồng thư mục</h4><p>Tính dung lượng một thư mục = tổng dung lượng các file + dung lượng từng <em>thư mục con</em> (tính bằng chính cách đó). Windows Explorer, lệnh <code>du</code>, tìm file trong VS Code đều duyệt cây thư mục kiểu này.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">❄️</span><h4>Bông tuyết, súp lơ, cây dương xỉ</h4><p>Mỗi nhánh nhỏ trông giống cả cây thu nhỏ (fractal). Đồ họa game vẽ cây, núi, mây bằng hàm đệ quy: vẽ nhánh = vẽ đoạn thẳng + vẽ 2 nhánh nhỏ hơn.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🔀</span><h4>Thuật toán chia để trị</h4><p>Binary search (bài về nhà 2.4), Quick sort (chương 08), duyệt cây nhị phân (chương 10): giải bài toán lớn bằng cách giải chính bài toán đó trên phần nhỏ hơn.</p></div>
+          </div>
+
+          <h3 id="giai-thua">Ví dụ của slide: factorial</h3>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">factorial (slide)</span></div>
+<pre data-lang="pseudo"><code>int factorial(int number){
+    if (number == 1)
+        return 1;
+    return factorial(number-1)*number;
+}</code></pre>
+          </div>
+          <p>Ở dòng 4, hàm <code>factorial</code> được gọi với đối số là <code>number − 1</code>. BASE CASE được thiết lập bởi hai lệnh ở dòng 2 và dòng 3: khi <code>number == 1</code>, hàm trả về 1 mà không gọi tiếp.</p>
+          <p>Để tính <code>factorial(7)</code> cần <code>factorial(6)</code>, để có <code>factorial(6)</code> cần <code>factorial(5)</code>… cho tới <code>factorial(1) = 1</code>. Sau đó kết quả <strong>truyền ngược lên</strong>: 1 → 2 → 6 → 24 → 120 → 720 → 5040.</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">dq_factorial.c</span></div>
+<pre data-lang="c" data-src="dq_factorial.c"></pre>
+          </div>
+          <div class="output">Calculate factorial(7).
+To get factorial(7), need factorial(6)
+  To get factorial(6), need factorial(5)
+    To get factorial(5), need factorial(4)
+      To get factorial(4), need factorial(3)
+        To get factorial(3), need factorial(2)
+          To get factorial(2), need factorial(1)
+            factorial(1) = 1   &lt;- BASE CASE
+          factorial(2) = 2
+        factorial(3) = 6
+      factorial(4) = 24
+    factorial(5) = 120
+  factorial(6) = 720
+factorial(7) = 5040
+Result: factorial(7) = 5040
+Kiem tra ham cua slide: factorial(10) = 3628800</div>
+          <div class="callout callout--info"><span class="callout__label">Đính chính slide</span><p>Slide 16 ghi <em>"factorial(7) = factorial(1) * factorial(2) * … * factorial(7)"</em> và <em>"Result: factorial(7) = 3628800"</em>. Đúng phải là <strong>factorial(7) = 1 · 2 · 3 · 4 · 5 · 6 · 7 = 5040</strong>. Con số 3628800 là <code>factorial(10)</code>. Phần "To get factorial(7), need factorial(6)…" trên slide thì đúng.</p></div>
+
+          <h3 id="call-stack">Call stack: máy nhớ các lời gọi đang dở thế nào</h3>
+          <p>Mỗi lần gọi hàm, máy <strong>push</strong> một khung (frame) chứa tham số và biến cục bộ lên <strong>call stack</strong> — đúng cấu trúc stack của chương 06. <code>factorial(7)</code> chưa tính xong vì đang chờ <code>factorial(6)</code>, nên khung của nó nằm yên bên dưới. Khi một lời gọi <code>return</code>, khung của nó bị <strong>pop</strong> và máy quay lại khung ngay dưới. Lời gọi cuối cùng (base case) lại là lời gọi xong <strong>đầu tiên</strong> — LIFO.</p>
+          <p>Nhập <code>number</code> rồi bấm từng bước. Ô ngoài cùng bên phải là đỉnh call stack.</p>
+          <div class="stepper" data-stepper="fact" data-params="value" data-value-label="number" data-value="5" data-title="Chạy tay: call stack của factorial (tím = base case, xanh = đã trả về)"></div>
+          <div class="callout callout--warn"><span class="callout__label">Bẫy hay gặp</span><p>Gọi <code>factorial(0)</code> hoặc số âm: <code>number</code> không bao giờ bằng 1, hàm gọi mãi <code>factorial(-1)</code>, <code>factorial(-2)</code>… cho đến khi call stack tràn → chương trình bị dừng (<em>stack overflow</em>; Visual Studio báo lỗi <code>0xC00000FD</code>). Base case an toàn hơn: <code>if (number &lt;= 1) return 1;</code>.</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Đoán output — in trước hay in sau lời gọi?</h4><span class="exercise__level">3 phút</span></div>
+            <div class="exercise__body">
+              <p>Hai hàm chỉ khác nhau ở vị trí lệnh <code>printf</code>. <code>down(3)</code> và <code>up(3)</code> in ra gì?</p>
+              <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">C</span></div>
+<pre data-lang="pseudo"><code>void down(int n) { if (n == 0) return; printf("%d ", n); down(n - 1); }
+void up(int n)   { if (n == 0) return; up(n - 1); printf("%d ", n); }</code></pre>
+              </div>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p><code>down(3)</code> in <strong>3 2 1</strong>: mỗi lời gọi in số của mình <em>trước</em> khi đi xuống.</p>
+                <p><code>up(3)</code> in <strong>1 2 3</strong>: <code>up(3)</code> phải chờ <code>up(2)</code> xong mới in, <code>up(2)</code> chờ <code>up(1)</code>… nên <code>up(1)</code> in đầu tiên, lúc các khung lần lượt quay lên. Đây là mẹo của bài về nhà 2.1 (in mảng từ đầu đến cuối).</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Đệ quy là gì</p>
+            <details><summary>Đệ quy có nhanh hơn vòng lặp không?</summary><div class="ans"><p>Thường là <strong>không</strong>: mỗi lời gọi hàm tốn thêm chi phí tạo khung trên call stack, và đệ quy sâu còn tốn bộ nhớ O(n). Lợi ích của đệ quy là code <strong>ngắn và dễ đọc</strong> khi bài toán tự nhiên có cấu trúc lồng nhau (cây, chia để trị), như câu trích của Wengrow.</p></div></details>
+            <details><summary>Một hàm có thể có nhiều base case không?</summary><div class="ans"><p>Có, và thường gặp: Fibonacci cần <code>F(1)</code> và <code>F(2)</code>; hàm <code>P(n)</code> ở bài về nhà 1.4 có tới 3 base case vì công thức dùng <code>P(n − 3)</code>. Quy tắc: công thức lùi về bao xa thì cần đủ base case để mọi nhánh đều chạm đáy.</p></div></details>
+            <details><summary><code>factorial(13)</code> ra số âm — đệ quy sai à?</summary><div class="ans"><p>Không, do <strong>tràn số <code>int</code></strong>: 13! = 6 227 020 800 lớn hơn giới hạn khoảng 2,1 tỉ của <code>int</code>. Dùng <code>long long</code> tính được đến 20!.</p></div></details>
+            <details><summary>Hai hàm gọi qua lại nhau (A gọi B, B gọi A) có tính là đệ quy không?</summary><div class="ans"><p>Có, gọi là <em>đệ quy tương hỗ</em> (mutual recursion). Môn học chủ yếu dùng đệ quy trực tiếp; cách đọc vẫn là tìm base case trước.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 03 Đọc hàm đệ quy 4 bước ========== -->
+        <section id="doc-4-buoc">
+          <h2 data-toc="Đọc hàm đệ quy — 4 bước"><span class="sec">03</span>Đọc một hàm đệ quy — 4 bước</h2>
+          <p class="lead">Slide: <strong>There are 4 steps to read a recursive function.</strong> Đây là quy trình mà mọi bài thực hành và bài về nhà của chương đều yêu cầu ("phân tích theo quy trình 4 bước").</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Bước</th><th>Tên trên slide</th><th>Câu hỏi phải trả lời</th></tr></thead>
+              <tbody>
+                <tr><td><strong>01</strong></td><td>Identify base case</td><td>Xác định BASE CASE trong hàm là gì?</td></tr>
+                <tr><td><strong>02</strong></td><td>What happens to base case?</td><td>Xác định kết quả (output) của hàm ứng với BASE CASE.</td></tr>
+                <tr><td><strong>03</strong></td><td>Before the base case</td><td>Trường hợp nằm <strong>đằng trước</strong> BASE CASE xảy ra khi nào?</td></tr>
+                <tr><td><strong>04</strong></td><td>Before before and before…</td><td>Xác định <strong>một</strong> trường hợp nằm trước, tính từ trường hợp tại bước 3.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ý tưởng: thay vì đọc từ trên xuống (đi vào lời gọi lồng nhau đến rối đầu), ta đọc <strong>từ đáy lên</strong> — bắt đầu từ trường hợp đơn giản nhất, rồi tính dần các trường hợp lớn hơn bằng kết quả đã có. Sau bước 4, thường đã nhìn ra quy luật.</p>
+
+          <h3 id="vi-du-4-buoc">Đáp án mẫu của slide: factorial</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Bước</th><th>Trả lời</th></tr></thead>
+              <tbody>
+                <tr><td>01. Base case</td><td><code>number = 1</code></td></tr>
+                <tr><td>02. Result of base case</td><td><code>factorial(1) = 1</code></td></tr>
+                <tr><td>03. Before base case</td><td><code>number = 2</code>; <code>factorial(2) = factorial(1) * 2 = 2</code></td></tr>
+                <tr><td>04. Before before</td><td><code>number = 3</code>; <code>factorial(3) = factorial(2) * 3 = 6</code></td></tr>
+                <tr><td>→ Quy luật</td><td><code>factorial(n) = 1 · 2 · … · n = n!</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout--exam"><span class="callout__label">Hay ra thi</span><p>Đề cho một hàm đệ quy lạ, hỏi "hàm làm gì" hoặc "<code>f(5)</code> bằng bao nhiêu". Đừng lần từ <code>f(5)</code> xuống — hãy viết một bảng từ base case lên: <code>f(1), f(2), f(3), …</code>. Vừa nhanh, vừa ít sai, vừa đúng quy trình người chấm mong đợi.</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Dùng 4 bước đọc một hàm lạ</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">C</span></div>
+<pre data-lang="pseudo"><code>int h(int n) {
+    if (n == 0) return 0;
+    return n % 10 + h(n / 10);
+}</code></pre>
+              </div>
+              <p>Phân tích 4 bước. Hàm làm gì? <code>h(2024)</code> bằng bao nhiêu?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>01. Base case: <code>n == 0</code>. 02. <code>h(0) = 0</code>. 03. Trước base case là các số có <strong>1 chữ số</strong> (vì <code>n / 10 == 0</code>): <code>h(7) = 7 + h(0) = 7</code>. 04. Số có 2 chữ số: <code>h(35) = 5 + h(3) = 5 + 3 = 8</code>.</p>
+                <p>Quy luật: <code>h(n)</code> là <strong>tổng các chữ số</strong> của n. <code>h(2024) = 4 + 2 + 0 + 2 = 8</code>. Để ý "trước base case" ở đây không phải <code>n = 1</code> mà là cả nhóm số 1 chữ số — bước 3 hỏi "trường hợp nào gọi thẳng vào base case".</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — 4 bước</p>
+            <details><summary>Bước 4 chỉ cần tính <strong>một</strong> trường hợp thôi à?</summary><div class="ans"><p>Slide yêu cầu "xác định <strong>một</strong> trường hợp nằm trước". Nhưng nếu chưa thấy quy luật thì cứ tính thêm vài trường hợp nữa (bước 4 lặp lại — "before before and before…"). Khi đi thi, ghi đủ 4 bước rồi kết luận quy luật là đủ ý.</p></div></details>
+            <details><summary>Hàm có hai base case thì bước 1–2 ghi thế nào?</summary><div class="ans"><p>Ghi cả hai: "Base case: n == 1 và n == 2; F(1) = 1, F(2) = 1". Bước 3 là trường hợp đầu tiên <em>dùng</em> các base case đó (F(3) = F(2) + F(1) = 2).</p></div></details>
+            <details><summary>Làm sao chắc quy luật mình đoán là đúng?</summary><div class="ans"><p>Kiểm tra thêm một giá trị bằng cả công thức đoán lẫn định nghĩa đệ quy. Muốn chặt chẽ thì chứng minh quy nạp: đúng ở base case, và nếu đúng với n − 1 thì công thức đệ quy cho ra đúng với n. Bài về nhà 1 còn yêu cầu cài lại bằng vòng lặp — chạy hai bản cùng lúc và so kết quả là cách kiểm tra rất tốt.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 04 Đệ quy và vòng lặp ========== -->
+        <section id="de-quy-vong-lap">
+          <h2 data-toc="Đệ quy ↔ vòng lặp"><span class="sec">04</span>Đệ quy và vòng lặp</h2>
+          <p>Bài về nhà 1 yêu cầu "cài đặt lại bằng kỹ thuật không đệ quy". Cách làm chung: bắt đầu từ <strong>base case</strong> (bước 1–2) và đi <strong>lên</strong> bằng vòng lặp, giống hệt cách bạn điền bảng ở quy trình 4 bước.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Đệ quy</th><th>Vòng lặp tương ứng</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">if (n == 1) return 1;
+return factorial(n-1)*n;</td><td class="mono">int r = 1;            // base case
+for (i = 2; i &lt;= n; i++)
+    r = r * i;        // đi lên từng bước</td></tr>
+                <tr><td class="mono">if (n == 1 || n == 2) return 1;
+return F(n-1) + F(n-2);</td><td class="mono">prev = 1; cur = 1;    // F(1), F(2)
+for (i = 3; i &lt;= n; i++) {
+    next = prev + cur; prev = cur; cur = next;
+}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="fibonacci">Khi đệ quy "ngây thơ" rất chậm: Fibonacci</h3>
+          <p>Hàm <code>F(n) = F(n−1) + F(n−2)</code> gọi đệ quy <strong>hai lần</strong>. <code>F(5)</code> gọi <code>F(4)</code> và <code>F(3)</code>; nhưng <code>F(4)</code> lại gọi <code>F(3)</code> lần nữa… Cùng một giá trị bị tính đi tính lại. Bấm từng bước và để ý dòng "Tính lặp lại" ở cuối.</p>
+          <div class="stepper" data-stepper="fib" data-params="value" data-value-label="n" data-value="5" data-title="Chạy tay: call stack của F(n) — Fibonacci đệ quy (n ≤ 7)"></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>n</th><th>5</th><th>10</th><th>20</th><th>30</th><th>40</th></tr></thead>
+              <tbody>
+                <tr><td>Số lời gọi của F(n) đệ quy</td><td>9</td><td>109</td><td>13 529</td><td>1 664 079</td><td>204 668 309</td></tr>
+                <tr><td>Số vòng lặp của bản không đệ quy</td><td>3</td><td>8</td><td>18</td><td>28</td><td>38</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Số lời gọi của bản đệ quy tăng theo hàm mũ (khoảng 1,6<sup>n</sup>), bản vòng lặp chỉ O(n). Với n = 40, bản đệ quy chạy cỡ một giây, bản vòng lặp tức thì.</p>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Đếm số lời gọi</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Gọi <code>C(n)</code> là số lời gọi hàm khi tính <code>F(n)</code> bằng đệ quy (tính cả lời gọi đầu tiên). Viết công thức đệ quy cho <code>C(n)</code> rồi tính <code>C(5)</code> và <code>C(6)</code>. Kiểm tra bằng ô chạy tay ở trên.</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p><code>C(1) = C(2) = 1</code> (base case không gọi tiếp). <code>C(n) = 1 + C(n−1) + C(n−2)</code>: chính lời gọi đó, cộng mọi lời gọi của hai nhánh con.</p>
+                <p><code>C(3) = 3</code>, <code>C(4) = 5</code>, <code>C(5) = 9</code>, <code>C(6) = 15</code>, <code>C(7) = 25</code>. Bản thân <code>C(n)</code> cũng là một "hàm đệ quy" — và tăng nhanh y như Fibonacci.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Đệ quy và vòng lặp</p>
+            <details><summary>Có cách giữ đệ quy mà vẫn nhanh không?</summary><div class="ans"><p>Có: <strong>ghi nhớ</strong> (memoization) — lưu kết quả <code>F(k)</code> vào mảng <code>memo[k]</code> lần đầu tính, lần sau trả về luôn. Mỗi <code>F(k)</code> chỉ tính một lần → O(n). Đây là ý tưởng của quy hoạch động, môn học sau sẽ gặp lại.</p></div></details>
+            <details><summary>Bài nào bắt buộc phải dùng đệ quy?</summary><div class="ans"><p>Về lý thuyết, mọi đệ quy đều chuyển được sang vòng lặp (tự dùng một stack thay cho call stack). Nhưng với cây (chương 10) hoặc quick sort (chương 08), đệ quy ngắn gọn hơn hẳn nên gần như ai cũng viết đệ quy.</p></div></details>
+            <details><summary>"Đệ quy đuôi" là gì?</summary><div class="ans"><p>Là khi lời gọi đệ quy là việc <strong>cuối cùng</strong> hàm làm (<code>return f(...)</code>, không nhân/cộng gì thêm sau đó), ví dụ <code>linearSearch</code> ở bài về nhà 2.2. Trình biên dịch có thể tối ưu nó thành vòng lặp (không tốn call stack). <code>factorial</code> của slide <em>không</em> phải đệ quy đuôi vì còn phải nhân <code>* number</code> sau khi lời gọi trả về.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 05 Độ phức tạp ========== -->
+        <section id="do-phuc-tap">
+          <h2 data-toc="Độ phức tạp"><span class="sec">05</span>Độ phức tạp của hàm đệ quy</h2>
+          <p>Cách đếm: <strong>(số lời gọi)</strong> × <strong>(số bước trong mỗi lời gọi, không tính lời gọi con)</strong>. Bộ nhớ phụ = <strong>độ sâu</strong> lớn nhất của call stack. Slide không có phần này; bảng dưới là phần bổ sung.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Hàm</th><th>Số lời gọi</th><th>Thời gian</th><th>Độ sâu (bộ nhớ)</th></tr></thead>
+              <tbody>
+                <tr><td><code>factorial(n)</code>, <code>sum(a, n)</code>, <code>printArray</code></td><td>n</td><td><strong>O(n)</strong></td><td>O(n)</td></tr>
+                <tr><td>Linear search đệ quy</td><td>tối đa n + 1</td><td><strong>O(n)</strong></td><td>O(n)</td></tr>
+                <tr><td>Binary search đệ quy</td><td>tối đa ⌊log₂ n⌋ + 2</td><td><strong>O(log n)</strong></td><td>O(log n)</td></tr>
+                <tr><td><code>F(n)</code> Fibonacci đệ quy</td><td>2·F(n) − 1 ≈ 1,6<sup>n</sup></td><td><strong>O(2<sup>n</sup>)</strong></td><td>O(n)</td></tr>
+                <tr><td><code>F(n)</code> bằng vòng lặp</td><td>—</td><td>O(n)</td><td>O(1)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout--tip"><span class="callout__label">Mẹo thi</span><p>Một lời gọi đệ quy, n giảm 1 mỗi lần → O(n). Một lời gọi, n giảm <strong>một nửa</strong> → O(log n). <strong>Hai</strong> lời gọi, mỗi lần n giảm 1 hoặc 2 → hàm mũ. Ba mẫu này đủ cho gần hết bài tập của chương.</p></div>
+        </section>
+
+        <!-- ========== 06 Bẫy ========== -->
+        <section id="bay">
+          <h2 data-toc="Bẫy hay gặp"><span class="sec">06</span>Bẫy hay gặp khi thi</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lỗi</th><th>Hậu quả</th><th>Cách đúng</th></tr></thead>
+              <tbody>
+                <tr><td>Quên base case</td><td>Đệ quy vô hạn → stack overflow</td><td>Viết base case <strong>đầu tiên</strong> trong hàm</td></tr>
+                <tr><td>Base case không bao giờ chạm tới (<code>factorial(0)</code>, đối số âm)</td><td>Như trên</td><td>Dùng <code>&lt;=</code> thay cho <code>==</code> khi hợp lý; kiểm tra đầu vào</td></tr>
+                <tr><td>Gọi đệ quy với đối số không nhỏ đi (<code>f(n)</code> gọi <code>f(n)</code>)</td><td>Vô hạn</td><td>Mỗi lời gọi phải tiến gần base case</td></tr>
+                <tr><td>Thiếu base case khi công thức lùi 2–3 bậc</td><td><code>F(0)</code>, <code>F(-1)</code> … vô hạn</td><td>Đủ base case cho mọi nhánh</td></tr>
+                <tr><td>Quên <code>return</code> trước lời gọi đệ quy: <code>sum(a, n - 1) + a[n - 1];</code></td><td>Hàm trả về giá trị rác</td><td><code>return sum(a, n - 1) + a[n - 1];</code></td></tr>
+                <tr><td>Tổng phân số viết <code>1 / n</code></td><td>Chia nguyên → bằng 0 với n ≥ 2</td><td><code>1.0 / n</code>, hàm trả về <code>double</code></td></tr>
+                <tr><td>In mảng: <code>printf</code> đặt trước lời gọi khi cần in đầu→cuối với tham số n</td><td>In ngược thứ tự</td><td>Gọi đệ quy trước, in <code>a[n - 1]</code> sau</td></tr>
+                <tr><td>Đệ quy quá sâu (n = 1 000 000)</td><td>Tràn call stack dù code đúng</td><td>Dùng vòng lặp cho n rất lớn</td></tr>
+                <tr><td>Tràn số: <code>factorial(13)</code>, <code>P(11)</code> kiểu <code>int</code></td><td>Kết quả âm / sai</td><td><code>long long</code>, hoặc giới hạn n</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 07 Thực hành ========== -->
+        <section id="bai-tap-lop">
+          <h2 data-toc="Bài thực hành"><span class="sec">07</span>Bài thực hành (Practices)</h2>
+          <p>Đề giữ nguyên theo slide. Lời giải đã biên dịch bằng Visual Studio (MSVC, <code>/W4</code>) và chạy đúng; test case do website tự soạn vì slide không cho.</p>
+
+          <!-- Practice 1 -->
+          <div class="exercise" id="bt-lop-1">
+            <div class="exercise__head"><span class="exercise__tag">Practice 1</span><h3 class="exercise__title" id="bt1" data-toc="Practice 1 · sum(a, n)">Phân tích hàm <code>sum(a, n)</code></h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cho hàm đệ quy <code>int sum(int a[], int n){...}</code> với chức năng tính tổng tất cả phần tử của mảng số nguyên <code>a</code>, kích thước là <code>n</code>.</p>
+              <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">C</span></div>
+<pre data-lang="pseudo"><code>int sum(int a[], int n){
+    if (n==1)
+        return a[0];
+    return sum(a,n-1) + a[n-1];
+}</code></pre>
+              </div>
+              <ol>
+                <li>BASE CASE là gì?</li>
+                <li>Xác định kết quả (output) của hàm ứng với BASE CASE.</li>
+                <li>Trường hợp nằm đằng trước BASE CASE xảy ra khi nào?</li>
+                <li>Xác định <strong>một</strong> trường hợp nằm trước tính từ trường hợp tại bước 3.</li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Base case nằm ở dòng có <code>return</code> mà không gọi <code>sum</code>. "Trước base case" là lời gọi mà bên trong nó gọi thẳng <code>sum(a, 1)</code>.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th>Bước</th><th>Trả lời</th></tr></thead>
+                  <tbody>
+                    <tr><td>01. Base case</td><td><code>n == 1</code> (mảng chỉ còn 1 phần tử)</td></tr>
+                    <tr><td>02. Kết quả</td><td><code>sum(a, 1) = a[0]</code></td></tr>
+                    <tr><td>03. Trước base case</td><td><code>n = 2</code>: <code>sum(a, 2) = sum(a, 1) + a[1] = a[0] + a[1]</code></td></tr>
+                    <tr><td>04. Trước nữa</td><td><code>n = 3</code>: <code>sum(a, 3) = sum(a, 2) + a[2] = a[0] + a[1] + a[2]</code></td></tr>
+                    <tr><td>→ Kết luận</td><td><code>sum(a, n) = a[0] + a[1] + … + a[n − 1]</code>: đúng là tổng cả mảng</td></tr>
+                  </tbody>
+                </table></div>
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">dq_lop1_sum.c</span></div>
+<pre data-lang="c" data-src="dq_lop1_sum.c"></pre></div>
+                <div class="output">5
+3 -1 4 1 5
+sum = 12</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Practice 1</p>
+            <details><summary>Gọi <code>sum(a, 0)</code> (mảng rỗng) thì sao?</summary><div class="ans"><p>Hàm gọi <code>sum(a, -1)</code>, <code>sum(a, -2)</code>… không bao giờ gặp <code>n == 1</code> → stack overflow. Nếu muốn hỗ trợ mảng rỗng, đổi base case thành <code>if (n == 0) return 0;</code> — vẫn đúng với mọi n ≥ 1.</p></div></details>
+            <details><summary>Sao không cộng <code>a[n]</code>?</summary><div class="ans"><p>Mảng n phần tử có chỉ số từ 0 đến n − 1; <code>a[n]</code> nằm ngoài mảng. Phần tử <em>cuối</em> của đoạn n phần tử đầu là <code>a[n − 1]</code>.</p></div></details>
+            <details><summary>Truyền <code>a</code> vào mỗi lời gọi có sao chép cả mảng không?</summary><div class="ans"><p>Không. Trong C, mảng truyền vào hàm thực chất là <strong>con trỏ</strong> tới phần tử đầu — mỗi khung chỉ tốn vài byte cho con trỏ, dù mảng dài bao nhiêu.</p></div></details>
+          </div>
+
+          <!-- Practice 2 -->
+          <div class="exercise" id="bt-lop-2">
+            <div class="exercise__head"><span class="exercise__tag">Practice 2</span><h3 class="exercise__title" id="bt2" data-toc="Practice 2 · Tổng và hệ thức">Viết hàm đệ quy cho các tổng và hệ thức</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Viết hàm đệ quy để tính các tổng và hệ thức đệ quy sau (mỗi hàm theo quy trình 4 bước).</p>
+              <ol>
+                <li><code>S(n) = 1 + 1/2 + 1/3 + … + 1/n</code></li>
+                <li><code>S(n) = 1/2 + 1/4 + … + 1/(2n)</code></li>
+                <li><code>S(n) = 1/2 + 2/3 + 3/4 + … + n/(n+1)</code></li>
+                <li><code>f(0) = 2; f(1) = 3; f(n) = 6*f(n-1) - 9*f(n-2)</code></li>
+              </ol>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test (tự soạn)</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">1</td><td class="mono">S1(1) = 1.000000
+S2(1) = 0.500000
+S3(1) = 0.500000
+f(1) = 3</td></tr>
+                  <tr><td>2</td><td class="mono">5</td><td class="mono">S1(5) = 2.283333
+S2(5) = 1.141667
+S3(5) = 3.550000
+f(5) = -729</td></tr>
+                  <tr><td>3</td><td class="mono">10</td><td class="mono">S1(10) = 2.928968
+S2(10) = 1.464484
+S3(10) = 7.980123
+f(10) = -472392</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Với tổng: base case là số hạng đầu tiên (<code>n = 1</code>), và <code>S(n) = S(n − 1) + (số hạng thứ n)</code>. Số hạng thứ n của tổng 2 là <code>1/(2n)</code>, của tổng 3 là <code>n/(n+1)</code>. Nhớ chia số thực. Hệ thức 4 cho sẵn công thức, chỉ cần đủ <strong>hai</strong> base case.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th>Hàm</th><th>01–02. Base case</th><th>03. Trước base case</th><th>04. Trước nữa</th></tr></thead>
+                  <tbody>
+                    <tr><td>S1</td><td><code>n = 1 → 1</code></td><td><code>S1(2) = 1 + 1/2 = 1,5</code></td><td><code>S1(3) = 1,5 + 1/3 ≈ 1,8333</code></td></tr>
+                    <tr><td>S2</td><td><code>n = 1 → 1/2</code></td><td><code>S2(2) = 1/2 + 1/4 = 0,75</code></td><td><code>S2(3) = 0,75 + 1/6 ≈ 0,9167</code></td></tr>
+                    <tr><td>S3</td><td><code>n = 1 → 1/2</code></td><td><code>S3(2) = 1/2 + 2/3 ≈ 1,1667</code></td><td><code>S3(3) ≈ 1,1667 + 3/4 ≈ 1,9167</code></td></tr>
+                    <tr><td>f</td><td><code>f(0) = 2</code>, <code>f(1) = 3</code></td><td><code>f(2) = 6·3 − 9·2 = 0</code></td><td><code>f(3) = 6·0 − 9·3 = −27</code></td></tr>
+                  </tbody>
+                </table></div>
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">dq_lop2_sums.c</span></div>
+<pre data-lang="c" data-src="dq_lop2_sums.c"></pre></div>
+                <div class="output">5
+S1(5) = 2.283333
+S2(5) = 1.141667
+S3(5) = 3.550000
+f(5) = -729</div>
+                <p>Kiểm tra hệ thức 4 bằng công thức đóng: <code>f(n) = (2 − n) · 3<sup>n</sup></code> → <code>f(5) = −3 · 243 = −729</code> ✓. Để ý <code>S2(n) = S1(n) / 2</code>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Practice 2</p>
+            <details><summary>S1(5) ra 1.000000?</summary><div class="ans"><p>Bạn viết <code>1 / n</code>: hai số nguyên chia nhau là chia nguyên, <code>1 / 2 == 0</code>. Viết <code>1.0 / n</code> hoặc <code>(double)1 / n</code>. Tương tự ở tổng 3: <code>(double)n / (n + 1)</code>.</p></div></details>
+            <details><summary>Hàm <code>f</code> chạy rất chậm với n = 40?</summary><div class="ans"><p>Giống Fibonacci: hai lời gọi đệ quy mỗi lần → số lời gọi tăng theo hàm mũ. Đề yêu cầu viết đệ quy nên vẫn đúng; muốn nhanh thì dùng vòng lặp nhớ 2 giá trị trước, hoặc công thức <code>(2 − n)·3<sup>n</sup></code>.</p></div></details>
+            <details><summary>Vì sao <code>f</code> trả về <code>long long</code>?</summary><div class="ans"><p>|f(n)| tăng nhanh: f(20) ≈ −6,3·10<sup>10</sup>, vượt giới hạn <code>int</code>. Với test nhỏ thì <code>int</code> cũng đủ, nhưng <code>long long</code> an toàn hơn (in bằng <code>%lld</code>).</p></div></details>
+            <details><summary>In ra bao nhiêu chữ số thập phân?</summary><div class="ans"><p>Đề không quy định. Lời giải dùng <code>%.6f</code> (mặc định của <code>printf</code>). Nếu lớp có quy ước khác (ví dụ 2 chữ số), sửa định dạng cho đúng.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 08 Bài tập về nhà ========== -->
+        <section id="bai-tap-ve-nha">
+          <h2 data-toc="Bài tập về nhà"><span class="sec">08</span>Bài tập về nhà</h2>
+          <p>Đề giữ nguyên theo slide. Slide không có test case; mọi test dưới đây là <strong>tự soạn</strong>.</p>
+
+          <!-- HW1 -->
+          <div class="exercise" id="hw1">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 01</span><h3 class="exercise__title" id="hw-1" data-toc="HW 01 · Phân tích 4 hàm">Phân tích 4 hàm đệ quy, cài lại không đệ quy</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Phân tích các hàm đệ quy sau theo quy trình 4 bước rồi sau đó cài đặt lại bằng kỹ thuật không đệ quy.</p>
+              <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">C</span></div>
+<pre data-lang="pseudo"><code>// 01.                          // 02.
+int f(int n)                    float g(int n)
+{                               {
+    if (n == 1)                     if (n == 1)
+        return 1;                       return 1.0;
+    return f(n-1)*2;                return n * n + g(n - 1);
+}                               }
+
+// 03.                          // 04.
+int F(int n)                    int P(int n)
+{                               {
+    if (n == 1) return 1;           if (n == 0) return 1;
+    if (n == 2) return 1;           if (n == 1) return 2;
+    return F(n-1)+F(n-2);           if (n == 2) return 3;
+}                                   return P(n-1)*P(n-3);
+                                }</code></pre>
+              </div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Lập bảng giá trị từ base case lên cho từng hàm (n = 1, 2, 3, 4, 5) — quy luật sẽ lộ ra. Bản không đệ quy: khởi tạo biến bằng giá trị base case rồi dùng vòng <code>for</code> đi lên; hàm nào dùng k giá trị trước thì nhớ k biến.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th>Hàm</th><th>01–02. Base case</th><th>03. Trước base case</th><th>04. Trước nữa</th><th>Kết luận</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>f</code></td><td><code>n = 1 → 1</code></td><td><code>f(2) = f(1)·2 = 2</code></td><td><code>f(3) = 4</code></td><td><code>f(n) = 2<sup>n−1</sup></code></td></tr>
+                    <tr><td><code>g</code></td><td><code>n = 1 → 1.0</code></td><td><code>g(2) = 4 + 1 = 5</code></td><td><code>g(3) = 9 + 5 = 14</code></td><td><code>1² + 2² + … + n² = n(n+1)(2n+1)/6</code></td></tr>
+                    <tr><td><code>F</code></td><td><code>n = 1, 2 → 1</code></td><td><code>F(3) = 1 + 1 = 2</code></td><td><code>F(4) = 2 + 1 = 3</code></td><td>Dãy Fibonacci 1 1 2 3 5 8 13 21 …</td></tr>
+                    <tr><td><code>P</code></td><td><code>P(0)=1, P(1)=2, P(2)=3</code></td><td><code>P(3) = P(2)·P(0) = 3</code></td><td><code>P(4) = P(3)·P(1) = 6</code></td><td>3, 6, 18, 54, 324, 5832 … tăng rất nhanh</td></tr>
+                  </tbody>
+                </table></div>
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">dq_hw1_analyze.c</span></div>
+<pre data-lang="c" data-src="dq_hw1_analyze.c"></pre></div>
+                <div class="output"> n | f(n) loop |   g(n)   loop  | F(n) loop |  P(n)   loop
+ 1 |    1    1 |    1.0    1.0 |    1    1 |      2      2
+ 2 |    2    2 |    5.0    5.0 |    1    1 |      3      3
+ 3 |    4    4 |   14.0   14.0 |    2    2 |      3      3
+ 4 |    8    8 |   30.0   30.0 |    3    3 |      6      6
+ 5 |   16   16 |   55.0   55.0 |    5    5 |     18     18
+ 6 |   32   32 |   91.0   91.0 |    8    8 |     54     54
+ 7 |   64   64 |  140.0  140.0 |   13   13 |    324    324
+ 8 |  128  128 |  204.0  204.0 |   21   21 |   5832   5832</div>
+                <p>Hai cột của mỗi hàm luôn bằng nhau: bản vòng lặp đã cài đúng.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 01</p>
+            <details><summary>Hàm <code>g</code> trả về <code>float</code> mà <code>n * n</code> là số nguyên — có vấn đề gì không?</summary><div class="ans"><p><code>n * n</code> tính kiểu <code>int</code> rồi được cộng với <code>g(n − 1)</code> kiểu <code>float</code> → tự chuyển sang <code>float</code>. Với n nhỏ thì đúng tuyệt đối. Chỉ lưu ý <code>float</code> chỉ chính xác khoảng 7 chữ số, n rất lớn sẽ bị làm tròn.</p></div></details>
+            <details><summary>Gọi <code>P(3)</code> có cần <code>P(0)</code> không? Vì sao phải có 3 base case?</summary><div class="ans"><p>Có: <code>P(3) = P(2) · P(0)</code>. Công thức lùi về <code>n − 3</code>, nên mọi n từ 3 trở lên đều có thể chạm 0, 1 hoặc 2. Thiếu một trong ba base case, có nhánh sẽ đi xuống số âm mãi.</p></div></details>
+            <details><summary>Gọi <code>f(0)</code> hoặc <code>F(0)</code> thì sao?</summary><div class="ans"><p>Cả hai đều đệ quy vô hạn (<code>f(−1)</code>, <code>f(−2)</code>…), vì base case chỉ bắt <code>n == 1</code>/<code>n == 2</code>. Hàm của đề giả định n ≥ 1; khi phân tích nên ghi rõ điều kiện này.</p></div></details>
+            <details><summary>Vì sao <code>P(11)</code> ra số lạ?</summary><div class="ans"><p>Tràn <code>int</code>: <code>P(10) = 102 036 672</code>, <code>P(11) = P(10) · P(8) ≈ 5,9·10<sup>11</sup></code>. Bảng lời giải chỉ in tới n = 8.</p></div></details>
+          </div>
+
+          <!-- HW2.1 -->
+          <div class="exercise" id="hw2-1">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 02.1</span><h3 class="exercise__title" id="hw-2-1" data-toc="HW 02.1 · In mảng">In mảng đệ quy từ đầu đến cuối</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Viết hàm đệ quy in một mảng số nguyên <code>a</code> có <code>n</code> phần tử theo thứ tự từ <code>a[0]</code> đến <code>a[n-1]</code> (<strong>đầu đến cuối</strong>), rồi cài đặt chương trình C để kiểm tra kết quả.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Nhớ phần Thử nhanh "in trước hay in sau lời gọi". Nếu hàm nhận <code>n</code> và in <code>a[n − 1]</code>, phải gọi đệ quy cho <code>n − 1</code> phần tử <strong>trước</strong>, rồi mới in.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">dq_hw2_print.c</span></div>
+<pre data-lang="c" data-src="dq_hw2_print.c"></pre></div>
+                <div class="output">5
+3 -1 4 1 5
+3 -1 4 1 5
+5 1 4 -1 3</div>
+                <p>Dòng thứ hai của output là <code>printReverse</code> — cùng hàm, chỉ đổi chỗ hai dòng, để thấy thứ tự thay đổi thế nào.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 02.1</p>
+            <details><summary>Có cách viết khác không dùng "in sau"?</summary><div class="ans"><p>Có: thêm tham số chỉ số <code>i</code>: <code>void printFrom(int a[], int n, int i) { if (i == n) return; printf("%d ", a[i]); printFrom(a, n, i + 1); }</code>, gọi <code>printFrom(a, n, 0)</code>. Cách này in trước rồi mới gọi tiếp.</p></div></details>
+            <details><summary>Base case <code>n == 0</code> không in gì — có thiếu phần tử nào không?</summary><div class="ans"><p>Không. Lời gọi <code>printArray(a, 1)</code> gọi <code>printArray(a, 0)</code> (không in gì) rồi in <code>a[0]</code>. Mọi phần tử từ <code>a[0]</code> đến <code>a[n − 1]</code> đều được in đúng một lần.</p></div></details>
+          </div>
+
+          <!-- HW2.2 -->
+          <div class="exercise" id="hw2-2">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 02.2</span><h3 class="exercise__title" id="hw-2-2" data-toc="HW 02.2 · Linear search đệ quy">Linear search đệ quy</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Dựa trên thuật toán Linear Search, hãy cài đặt một hàm đệ quy để tìm một phần tử trong mảng số nguyên <code>a</code> và xuất ra chỉ số của phần tử đó.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test (tự soạn)</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">6
+-1 3 12 27 36 100
+12</td><td class="mono">2</td></tr>
+                  <tr><td>2</td><td class="mono">5
+7 3 3 9 3
+3</td><td class="mono">1</td></tr>
+                  <tr><td>3</td><td class="mono">3
+1 2 3
+9</td><td class="mono">Not found!</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Thêm tham số <code>i</code> — vị trí đang xét. Hai base case: hết mảng (<code>i == n</code>) và tìm thấy (<code>a[i] == x</code>). Còn lại: tìm tiếp từ <code>i + 1</code>.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">dq_hw2_linear.c</span></div>
+<pre data-lang="c" data-src="dq_hw2_linear.c"></pre></div>
+                <div class="output">5
+7 3 3 9 3
+3
+1</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 02.2</p>
+            <details><summary>Viết <code>linearSearch(a, n − 1, x)</code> (xét <code>a[n − 1]</code>, giảm n) có được không?</summary><div class="ans"><p>Được, nhưng hàm sẽ tìm từ <strong>cuối</strong> mảng lên, nên trả về vị trí xuất hiện <em>cuối cùng</em> (test 2 ra 4 thay vì 1). Đề không nói rõ lấy vị trí nào; lời giải giữ đúng hướng của linear search (từ đầu đến cuối).</p></div></details>
+            <details><summary>Thứ tự hai base case có quan trọng không?</summary><div class="ans"><p>Có: phải kiểm tra <code>i == n</code> <strong>trước</strong>, nếu không sẽ đọc <code>a[n]</code> ngoài mảng — cùng lý do như điều kiện <code>j &gt;= 0</code> của insertion sort.</p></div></details>
+          </div>
+
+          <!-- HW2.3 -->
+          <div class="exercise" id="hw2-3">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 02.3</span><h3 class="exercise__title" id="hw-2-3" data-toc="HW 02.3 · Pop/Get đệ quy">Lấy hết phần tử stack và queue bằng đệ quy</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <ol type="a">
+                <li>Cho một <strong>stack</strong> đầy có 20 phần tử. Hãy viết hàm đệ quy để pop lần lượt các phần tử từ stack cho đến khi stack rỗng.</li>
+                <li>Áp dụng tương tự với <strong>queue</strong>.</li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Dùng lại stack/queue của chương 06. Base case: cấu trúc rỗng. Mỗi lời gọi lấy ra <strong>một</strong> phần tử, in nó, rồi gọi lại chính mình.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">dq_hw2_stackqueue.c</span></div>
+<pre data-lang="c" data-src="dq_hw2_stackqueue.c"></pre></div>
+                <div class="output">Stack pop: 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1
+Queue get: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+Con lai: stack rong, queue rong</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 02.3</p>
+            <details><summary>Đổi thành <code>popAll(s); printf("%d ", pop(s));</code> thì sao?</summary><div class="ans"><p>Sai: lời gọi đầu tiên gọi xuống tới khi stack rỗng, rồi mới quay lên và <code>pop</code> trên stack <strong>rỗng</strong> → đọc rác. Phải pop (lấy phần tử) <em>trước</em> khi gọi đệ quy.</p></div></details>
+            <details><summary>Muốn in stack theo thứ tự đáy → đỉnh mà vẫn làm rỗng stack?</summary><div class="ans"><p>Pop vào biến <code>v</code>, gọi đệ quy, rồi mới in <code>v</code>: <code>int v = pop(s); popAll(s); printf("%d ", v);</code>. Các giá trị được "giữ" trên call stack và in ra theo chiều quay lên — call stack đóng vai một stack thứ hai.</p></div></details>
+          </div>
+
+          <!-- HW2.4 -->
+          <div class="exercise" id="hw2-4">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 02.4</span><h3 class="exercise__title" id="hw-2-4" data-toc="HW 02.4 · Binary search đệ quy">Binary search đệ quy</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Dựa trên thuật toán Binary Search, hãy cài đặt một hàm đệ quy để tìm một phần tử trong mảng số nguyên <code>a</code> và xuất ra chỉ số của phần tử đó.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test (tự soạn, giống chương 02)</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">6
+-1 3 12 27 36 100
+12</td><td class="mono">2</td></tr>
+                  <tr><td>2</td><td class="mono">9
+-17 -16 -10 3 9 10 126 130 290
+290</td><td class="mono">8</td></tr>
+                  <tr><td>3</td><td class="mono">9
+-17 -16 -10 3 9 10 126 130 290
+291</td><td class="mono">Not found!</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Đưa <code>lowerBound</code> và <code>upperBound</code> thành tham số. Vòng <code>while (lowerBound &lt;= upperBound)</code> của chương 02 trở thành base case "đoạn rỗng"; mỗi lần cập nhật cận trở thành một lời gọi đệ quy.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">dq_hw2_binary.c</span></div>
+<pre data-lang="c" data-src="dq_hw2_binary.c"></pre></div>
+                <div class="output">6
+-1 3 12 27 36 100
+12
+2</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 02.4</p>
+            <details><summary>Quên <code>return</code> trước <code>binarySearch(...)</code> trong nhánh else?</summary><div class="ans"><p>Hàm vẫn tìm đúng ở tầng sâu nhất, nhưng kết quả bị bỏ đi — tầng trên trả về giá trị rác. MSVC cảnh báo C4715 "not all control paths return a value". Mọi nhánh đệ quy của hàm có giá trị trả về phải có <code>return</code>.</p></div></details>
+            <details><summary>Bản đệ quy có chậm hơn bản vòng lặp của chương 02 không?</summary><div class="ans"><p>Cùng O(log n) phép so sánh, chỉ thêm chi phí gọi hàm. Với n = 1 000 000 call stack sâu khoảng 21 khung — rất an toàn.</p></div></details>
+          </div>
+
+          <!-- HW3 -->
+          <div class="exercise" id="hw3">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 03</span><h3 class="exercise__title" id="hw-3" data-toc="HW 03 · Hộp thẻ">Bỏ thẻ vào hộp và tính tổng</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Trên bàn học có 20 tấm thẻ có ghi một số ngẫu nhiên từ 1 đến 10 và chắc chắn luôn có ít nhất 1 thẻ có đánh số "1".</p>
+              <p>Bạn A lần lượt bỏ thẻ vào một chiếc hộp cao có thể xếp vừa tối đa 20 tấm thẻ và chỉ dừng lại khi bạn A vừa bỏ tấm thẻ số "1" vào hộp. Biết rằng bạn A không thể đếm được hiện tại đang có bao nhiêu tấm thẻ trong hộp và không cộng các thẻ trong lúc đang bỏ vào hộp.</p>
+              <p>Sau đó, bạn B lấy từng tấm thẻ ra khỏi hộp và cộng số của thẻ vừa bốc với tổng số của các thẻ đã lấy ra trước đó.</p>
+              <ol>
+                <li>Dùng cấu trúc <strong>stack</strong>, một <strong>biến ngẫu nhiên</strong> tượng trưng cho số bốc được và cài đặt <strong>hàm đệ quy để tạo hộp</strong> lưu số của các thẻ lấy được từ biến ngẫu nhiên và <strong>hàm đệ quy để tính tổng</strong> số các thẻ có trong hộp theo mô tả trên.</li>
+                <li>Phân tích hai hàm đệ quy trên theo quy trình 4 bước.</li>
+              </ol>
+              <p class="small">Slide đặt tên hai nhân vật bằng tên người; website đổi thành "bạn A" và "bạn B".</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>"Hộp cao, chỉ lấy được thẻ trên cùng" → stack. "Không đếm được, chỉ dừng khi vừa bỏ thẻ 1" → base case của hàm tạo hộp là <em>thẻ vừa bỏ là 1</em>. "Lấy từng thẻ ra, cộng với tổng các thẻ trước" → <code>tổng = thẻ vừa lấy + tổng phần còn lại</code>, base case là hộp rỗng.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">dq_hw3_cards.c</span></div>
+<pre data-lang="c" data-src="dq_hw3_cards.c"></pre></div>
+                <div class="output">2
+Bo vao hop: 6 7 9 6 5 1
+So the trong hop: 6
+Tong = 34
+Kiem tra bang vong lap: khop
+Hop rong: co</div>
+                <p>Dòng đầu là <em>seed</em> cho bộ sinh số ngẫu nhiên (nhập cùng seed sẽ ra cùng dãy thẻ trên cùng một máy; không nhập thì dùng thời gian hiện tại). Kết quả cụ thể phụ thuộc trình biên dịch.</p>
+                <p><strong>Phân tích 4 bước:</strong></p>
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th>Bước</th><th><code>fillBox</code></th><th><code>sumBox</code></th></tr></thead>
+                  <tbody>
+                    <tr><td>01. Base case</td><td>Thẻ vừa bỏ vào là số 1</td><td>Hộp rỗng</td></tr>
+                    <tr><td>02. Kết quả</td><td>Dừng; hộp có thêm thẻ 1 ở trên cùng</td><td>Trả về 0</td></tr>
+                    <tr><td>03. Trước base case</td><td>Bỏ một thẻ khác 1 (ví dụ 5), rồi lời gọi tiếp theo bốc trúng thẻ 1 → hộp: <code>5 1</code></td><td>Hộp còn 1 thẻ <code>x</code>: <code>x + sumBox(rỗng) = x</code></td></tr>
+                    <tr><td>04. Trước nữa</td><td>Hộp: <code>y 5 1</code> (3 thẻ, chỉ thẻ trên cùng là 1)</td><td>Hộp có 2 thẻ <code>y x</code>: lấy <code>x</code> → <code>x + y</code></td></tr>
+                  </tbody>
+                </table></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 03</p>
+            <details><summary>Nếu bốc ngẫu nhiên mãi không ra số 1 thì sao?</summary><div class="ans"><p>Đề bảo đảm trong 20 thẻ có ít nhất một thẻ số 1, nên bạn A dừng sau tối đa 20 thẻ. Khi mô phỏng bằng <code>rand()</code>, lời giải ép thẻ thứ 20 là số 1 để giữ đúng giả thiết (và hộp không bao giờ tràn). Cách khác: sinh sẵn 20 thẻ trên bàn (có ít nhất một số 1) rồi bốc lần lượt.</p></div></details>
+            <details><summary>Vì sao đề nhấn mạnh "không đếm được" và "không cộng trong lúc bỏ vào"?</summary><div class="ans"><p>Để bạn không dùng biến đếm hay vòng <code>for</code> với số lần biết trước. Điều kiện dừng duy nhất là trạng thái của dữ liệu ("vừa bỏ thẻ 1", "hộp rỗng") — đúng tinh thần base case.</p></div></details>
+            <details><summary><code>sumBox</code> làm rỗng hộp — có sao không?</summary><div class="ans"><p>Đúng như mô tả: bạn B lấy từng thẻ <strong>ra khỏi</strong> hộp. Vì vậy lời giải kiểm tra lại tổng bằng vòng lặp <em>trước khi</em> gọi <code>sumBox</code>.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 09 Trắc nghiệm ========== -->
+        <section id="trac-nghiem">
+          <h2 data-toc="Trắc nghiệm"><span class="sec">09</span>Trắc nghiệm tự kiểm tra</h2>
+          <p>Bảy câu, mỗi câu có giải thích ngay sau khi chọn.</p>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">01</span>Hàm đệ quy thiếu base case khi chạy sẽ…</p>
+            <div class="cq__opts"><button class="opt">A. Trả về 0</button><button class="opt">B. Báo lỗi biên dịch</button><button class="opt">C. Gọi mãi đến khi tràn call stack</button><button class="opt">D. Chạy như vòng lặp bình thường</button></div>
+            <p class="cq__ex">Trình biên dịch không phát hiện được; lúc chạy, mỗi lời gọi chiếm một khung đến khi hết bộ nhớ stack (stack overflow).</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">02</span><code>void m(int n) { if (n == 0) return; m(n - 1); printf("%d ", n); }</code> — <code>m(4)</code> in ra?</p>
+            <div class="cq__opts"><button class="opt">A. 1 2 3 4</button><button class="opt">B. 4 3 2 1</button><button class="opt">C. 0 1 2 3 4</button><button class="opt">D. 4</button></div>
+            <p class="cq__ex">printf nằm sau lời gọi đệ quy nên chạy lúc quay lên: m(1) in trước, m(4) in sau cùng.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">03</span><code>int r(int n) { if (n &lt;= 1) return n; return r(n - 2) + 1; }</code> — <code>r(7)</code> bằng?</p>
+            <div class="cq__opts"><button class="opt">A. 7</button><button class="opt">B. 3</button><button class="opt">C. 1</button><button class="opt">D. 4</button></div>
+            <p class="cq__ex">Từ đáy lên: r(1) = 1, r(3) = 2, r(5) = 3, r(7) = 4.</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">04</span>Tính F(5) (Fibonacci, F(1) = F(2) = 1) bằng đệ quy hai nhánh tốn bao nhiêu lời gọi hàm?</p>
+            <div class="cq__opts"><button class="opt">A. 5</button><button class="opt">B. 9</button><button class="opt">C. 15</button><button class="opt">D. 8</button></div>
+            <p class="cq__ex">C(n) = 1 + C(n−1) + C(n−2), C(1) = C(2) = 1 → C(3) = 3, C(4) = 5, C(5) = 9.</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">05</span>Bộ nhớ phụ của <code>factorial(n)</code> đệ quy là?</p>
+            <div class="cq__opts"><button class="opt">A. O(1)</button><button class="opt">B. O(log n)</button><button class="opt">C. O(n)</button><button class="opt">D. O(n²)</button></div>
+            <p class="cq__ex">Lúc chạm base case có n khung cùng nằm trên call stack.</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">06</span>Trong quy trình 4 bước, bước 3 "Before the base case" với hàm <code>factorial</code> là?</p>
+            <div class="cq__opts"><button class="opt">A. number = 2, factorial(2) = 2</button><button class="opt">B. number = 0</button><button class="opt">C. number = 1, factorial(1) = 1</button><button class="opt">D. number = 7</button></div>
+            <p class="cq__ex">Đúng đáp án mẫu của slide: trường hợp gọi thẳng vào base case là number = 2.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">07</span>Binary search đệ quy trên mảng 1024 phần tử gọi hàm tối đa khoảng bao nhiêu lần?</p>
+            <div class="cq__opts"><button class="opt">A. 1024</button><button class="opt">B. 512</button><button class="opt">C. 32</button><button class="opt">D. 11–12</button></div>
+            <p class="cq__ex">Mỗi lần đoạn tìm giảm một nửa: 1024 → 512 → … → 1 là 11 đoạn, cộng một lời gọi gặp đoạn rỗng.</p></div>
+
+          <p class="cq-score"><span aria-live="polite">Chưa trả lời câu nào</span></p>
+
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Trắc nghiệm</p>
+            <details><summary>Câu 3: sao không lần từ r(7) xuống?</summary><div class="ans"><p>Cũng được: r(7) = r(5) + 1 = r(3) + 2 = r(1) + 3 = 4. Nhưng với hàm phức tạp hơn (hai nhánh), đi từ đáy lên theo 4 bước ít nhầm hơn nhiều.</p></div></details>
+            <details><summary>Câu 3: <code>r(6)</code> bằng bao nhiêu? Base case <code>n &lt;= 1</code> bắt được số chẵn không?</summary><div class="ans"><p>r(6) → r(4) → r(2) → r(0) = 0, nên r(6) = 3. Base case <code>n &lt;= 1</code> bắt cả 0 và 1 nên số chẵn hay lẻ đều dừng. Nếu viết <code>n == 1</code> thì số chẵn sẽ đi xuống âm mãi — bẫy kinh điển.</p></div></details>
+            <details><summary>Chương sau dùng đệ quy thế nào?</summary><div class="ans"><p>Quick sort (chương 08): chọn pivot, phân hoạch, rồi <strong>gọi đệ quy</strong> sắp xếp hai nửa. Base case: đoạn có 0 hoặc 1 phần tử. Cây nhị phân (chương 10) cũng duyệt bằng đệ quy.</p></div></details>
+          </div>
+        </section>

@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<!-- File được sinh bởi tools/make-chapter.py từ content/sap-xep.html — sửa nội dung ở content/, rồi chạy lại script. -->
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chương 05 · Thuật toán sắp xếp — DSA Ôn thi</title>
+  <meta name="description" content="Selection sort (sắp xếp chọn) và Insertion sort (sắp xếp chèn): ý tưởng, các bước, pseudocode, code C, chạy tay từng lượt, đếm comps / swaps / shifts, so sánh với Bubble sort, bài tập tại lớp, bài tập tổng hợp và giải đáp thắc mắc.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Ôn thi">
+  <meta property="og:title" content="Chương 05 · Thuật toán sắp xếp — DSA Ôn thi">
+  <meta property="og:description" content="Selection sort (sắp xếp chọn) và Insertion sort (sắp xếp chèn): ý tưởng, các bước, pseudocode, code C, chạy tay từng lượt, đếm comps / swaps / shifts, so sánh với Bubble sort, bài tập tại lớp, bài tập tổng hợp và giải đáp thắc mắc.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='9' r='3.5'/%3E%3Ccircle cx='9' cy='22' r='3.5'/%3E%3Ccircle cx='23' cy='22' r='3.5'/%3E%3C/g%3E%3Cpath d='M16 9 9 22M16 9l7 13' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/chapter.css">
+</head>
+<body class="">
+  <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html" aria-label="DSA Ôn thi — trang chủ">
+        <svg class="brand__mark" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M13 6.5 6.5 19M13 6.5 19.5 19" stroke="#fff" stroke-width="1.6" fill="none"/>
+          <circle cx="13" cy="6.5" r="3.6" fill="#fff"/><circle cx="6.5" cy="19" r="3.6" fill="#fff"/><circle cx="19.5" cy="19" r="3.6" fill="#fff"/>
+        </svg>
+        <span><span class="brand__name">DSA Ôn thi</span><span class="brand__sub">Cuối kì · 2026</span></span>
+      </a>
+      <div class="site-header__actions">
+        <a class="btn btn--primary" href="#bai-tap-lop">Làm bài tập</a>
+        <button class="icon-btn" id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Mở menu"><span class="menu-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Danh mục và tìm kiếm">
+    <label class="sr-only" for="menu-search">Tìm chương</label>
+    <input class="menu__search" id="menu-search" type="search" placeholder="Tìm chương, thuật toán… (Ctrl K)" autocomplete="off">
+    <p class="menu__label">Các chương</p>
+    <ul class="menu__list">
+      <li data-keywords="array read search insert delete doc chen xoa"><a href="mang.html"><span class="num">01</span>Mảng</a></li>
+      <li data-keywords="binary search ordered array mang co thu tu linear"><a href="tim-kiem-nhi-phan.html"><span class="num">02</span>Tìm kiếm nhị phân</a></li>
+      <li data-keywords="big o do phuc tap complexity dem buoc"><a href="big-o.html"><span class="num">03</span>Big O</a></li>
+      <li data-keywords="bubble sort noi bot sap xep"><a href="bubble-sort.html"><span class="num">04</span>Bubble sort</a></li>
+      <li data-keywords="selection insertion sort sap xep chon chen"><a href="sap-xep.html"><span class="num">05</span>Thuật toán sắp xếp</a></li>
+      <li data-keywords="stack queue ngan xep hang doi lifo fifo push pop"><a href="stack-queue.html"><span class="num">06</span>Stack &amp; Queue</a></li>
+      <li data-keywords="recursion de quy base case call stack"><a href="de-quy.html"><span class="num">07</span>Đệ quy</a></li>
+      <li data-keywords="quick sort partition pivot phan hoach"><a href="quick-sort.html"><span class="num">08</span>Quick sort</a></li>
+      <li data-keywords="linked list node con tro danh sach lien ket"><a href="danh-sach-lien-ket.html"><span class="num">09</span>Danh sách liên kết</a></li>
+      <li data-keywords="binary tree bst cay nhi phan inorder preorder postorder"><a href="cay-nhi-phan.html"><span class="num">10</span>Cây nhị phân</a></li>
+      <li data-keywords="de thi thu exam bam gio"><a href="../de-thi-thu.html"><span class="num">✎</span>Đề thi thử</a></li>
+      <li data-keywords="cheatsheet tom tat in"><a href="../cheatsheet.html"><span class="num">≡</span>Cheatsheet</a></li>
+    </ul>
+    <p class="menu__empty">Không tìm thấy chương phù hợp.</p>
+    <p class="menu__label">Trong chương này</p>
+    <ul class="menu__list">
+      <li><a href="#selection"><span class="num">→</span>Selection sort</a></li>
+      <li><a href="#bai-tap-lop"><span class="num">→</span>Bài tập tại lớp</a></li>
+      <li><a href="#bai-tap-tong-hop"><span class="num">→</span>Bài tập tổng hợp</a></li>
+      <li><a href="#trac-nghiem"><span class="num">→</span>Trắc nghiệm</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero ch-hero" aria-labelledby="ch-title">
+      <canvas class="hero__canvas hero__canvas--back" aria-hidden="true"></canvas>
+      <canvas class="hero__canvas hero__canvas--front" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <ol class="crumbs" aria-label="Đường dẫn">
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li><a href="../index.html#chuong">Các chương</a></li>
+          <li aria-current="page">Chương 05</li>
+        </ol>
+        <h1 class="ch-title" id="ch-title">Thuật toán <em>sắp xếp</em></h1>
+        <div class="ch-meta">
+          <span>Chương 05 · Tuần 05–06</span>
+          <span>Đọc khoảng 45 phút</span>
+          <span>4 bài tại lớp · 3 bài tổng hợp</span>
+          <span>Code C đã chạy đúng test case</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="lesson" id="noi-dung">
+      <nav class="lesson__nav" aria-label="Các chương">
+        <div class="sticky">
+          <p class="side-label">Các chương</p>
+          <ol>
+            <li><a href="mang.html" data-slug="mang"><span class="num" data-num="01">01</span>Mảng</a></li>
+            <li><a href="tim-kiem-nhi-phan.html" data-slug="tim-kiem-nhi-phan"><span class="num" data-num="02">02</span>Tìm kiếm nhị phân</a></li>
+            <li><a href="big-o.html" data-slug="big-o"><span class="num" data-num="03">03</span>Big O</a></li>
+            <li><a href="bubble-sort.html" data-slug="bubble-sort"><span class="num" data-num="04">04</span>Bubble sort</a></li>
+            <li><a href="sap-xep.html" data-slug="sap-xep" aria-current="page"><span class="num" data-num="05">05</span>Thuật toán sắp xếp</a></li>
+            <li><a href="stack-queue.html" data-slug="stack-queue"><span class="num" data-num="06">06</span>Stack &amp; Queue</a></li>
+            <li><a href="de-quy.html" data-slug="de-quy"><span class="num" data-num="07">07</span>Đệ quy</a></li>
+            <li><a href="quick-sort.html" data-slug="quick-sort"><span class="num" data-num="08">08</span>Quick sort</a></li>
+            <li><a href="danh-sach-lien-ket.html" data-slug="danh-sach-lien-ket"><span class="num" data-num="09">09</span>Danh sách liên kết</a></li>
+            <li><a href="cay-nhi-phan.html" data-slug="cay-nhi-phan"><span class="num" data-num="10">10</span>Cây nhị phân</a></li>
+          </ol>
+        </div>
+      </nav>
+
+      <article class="article">
+        <details class="toc-mobile"><summary>Mục lục trang</summary><ol></ol></details>
+
+        <!-- ========== 01 Tóm tắt ========== -->
+        <section id="tom-tat">
+          <h2 data-toc="Tóm tắt 30 giây"><span class="sec">01</span>Tóm tắt 30 giây</h2>
+          <div class="tldr">
+            <ol>
+              <li><span><strong>Selection sort</strong>: lượt <code>i</code> tìm phần tử <strong>nhỏ nhất</strong> trong <code>arr[i..n−1]</code> rồi <strong>đổi</strong> nó về vị trí <code>i</code>. Luôn so sánh đúng <code>n(n−1)/2</code> lần, nhưng hoán đổi <strong>tối đa n − 1</strong> lần.</span></li>
+              <li><span><strong>Insertion sort</strong>: rút <code>key = arr[i]</code> ra, <strong>dời</strong> các phần tử lớn hơn key trong phần đã sắp xếp sang phải một ô, rồi <strong>chèn</strong> key vào khoảng trống.</span></li>
+              <li><span>Cả hai đều <strong>O(n²)</strong> trung bình và xấu nhất, không cần mảng phụ (bộ nhớ <strong>O(1)</strong>).</span></li>
+              <li><span>Insertion sort có trường hợp tốt nhất <strong>O(n)</strong> (mảng đã/gần sắp xếp). Selection sort thì <strong>không</strong> — mảng nào cũng tốn đủ <code>n(n−1)/2</code> so sánh.</span></li>
+              <li><span>Điều kiện vòng <code>while (j &gt;= 0 &amp;&amp; arr[j] &gt; key)</code>: <code>j &gt;= 0</code> phải viết <strong>trước</strong> để không đọc <code>arr[-1]</code>.</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 02 Giới thiệu ========== -->
+        <section id="gioi-thieu">
+          <h2 data-toc="Giới thiệu"><span class="sec">02</span>Ba thuật toán sắp xếp cơ bản</h2>
+          <p class="lead">Slide DSA05 (tuần 05 + 06) đặt ba thuật toán cạnh nhau: <strong>Bubble sort</strong> (đã học ở chương 04), <strong>Selection sort</strong> và <strong>Insertion sort</strong>. Cả ba đều sắp xếp <em>tại chỗ</em> trên mảng và đều O(n²), nhưng cách "di chuyển" phần tử khác nhau — nên số bước đếm được cũng khác nhau.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Thuật toán</th><th>Mỗi lượt làm gì</th><th>Phần đúng chỗ nằm ở</th><th>Thao tác di chuyển</th></tr></thead>
+              <tbody>
+                <tr><td>Bubble sort</td><td>Đổi các cặp kề nhau sai thứ tự</td><td>Cuối mảng (lớn nhất nổi về cuối)</td><td>Hoán đổi (swap) — rất nhiều</td></tr>
+                <tr><td>Selection sort</td><td>Chọn phần tử nhỏ nhất, đưa về đầu phần chưa xếp</td><td>Đầu mảng, đã ở <strong>vị trí cuối cùng</strong></td><td>Hoán đổi — tối đa 1 lần / lượt</td></tr>
+                <tr><td>Insertion sort</td><td>Chèn phần tử kế tiếp vào phần đã xếp</td><td>Đầu mảng, nhưng <strong>có thể còn bị dời</strong></td><td>Dời (shift) — 1 phép gán / lần</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout--exam"><span class="callout__label">Hay ra thi</span><p>Đề thường cho một mảng nhỏ và hỏi "mảng sau lượt thứ k là gì" hoặc "đếm số so sánh / hoán đổi". Phân biệt rõ: sau k lượt <strong>selection</strong>, k phần tử đầu là k số nhỏ nhất <em>đúng chỗ vĩnh viễn</em>; sau k lượt <strong>insertion</strong>, k + 1 phần tử đầu chỉ <em>đã xếp với nhau</em>, chưa chắc là nhỏ nhất của cả mảng.</p></div>
+        </section>
+
+        <!-- ========== 03 Selection sort ========== -->
+        <section id="selection">
+          <h2 data-toc="Selection sort"><span class="sec">03</span>Selection sort — sắp xếp chọn</h2>
+          <p>Theo slide: <strong>Selection sort</strong> hoạt động bằng cách tìm phần tử nhỏ nhất trong mảng và đưa nó vào vị trí đầu tiên. Sau đó, nó tìm phần tử nhỏ nhất tiếp theo và đưa vào vị trí tiếp theo, và tiếp tục cho đến khi mảng được sắp xếp hoàn chỉnh.</p>
+          <ul>
+            <li>Đơn giản, dễ hiểu, nhưng độ phức tạp là <strong>O(n²)</strong>: thời gian tăng theo bình phương số phần tử, nên với mảng lớn thì chậm.</li>
+            <li>Ưu điểm: <strong>không cần bộ nhớ phụ</strong> — chỉ thao tác trực tiếp trên mảng ban đầu. Hữu ích khi không có nhiều bộ nhớ sẵn có.</li>
+          </ul>
+
+          <h4>Selection sort ngoài đời</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🏃</span><h4>Thầy thể dục xếp hàng</h4><p>Thầy nhìn cả lớp, gọi bạn <strong>thấp nhất</strong> ra đứng đầu hàng. Rồi nhìn những bạn còn lại, gọi bạn thấp nhất tiếp theo đứng thứ hai… Mỗi lần "nhìn cả nhóm còn lại" là một lượt tìm min.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🃏</span><h4>Xếp bài ngửa trên bàn</h4><p>Các lá bài ngửa trên bàn: nhặt lá nhỏ nhất đặt sang bên trái, rồi tìm lá nhỏ nhất trong số còn lại… Phải nhìn hết mọi lá còn lại mỗi lần, dù bài đã gần xếp xong.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🏆</span><h4>Công bố giải thưởng</h4><p>Ban giám khảo tìm người điểm cao nhất trao giải Nhất, rồi trong số còn lại tìm người cao nhất trao giải Nhì… Đó là selection sort giảm dần, dừng sau vài lượt (chỉ cần top 3).</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📦</span><h4>Khi "di chuyển" rất đắt</h4><p>Xếp các thùng hàng nặng trong kho, hoặc ghi lên bộ nhớ flash/EEPROM (mỗi lần ghi làm hao mòn chip): selection sort chỉ cần <strong>tối đa n − 1 lần đổi chỗ</strong>, ít nhất trong ba thuật toán.</p></div>
+          </div>
+
+          <h3 id="sel-buoc">Các bước</h3>
+          <ol>
+            <li><strong>Bước 1:</strong> Với <code>i = 0</code>, đặt <code>minIndex = i</code> (tạm coi <code>arr[i]</code> là nhỏ nhất).</li>
+            <li><strong>Bước 2:</strong> Duyệt <code>j</code> từ <code>i + 1</code> đến <code>n − 1</code>; nếu <code>arr[j] &lt; arr[minIndex]</code> thì gán <code>minIndex = j</code>.</li>
+            <li><strong>Bước 3:</strong> Hết lượt, nếu <code>minIndex ≠ i</code> thì <strong>hoán đổi</strong> <code>arr[i]</code> và <code>arr[minIndex]</code>. Giờ <code>arr[i]</code> đã đúng vị trí cuối cùng.</li>
+            <li><strong>Bước 4:</strong> Tăng <code>i</code> và lặp lại bước 1–3 cho đến <code>i = n − 2</code>. Phần tử cuối cùng tự động đúng chỗ.</li>
+          </ol>
+
+          <h3 id="sel-chay-tay">Chạy tay: sắp xếp 4 2 7 1 3</h3>
+          <p>Cùng mảng với chương 04 để bạn so sánh trực tiếp với bubble sort.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lượt (i)</th><th>Tìm min trong</th><th>minIndex</th><th>Mảng sau lượt</th><th>So sánh</th><th>Hoán đổi</th></tr></thead>
+              <tbody>
+                <tr><td>1 (i = 0)</td><td class="mono">4 2 7 1 3</td><td>3 (giá trị 1)</td><td class="mono"><span class="hit">1</span> 2 7 4 3</td><td>4</td><td>1</td></tr>
+                <tr><td>2 (i = 1)</td><td class="mono">2 7 4 3</td><td>1 (giá trị 2)</td><td class="mono"><span class="hit">1 2</span> 7 4 3</td><td>3</td><td>0</td></tr>
+                <tr><td>3 (i = 2)</td><td class="mono">7 4 3</td><td>4 (giá trị 3)</td><td class="mono"><span class="hit">1 2 3</span> 4 7</td><td>2</td><td>1</td></tr>
+                <tr><td>4 (i = 3)</td><td class="mono">4 7</td><td>3 (giá trị 4)</td><td class="mono hit">1 2 3 4 7</td><td>1</td><td>0</td></tr>
+                <tr><td colspan="4"><strong>Tổng</strong></td><td><strong>10</strong></td><td><strong>2</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Cùng 10 phép so sánh như bubble sort, nhưng chỉ <strong>2 hoán đổi</strong> thay vì 6. Bấm từng bước để xem <code>minIndex</code> thay đổi thế nào; thử mảng đã sắp xếp <code>1, 2, 3, 4, 5</code> — selection sort vẫn so sánh đủ 10 lần.</p>
+          <div class="stepper" data-stepper="selection" data-params="" data-array="4,2,7,1,3" data-editable="1" data-title="Chạy tay: selection sort (tím = min hiện tại, xanh = đã đúng chỗ)"></div>
+
+          <h3 id="sel-pseudo">Pseudocode</h3>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">pseudocode</span></div>
+<pre data-lang="pseudo"><code>selectionSort(arr, n)
+  for i = 0 to n - 2
+    minIndex = i                    // tạm coi arr[i] nhỏ nhất
+    for j = i + 1 to n - 1
+      if arr[j] &lt; arr[minIndex] then
+        minIndex = j                // ghi nhớ vị trí nhỏ hơn
+    if minIndex != i then
+      swap(arr[i], arr[minIndex])   // đưa min về vị trí i</code></pre>
+          </div>
+
+          <h3 id="sel-code">Code C</h3>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">sort_selection_demo.c</span></div>
+<pre data-lang="c" data-check="sort_selection_demo.c"><code>#include &lt;stdio.h&gt;
+
+/* In mảng trên một dòng */
+void printArray(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+/* Selection sort tăng dần.
+   Lượt i: tìm chỉ số phần tử nhỏ nhất trong arr[i..n-1],
+   rồi đổi nó về vị trí i. Sau lượt i, arr[0..i] đã đúng chỗ. */
+void selectionSort(int arr[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIndex = i;                       // tạm coi arr[i] là nhỏ nhất
+        for (int j = i + 1; j &lt; n; j++) {
+            if (arr[j] &lt; arr[minIndex]) {       // gặp phần tử nhỏ hơn → ghi nhớ chỉ số
+                minIndex = j;
+            }
+        }
+        if (minIndex != i) {                    // chỉ hoán đổi khi cần
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+        }
+        printf("Sau luot %d: ", i + 1);
+        printArray(arr, n);
+    }
+}
+
+int main() {
+    int arr[] = {4, 2, 7, 1, 3};
+    int n = 5;
+    selectionSort(arr, n);
+    return 0;
+}</code></pre>
+          </div>
+          <div class="output">Sau luot 1: 1 2 7 4 3
+Sau luot 2: 1 2 7 4 3
+Sau luot 3: 1 2 3 4 7
+Sau luot 4: 1 2 3 4 7</div>
+          <div class="callout callout--warn"><span class="callout__label">Bẫy hay gặp</span><p>Hoán đổi <strong>ngay trong vòng <code>j</code></strong> mỗi khi gặp số nhỏ hơn (<code>if (arr[j] &lt; arr[i]) swap(arr[i], arr[j])</code>). Kết quả vẫn đúng, nhưng đó là một biến thể khác, số hoán đổi tăng vọt — mất đúng ưu điểm "ít hoán đổi" của selection sort và bài đếm bước sẽ ra số sai. Chỉ <strong>ghi nhớ chỉ số</strong> trong vòng <code>j</code>, hoán đổi <strong>một lần</strong> sau vòng.</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Chạy tay selection sort trên 29 10 14 37 13</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Viết mảng sau mỗi lượt, đếm số so sánh và hoán đổi. Rồi nhập <code>29, 10, 14, 37, 13</code> vào ô chạy tay ở trên để kiểm tra.</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>Lượt 1: min của cả mảng là 10 (chỉ số 1) → đổi với 29 → <code>10 29 14 37 13</code> — 4 so sánh, 1 đổi.</p>
+                <p>Lượt 2: min của <code>29 14 37 13</code> là 13 (chỉ số 4) → <code>10 13 14 37 29</code> — 3 so sánh, 1 đổi.</p>
+                <p>Lượt 3: min của <code>14 37 29</code> là 14, đã đúng chỗ → không đổi — 2 so sánh.</p>
+                <p>Lượt 4: min của <code>37 29</code> là 29 → <code>10 13 14 29 37</code> — 1 so sánh, 1 đổi.</p>
+                <p>Tổng <strong>10 so sánh, 3 hoán đổi</strong>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Vì sao vòng ngoài chỉ chạy đến <code>i &lt; n − 1</code>, không phải <code>i &lt; n</code>?</summary><div class="ans"><p>Khi <code>n − 1</code> phần tử đầu đã đúng chỗ thì phần tử cuối cùng chỉ còn một chỗ duy nhất — nó tự đúng. Viết <code>i &lt; n</code> vẫn đúng kết quả (lượt cuối vòng <code>j</code> không chạy lần nào) nhưng thừa một lượt rỗng.</p></div></details>
+            <details><summary>Có cần <code>if (minIndex != i)</code> không? Bỏ đi có sai không?</summary><div class="ans"><p>Bỏ đi <strong>không sai</strong> — đổi một ô với chính nó thì mảng không đổi. Nhưng bài đếm <code>swaps</code> sẽ luôn ra <code>n − 1</code>, không phản ánh số lần đổi chỗ thật. Lời giải trên lớp nên giữ <code>if</code> và ghi rõ quy ước đếm.</p></div></details>
+            <details><summary>Muốn tìm max thay vì min có được không?</summary><div class="ans"><p>Được: tìm <code>maxIndex</code> trong <code>arr[0..end]</code> rồi đổi về <strong>cuối</strong> (<code>arr[end]</code>), giảm <code>end</code> dần. Vẫn là selection sort tăng dần, số so sánh y hệt. Còn tìm max rồi đổi về <em>đầu</em> thì ra thứ tự <strong>giảm dần</strong> — xem bài tổng hợp 2.</p></div></details>
+            <details><summary>Selection sort có ổn định (stable) không?</summary><div class="ans"><p><strong>Không.</strong> Ví dụ <code>5a 5b 2</code>: lượt 1 đổi <code>5a</code> với <code>2</code> → <code>2 5b 5a</code>, hai số 5 đổi thứ tự cho nhau. Phép hoán đổi "nhảy xa" làm phần tử vượt qua phần tử bằng nó. Bubble sort và insertion sort thì ổn định.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 04 Insertion sort ========== -->
+        <section id="insertion">
+          <h2 data-toc="Insertion sort"><span class="sec">04</span>Insertion sort — sắp xếp chèn</h2>
+          <p>Theo slide: <strong>Insertion sort</strong> là thuật toán sắp xếp đơn giản và hiệu quả. Nó chia danh sách thành <strong>hai phần</strong>: phần đã được sắp xếp và phần chưa được sắp xếp. Ban đầu, phần đã sắp xếp chỉ chứa <strong>phần tử đầu tiên</strong>, phần chưa sắp xếp chứa các phần tử còn lại.</p>
+          <ul>
+            <li>Thuật toán duyệt qua từng phần tử trong phần chưa sắp xếp và <strong>chèn</strong> nó vào đúng vị trí trong phần đã sắp xếp.</li>
+            <li>Để chèn, ta so sánh phần tử đó với các phần tử trong phần đã sắp xếp <strong>từ cuối về đầu</strong>. Nếu phần tử cần chèn nhỏ hơn phần tử hiện tại, ta <strong>dời phần tử hiện tại sang phải một vị trí</strong> để tạo khoảng trống, rồi chèn phần tử mới vào vị trí đó.</li>
+            <li>Quá trình lặp lại cho tất cả phần tử chưa sắp xếp, cho đến khi danh sách được sắp xếp hoàn toàn.</li>
+            <li>Đặc điểm: hoạt động tốt với danh sách <strong>nhỏ</strong> hoặc <strong>gần sắp xếp</strong>. Với danh sách lớn và chưa sắp xếp, nó kém hiệu quả hơn Quick sort hay Merge sort. Độ phức tạp trung bình <strong>O(n²)</strong>.</li>
+          </ul>
+
+          <h4>Insertion sort ngoài đời và trong phần mềm</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🂡</span><h4>Xếp bài trên tay</h4><p>Bốc từng lá, nhìn từ phải sang trái trên tay, nhích các lá lớn hơn sang để chừa chỗ, rồi cắm lá mới vào. Đây chính là insertion sort — bài trên tay luôn đã xếp.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📝</span><h4>Nộp bài kiểm tra muộn</h4><p>Xấp bài đã xếp theo tên. Bạn nộp muộn thì cô giáo chỉ cần tìm chỗ và chèn vào — không xếp lại cả xấp. Dữ liệu "gần sắp xếp" là đất diễn của insertion sort.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🎮</span><h4>Bảng xếp hạng game</h4><p>Có điểm mới, game chèn nó vào đúng chỗ trong top 10 đã xếp, dời các hạng thấp hơn xuống. Insertion sort xử lý được dữ liệu <strong>đến dần</strong> (online), không cần biết trước toàn bộ.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">⚙️</span><h4>Bên trong thư viện sắp xếp thật</h4><p>Các hàm sort chuẩn (Timsort của Python/Java, introsort của C++) đều <strong>chuyển sang insertion sort khi đoạn còn nhỏ</strong> (khoảng ≤ 16–64 phần tử), vì với n nhỏ nó nhanh hơn quick sort thật sự.</p></div>
+          </div>
+
+          <h3 id="ins-buoc">Các bước</h3>
+          <ol>
+            <li><strong>Bước 1:</strong> Coi <code>arr[0]</code> là phần đã sắp xếp. Với <code>i = 1</code>, rút <code>key = arr[i]</code> ra (để lại một "khoảng trống" ở vị trí <code>i</code>).</li>
+            <li><strong>Bước 2:</strong> Đặt <code>j = i − 1</code>. Trong khi <code>j ≥ 0</code> và <code>arr[j] &gt; key</code>: <strong>dời</strong> <code>arr[j]</code> sang phải (<code>arr[j + 1] = arr[j]</code>), giảm <code>j</code>. Khoảng trống lùi dần về trái.</li>
+            <li><strong>Bước 3:</strong> Khi gặp <code>arr[j] ≤ key</code> hoặc <code>j = −1</code>: gán <code>arr[j + 1] = key</code>.</li>
+            <li><strong>Bước 4:</strong> Tăng <code>i</code>, lặp lại đến <code>i = n − 1</code>.</li>
+          </ol>
+
+          <h3 id="ins-chay-tay">Chạy tay: sắp xếp 4 2 7 1 3</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Bước (i)</th><th>key</th><th>So sánh với</th><th>Mảng sau bước</th><th>So sánh</th><th>Dời</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>2</td><td>4 &gt; 2 dời · hết mảng (j = −1)</td><td class="mono"><span class="hit">2 4</span> 7 1 3</td><td>1</td><td>1</td></tr>
+                <tr><td>2</td><td>7</td><td>4 ≤ 7 dừng</td><td class="mono"><span class="hit">2 4 7</span> 1 3</td><td>1</td><td>0</td></tr>
+                <tr><td>3</td><td>1</td><td>7, 4, 2 đều &gt; 1 dời · j = −1</td><td class="mono"><span class="hit">1 2 4 7</span> 3</td><td>3</td><td>3</td></tr>
+                <tr><td>4</td><td>3</td><td>7, 4 dời · 2 ≤ 3 dừng</td><td class="mono hit">1 2 3 4 7</td><td>3</td><td>2</td></tr>
+                <tr><td colspan="4"><strong>Tổng</strong></td><td><strong>8</strong></td><td><strong>6</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Để ý: số lần dời (6) <strong>bằng đúng</strong> số hoán đổi của bubble sort trên cùng mảng. Đó không phải trùng hợp — cả hai đều bằng số <strong>cặp ngược thứ tự</strong> (nghịch thế) của mảng. Nhưng một lần dời chỉ là <strong>1 phép gán</strong>, còn một lần hoán đổi là <strong>3 phép gán</strong>.</p>
+          <div class="stepper" data-stepper="insertion" data-params="" data-array="4,2,7,1,3" data-editable="1" data-title="Chạy tay: insertion sort (xanh = phần đã sắp xếp, ô trống = chỗ của key)"></div>
+
+          <h3 id="ins-pseudo">Pseudocode</h3>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">pseudocode</span></div>
+<pre data-lang="pseudo"><code>insertionSort(arr, n)
+  for i = 1 to n - 1
+    key = arr[i]                    // rút phần tử cần chèn ra
+    j = i - 1
+    while j &gt;= 0 and arr[j] &gt; key
+      arr[j + 1] = arr[j]           // dời sang phải
+      j = j - 1
+    arr[j + 1] = key                // chèn vào khoảng trống</code></pre>
+          </div>
+
+          <h3 id="ins-code">Code C</h3>
+          <p>Dùng đúng khung hàm của slide: <code>void insertionSort(int arr[], int n)</code> với các biến <code>i, key, j</code>.</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">sort_insertion_demo.c</span></div>
+<pre data-lang="c" data-check="sort_insertion_demo.c"><code>#include &lt;stdio.h&gt;
+
+/* In mảng trên một dòng */
+void printArray(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+/* Insertion sort tăng dần.
+   arr[0..i-1] là phần đã sắp xếp. Rút key = arr[i] ra,
+   dời các phần tử lớn hơn key sang phải một ô, rồi chèn key vào khoảng trống. */
+void insertionSort(int arr[], int n) {
+    int i, key, j;
+    for (i = 1; i &lt; n; i++) {
+        key = arr[i];                       // phần tử cần chèn
+        j = i - 1;
+        while (j &gt;= 0 &amp;&amp; arr[j] &gt; key) {    // so sánh từ cuối phần đã sắp xếp về đầu
+            arr[j + 1] = arr[j];            // dời sang phải
+            j--;
+        }
+        arr[j + 1] = key;                   // chèn key vào khoảng trống
+        printf("Buoc %d: ", i);
+        printArray(arr, n);
+    }
+}
+
+int main() {
+    int arr[] = {4, 2, 7, 1, 3};
+    int n = 5;
+    insertionSort(arr, n);
+    return 0;
+}</code></pre>
+          </div>
+          <div class="output">Buoc 1: 2 4 7 1 3
+Buoc 2: 2 4 7 1 3
+Buoc 3: 1 2 4 7 3
+Buoc 4: 1 2 3 4 7</div>
+          <div class="callout callout--warn"><span class="callout__label">Bẫy hay gặp</span><p>Viết <code>while (arr[j] &gt; key &amp;&amp; j &gt;= 0)</code> — đảo thứ tự hai điều kiện. Khi <code>j = −1</code>, chương trình đọc <code>arr[-1]</code> <em>trước</em> khi kiểm tra <code>j</code>: hành vi không xác định, có thể ra kết quả sai hoặc crash. Toán tử <code>&amp;&amp;</code> trong C đánh giá <strong>từ trái sang</strong> và dừng ngay khi vế trái sai, nên <code>j &gt;= 0</code> phải đứng trước.</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Chạy tay insertion sort trên 5 1 4 2 8</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Viết mảng sau mỗi bước, đếm số so sánh và số lần dời. So với bubble sort ở chương 04 (9 so sánh, 4 hoán đổi) thì sao?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>Bước 1 (key 1): 5 dời, j = −1 → <code>1 5 4 2 8</code> — 1 so sánh, 1 dời.</p>
+                <p>Bước 2 (key 4): 5 dời, 1 ≤ 4 dừng → <code>1 4 5 2 8</code> — 2 so sánh, 1 dời.</p>
+                <p>Bước 3 (key 2): 5, 4 dời, 1 ≤ 2 dừng → <code>1 2 4 5 8</code> — 3 so sánh, 2 dời.</p>
+                <p>Bước 4 (key 8): 5 ≤ 8 dừng ngay — 1 so sánh, 0 dời.</p>
+                <p>Tổng <strong>7 so sánh, 4 lần dời</strong>. Số dời = số hoán đổi của bubble sort (4 cặp ngược), nhưng ít so sánh hơn (7 so với 9) và mỗi lần dời rẻ hơn hoán đổi.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc</p>
+            <details><summary>Vì sao phải cất <code>key</code> ra biến riêng? Dùng thẳng <code>arr[i]</code> được không?</summary><div class="ans"><p>Không được. Lần dời đầu tiên <code>arr[i] = arr[i − 1]</code> ghi đè chính ô <code>arr[i]</code> — giá trị cần chèn mất luôn. <code>key</code> giống việc "cầm lá bài lên tay" trước khi nhích các lá khác.</p></div></details>
+            <details><summary>Vì sao gán <code>arr[j + 1] = key</code> mà không phải <code>arr[j] = key</code>?</summary><div class="ans"><p>Vòng <code>while</code> dừng tại <code>j</code> là phần tử <strong>≤ key</strong> (hoặc <code>j = −1</code>). Phần tử đó giữ nguyên chỗ; khoảng trống nằm ngay bên phải nó, tức <code>j + 1</code>. Gán vào <code>arr[j]</code> sẽ ghi đè một phần tử hợp lệ.</p></div></details>
+            <details><summary>Dùng <code>&gt;=</code> thay cho <code>&gt;</code> trong điều kiện <code>while</code> có sao không?</summary><div class="ans"><p>Vẫn ra mảng tăng dần, nhưng các phần tử <strong>bằng</strong> key cũng bị dời: thừa bước, và mất tính <strong>ổn định</strong> (phần tử sau vượt lên trước phần tử bằng nó). Dùng <code>&gt;</code>.</p></div></details>
+            <details><summary>Insertion sort và "chèn vào mảng có thứ tự" ở chương 02 liên quan gì?</summary><div class="ans"><p>Chính là một! Mỗi bước của insertion sort là thao tác <strong>INSERT vào ordered array</strong>: phần <code>arr[0..i−1]</code> là mảng có thứ tự, key là giá trị cần chèn. Khác ở chỗ insertion sort tìm vị trí <em>từ cuối về</em> và dời luôn trong lúc tìm.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 05 Độ phức tạp ========== -->
+        <section id="do-phuc-tap">
+          <h2 data-toc="Độ phức tạp"><span class="sec">05</span>Độ phức tạp: đếm bước cả ba thuật toán</h2>
+
+          <h3 id="dpt-selection">Selection sort</h3>
+          <ul>
+            <li><strong>So sánh:</strong> lượt 1 so sánh <code>n − 1</code> lần, lượt 2 là <code>n − 2</code>, … lượt cuối 1 lần → <code>n(n−1)/2</code>, <strong>với mọi mảng</strong> (kể cả đã sắp xếp) — vì muốn chắc chắn tìm được min phải nhìn hết phần còn lại.</li>
+            <li><strong>Hoán đổi:</strong> tối đa 1 lần mỗi lượt → <strong>≤ n − 1</strong>. Thực nghiệm với n = 10 ngẫu nhiên: trung bình ≈ <strong>7,07</strong> (bài tại lớp 2).</li>
+            <li>Tốt nhất = trung bình = xấu nhất = <strong>O(n²)</strong>.</li>
+          </ul>
+
+          <h3 id="dpt-insertion">Insertion sort</h3>
+          <ul>
+            <li><strong>Tốt nhất</strong> (mảng đã tăng dần): mỗi bước chỉ 1 so sánh, 0 dời → <code>n − 1</code> so sánh → <strong>O(n)</strong>.</li>
+            <li><strong>Xấu nhất</strong> (mảng giảm dần): bước <code>i</code> phải dời cả <code>i</code> phần tử → <code>1 + 2 + … + (n−1) = n(n−1)/2</code> so sánh và <code>n(n−1)/2</code> lần dời → <strong>O(n²)</strong>.</li>
+            <li><strong>Trung bình</strong>: mỗi key dời khoảng một nửa phần đã xếp → ≈ <code>n²/4</code> lần dời và ≈ <code>n²/4</code> so sánh → vẫn <strong>O(n²)</strong> (Big O bỏ hằng số 1/4).</li>
+          </ul>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th></th><th>Bubble sort (cờ dừng sớm)</th><th>Selection sort</th><th>Insertion sort</th></tr></thead>
+              <tbody>
+                <tr><td>Tốt nhất</td><td class="mono hit">O(n)</td><td class="mono">O(n²)</td><td class="mono hit">O(n)</td></tr>
+                <tr><td>Trung bình</td><td class="mono">O(n²)</td><td class="mono">O(n²)</td><td class="mono">O(n²)</td></tr>
+                <tr><td>Xấu nhất</td><td class="mono">O(n²)</td><td class="mono">O(n²)</td><td class="mono">O(n²)</td></tr>
+                <tr><td>So sánh (xấu nhất)</td><td>n(n−1)/2</td><td>n(n−1)/2 (luôn luôn)</td><td>n(n−1)/2</td></tr>
+                <tr><td>Di chuyển (xấu nhất)</td><td>n(n−1)/2 hoán đổi</td><td class="hit">n − 1 hoán đổi</td><td>n(n−1)/2 lần dời</td></tr>
+                <tr><td>Bộ nhớ phụ</td><td>O(1)</td><td>O(1)</td><td>O(1)</td></tr>
+                <tr><td>Ổn định</td><td>Có</td><td>Không</td><td>Có</td></tr>
+                <tr><td>Hợp với</td><td>Dạy học, mảng gần xếp</td><td>Khi ghi/di chuyển đắt</td><td>Mảng nhỏ, gần xếp, dữ liệu đến dần</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="dpt-thuc-nghiem">Thực nghiệm: trung bình 1000 mảng ngẫu nhiên</h3>
+          <p>Số liệu từ lời giải bài tổng hợp 3 (đổi chỗ = swaps với bubble/selection, shifts với insertion; steps = comps + đổi chỗ):</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>n</th><th>Bubble: comps / swaps</th><th>Selection: comps / swaps</th><th>Insertion: comps / shifts</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">10</td><td class="mono">42 / 22,5</td><td class="mono">45 / 7,1</td><td class="mono">29,6 / 22,5</td></tr>
+                <tr><td class="mono">20</td><td class="mono">181 / 95</td><td class="mono">190 / 16,5</td><td class="mono">112 / 95</td></tr>
+                <tr><td class="mono">50</td><td class="mono">1194 / 610</td><td class="mono">1225 / 45</td><td class="mono">655 / 610</td></tr>
+                <tr><td class="mono">100</td><td class="mono">4877 / 2475</td><td class="mono">4950 / 95</td><td class="mono">2570 / 2475</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Insertion sort so sánh ít nhất</strong> — khoảng một nửa so với hai thuật toán kia, vì nó dừng ngay khi gặp phần tử ≤ key.</li>
+            <li><strong>Selection sort hoán đổi ít nhất</strong> — chỉ ≈ n, trong khi bubble/insertion di chuyển ≈ n²/4 lần.</li>
+            <li>Swaps của bubble sort <strong>luôn bằng</strong> shifts của insertion sort trên cùng mảng (cùng bằng số cặp ngược thứ tự).</li>
+            <li>Nhân đôi n (50 → 100) thì comps của cả ba tăng ≈ 4 lần → khớp O(n²).</li>
+          </ul>
+          <div class="callout callout--tip"><span class="callout__label">Mẹo thi</span><p>Nếu đề hỏi "thuật toán nào nhanh nhất" mà không nói rõ tiêu chí, hãy trả lời theo từng tiêu chí: ít so sánh nhất → insertion; ít hoán đổi nhất → selection; tốt nhất trên mảng đã sắp xếp → insertion (và bubble có cờ). Rồi kết luận: cả ba đều O(n²).</p></div>
+        </section>
+
+        <!-- ========== 06 Bẫy ========== -->
+        <section id="bay">
+          <h2 data-toc="Bẫy hay gặp"><span class="sec">06</span>Bẫy hay gặp khi thi</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lỗi</th><th>Hậu quả</th><th>Cách đúng</th></tr></thead>
+              <tbody>
+                <tr><td>Selection: so sánh <code>arr[j] &lt; arr[i]</code> thay vì <code>arr[minIndex]</code></td><td>Tìm "số nhỏ hơn arr[i] cuối cùng", không phải min → mảng sai.</td><td>So sánh với <code>arr[minIndex]</code>.</td></tr>
+                <tr><td>Selection: hoán đổi bên trong vòng <code>j</code></td><td>Đúng kết quả nhưng nhiều hoán đổi, đếm bước sai.</td><td>Hoán đổi một lần sau vòng <code>j</code>.</td></tr>
+                <tr><td>Selection: quên reset <code>minIndex = i</code> đầu mỗi lượt</td><td>minIndex trỏ vào phần đã xếp → phá mảng.</td><td>Gán <code>minIndex = i</code> ngay đầu vòng <code>i</code>.</td></tr>
+                <tr><td>Insertion: <code>while (arr[j] &gt; key &amp;&amp; j &gt;= 0)</code></td><td>Đọc <code>arr[-1]</code>.</td><td><code>j &gt;= 0</code> đứng trước.</td></tr>
+                <tr><td>Insertion: không cất <code>key</code></td><td>Lần dời đầu ghi đè mất giá trị cần chèn.</td><td><code>key = arr[i]</code> trước vòng while.</td></tr>
+                <tr><td>Insertion: <code>arr[j] = key</code></td><td>Ghi đè phần tử ≤ key.</td><td><code>arr[j + 1] = key</code>.</td></tr>
+                <tr><td>Insertion: vòng ngoài bắt đầu từ <code>i = 0</code></td><td><code>j = −1</code> ngay; không sai nhưng thừa một lượt.</td><td>Bắt đầu từ <code>i = 1</code>.</td></tr>
+                <tr><td>Đếm comps của insertion chỉ khi dời</td><td>Thiếu lần so sánh cuối (lần làm vòng dừng).</td><td>Đếm mỗi lần đánh giá <code>arr[j] &gt; key</code>.</td></tr>
+                <tr><td>Nhầm "sau k lượt selection" với "sau k bước insertion"</td><td>Trả lời sai câu trạng thái mảng.</td><td>Selection: k số nhỏ nhất đúng chỗ. Insertion: k + 1 số đầu đã xếp với nhau.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 07 Bài tập tại lớp ========== -->
+        <section id="bai-tap-lop">
+          <h2 data-toc="Bài tập tại lớp"><span class="sec">07</span>Bài tập tại lớp</h2>
+          <p>Đề giữ nguyên theo slide. Lời giải đã biên dịch bằng Visual Studio (MSVC, <code>/W4</code>) và chạy đúng.</p>
+
+          <!-- Bài 1 -->
+          <div class="exercise" id="bt-lop-1">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 1</span><h3 class="exercise__title" id="bt1" data-toc="Bài 1 · selectionSort">Hàm selectionSort</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Thực hiện tất cả yêu cầu sau trong một chương trình C:</p>
+              <ol>
+                <li>Viết hàm <code>selectionSort(int arr[], int n)</code> với chức năng sắp xếp một mảng số nguyên theo thứ tự tăng dần theo thuật toán Selection Sort.</li>
+                <li>Kiểm tra tính hiệu quả của hàm <code>selectionSort</code> ở câu 1 bằng một mảng số nguyên kích thước <strong>n = 10</strong> sinh ngẫu nhiên.</li>
+              </ol>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Test (tự soạn)</th><th>Input</th><th>Output dòng đầu</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">5
+6 5 4 3 3</td><td class="mono">3 3 4 5 6</td></tr>
+                  <tr><td>2</td><td class="mono">10
+58 51 9 68 48 83 74 27 57 18</td><td class="mono">9 18 27 48 51 57 58 68 74 83</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Hàm như mục 03 (không in từng lượt). Để "kiểm tra" mảng ngẫu nhiên mà không phải tự soát bằng mắt, viết thêm hàm <code>isSorted</code> duyệt một lượt xem có cặp <code>arr[i] &gt; arr[i+1]</code> nào không.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sort_bai1_selection.c</span></div>
+<pre data-lang="c" data-check="sort_bai1_selection.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdbool.h&gt;
+#include &lt;time.h&gt;
+
+#define SIZE 100
+
+/* Nhập n số nguyên vào mảng */
+void inputArray(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;arr[i]);
+    }
+}
+
+/* In mảng trên một dòng */
+void outputArray(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+/* Sinh n số nguyên ngẫu nhiên trong đoạn [min, max] */
+void initializeArray(int arr[], int n, int min, int max) {
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = min + rand() % (max - min + 1);
+    }
+}
+
+/* Kiểm tra mảng đã tăng dần chưa (dùng để tự kiểm tra kết quả) */
+bool isSorted(int arr[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        if (arr[i] &gt; arr[i + 1]) return false;
+    }
+    return true;
+}
+
+/* Câu 1: sắp xếp tăng dần bằng selection sort */
+void selectionSort(int arr[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIndex = i;                       // chỉ số phần tử nhỏ nhất của arr[i..n-1]
+        for (int j = i + 1; j &lt; n; j++) {
+            if (arr[j] &lt; arr[minIndex]) minIndex = j;
+        }
+        if (minIndex != i) {                    // đưa phần tử nhỏ nhất về vị trí i
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+        }
+    }
+}
+
+int main() {
+    int arr[SIZE], n;
+
+    /* Kiểm tra với mảng nhập từ bàn phím: dòng 1 là n, dòng 2 là mảng */
+    scanf("%d", &amp;n);
+    inputArray(arr, n);
+    selectionSort(arr, n);
+    outputArray(arr, n);
+
+    /* Câu 2: kiểm tra với mảng ngẫu nhiên n = 10 */
+    srand((unsigned)time(NULL));
+    n = 10;
+    initializeArray(arr, n, -100, 100);
+    printf("Ngau nhien: ");
+    outputArray(arr, n);
+    selectionSort(arr, n);
+    printf("Sau khi xep: ");
+    outputArray(arr, n);
+    printf("Da sap xep tang dan: %s\n", isSorted(arr, n) ? "co" : "khong");
+    return 0;
+}</code></pre></div>
+                <div class="output">5
+6 5 4 3 3
+3 3 4 5 6
+Ngau nhien: -6 -10 -99 -49 -68 68 100 -29 -95 22
+Sau khi xep: -99 -95 -68 -49 -29 -10 -6 22 68 100
+Da sap xep tang dan: co</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 1</p>
+            <details><summary>"Kiểm tra tính hiệu quả" ở đây nghĩa là gì — chỉ chạy thử thôi à?</summary><div class="ans"><p>Ở bài 1: chạy thử và xác nhận kết quả đúng (in mảng trước/sau, có <code>isSorted</code>). "Hiệu quả" theo nghĩa số bước là việc của bài 2 (đếm comps, swaps).</p></div></details>
+            <details><summary>Mảng ngẫu nhiên có số trùng — selection sort có xử lý được không?</summary><div class="ans"><p>Có. Với số trùng, điều kiện <code>arr[j] &lt; arr[minIndex]</code> (dấu nhỏ hơn hẳn) giữ lại số trùng xuất hiện <em>đầu tiên</em>; kết quả vẫn tăng dần (không giảm). Chỉ là thứ tự giữa các số bằng nhau có thể bị đảo (không ổn định) — với số nguyên thuần thì không nhìn thấy khác biệt.</p></div></details>
+            <details><summary>Visual Studio báo lỗi C4996 ở <code>scanf</code>?</summary><div class="ans"><p>Thêm <code>#define _CRT_SECURE_NO_WARNINGS</code> ở <strong>dòng đầu tiên</strong> của file, trước mọi <code>#include</code> (như lời giải). Xem thêm chương 01.</p></div></details>
+          </div>
+
+          <!-- Bài 2 -->
+          <div class="exercise" id="bt-lop-2">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 2</span><h3 class="exercise__title" id="bt2" data-toc="Bài 2 · comps, swaps">Đếm comps, swaps và bảng tần số</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Thực hiện tất cả yêu cầu sau trong một chương trình C:</p>
+              <ol>
+                <li>Bổ sung hai biến <code>comps</code> và <code>swaps</code> với chức năng đếm số bước so sánh và số bước hoán đổi: <code>selectionSort(int arr[], int n, int *comps, int *swaps)</code>. Kiểm tra hàm trên với mảng số nguyên sinh ngẫu nhiên có độ dài <strong>n = 10</strong>.</li>
+                <li>Thực hiện hàm trên <strong>k lần</strong> (k = 100, 1000, 10000, 100000), mỗi lần là một mảng số nguyên khởi tạo ngẫu nhiên. Với mỗi trường hợp của k, tính <strong>số comps trung bình</strong>, <strong>số swaps trung bình</strong> và <strong>số step trung bình</strong>. <strong>Lập bảng tần số cho swaps.</strong></li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Đặt <code>(*comps)++</code> trong vòng <code>j</code>, <code>(*swaps)++</code> bên trong <code>if (minIndex != i)</code>. Với n = 10, swaps chỉ có thể từ 0 đến 9 → bảng tần số là mảng <code>int freq[10]</code>, mỗi lần chạy xong thì <code>freq[swaps]++</code>. Step = comps + swaps.</p>
+                <p>Dự đoán trước khi chạy: comps <strong>luôn</strong> = 45. Swaps trung bình ≈ 7.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sort_bai2_selection_count.c</span></div>
+<pre data-lang="c" data-check="sort_bai2_selection_count.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define N 10
+
+/* Sinh n số nguyên ngẫu nhiên trong đoạn [min, max] */
+void initializeArray(int arr[], int n, int min, int max) {
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = min + rand() % (max - min + 1);
+    }
+}
+
+/* In mảng trên một dòng */
+void printArray(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+/* Selection sort có đếm:
+   comps: số lần so sánh hai phần tử trong mảng
+   swaps: số lần hoán đổi vị trí hai phần tử */
+void selectionSort(int arr[], int n, int *comps, int *swaps) {
+    *comps = 0;
+    *swaps = 0;
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            (*comps)++;                         // mỗi lần so sánh arr[j] với arr[minIndex]
+            if (arr[j] &lt; arr[minIndex]) minIndex = j;
+        }
+        if (minIndex != i) {
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+            (*swaps)++;                         // chỉ đếm khi thật sự hoán đổi
+        }
+    }
+}
+
+/* Câu 2: chạy k lần, tính comps, swaps, steps trung bình
+   và lập bảng tần số cho swaps (swaps chỉ có thể từ 0 đến N - 1) */
+void experiment(int k) {
+    int arr[N], comps, swaps;
+    long long totalC = 0, totalS = 0;
+    int freq[N] = {0};                          // freq[s] = số lần swaps == s
+
+    for (int t = 0; t &lt; k; t++) {
+        initializeArray(arr, N, -1000, 1000);
+        selectionSort(arr, N, &amp;comps, &amp;swaps);
+        totalC += comps;
+        totalS += swaps;
+        freq[swaps]++;
+    }
+    printf("=== k = %d ===\n", k);
+    printf("comps TB = %.2f, swaps TB = %.2f, steps TB = %.2f\n",
+           (double)totalC / k, (double)totalS / k, (double)(totalC + totalS) / k);
+    printf("swaps    :");
+    for (int s = 0; s &lt; N; s++) printf(" %6d", s);
+    printf("\ntan so   :");
+    for (int s = 0; s &lt; N; s++) printf(" %6d", freq[s]);
+    printf("\n\n");
+}
+
+int main() {
+    int arr[N], comps, swaps;
+    srand((unsigned)time(NULL));
+
+    /* Câu 1: kiểm tra với một mảng ngẫu nhiên n = 10 */
+    initializeArray(arr, N, -100, 100);
+    printf("Truoc: ");
+    printArray(arr, N);
+    selectionSort(arr, N, &amp;comps, &amp;swaps);
+    printf("Sau:   ");
+    printArray(arr, N);
+    printf("comps = %d, swaps = %d\n\n", comps, swaps);
+
+    /* Câu 2 */
+    experiment(100);
+    experiment(1000);
+    experiment(10000);
+    experiment(100000);
+    return 0;
+}</code></pre></div>
+                <div class="output">Truoc: 3 70 18 -28 -83 -16 -10 33 -17 75
+Sau:   -83 -28 -17 -16 -10 3 18 33 70 75
+comps = 45, swaps = 7
+
+=== k = 100 ===
+comps TB = 45.00, swaps TB = 7.07, steps TB = 52.07
+swaps    :      0      1      2      3      4      5      6      7      8      9
+tan so   :      0      0      0      0      1      5     26     30     30      8
+...
+=== k = 100000 ===
+comps TB = 45.00, swaps TB = 7.07, steps TB = 52.07
+swaps    :      0      1      2      3      4      5      6      7      8      9
+tan so   :      0      0     33    248   1829   7371  20194  32120  28213   9992</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 2</p>
+            <details><summary>Vì sao comps trung bình luôn đúng 45.00, không dao động như bubble sort?</summary><div class="ans"><p>Selection sort <strong>không có điểm dừng sớm</strong>: lượt nào cũng phải xét hết phần chưa xếp để chắc chắn tìm được min. Số so sánh chỉ phụ thuộc n: <code>9 + 8 + … + 1 = 45</code>. Đây là điểm thi hay hỏi: "comps của selection sort có phụ thuộc dữ liệu không?" → <strong>không</strong>.</p></div></details>
+            <details><summary>Vì sao swaps trung bình ≈ 7,07 mà không phải 9?</summary><div class="ans"><p>Lượt nào mà phần tử ở vị trí <code>i</code> <em>tình cờ</em> đã là min thì không đổi. Lý thuyết xác suất cho trung bình <code>n − (1 + 1/2 + … + 1/n) = 10 − 2,93 ≈ 7,07</code> — khớp thực nghiệm. Đi thi không cần chứng minh công thức này, chỉ cần giải thích được "vì có lượt không cần đổi".</p></div></details>
+            <details><summary>Bảng tần số swaps = 0 và 1 đều ra 0 lần — có phải code sai?</summary><div class="ans"><p>Không. swaps = 0 nghĩa là mảng ngẫu nhiên đã sắp xếp sẵn — xác suất 1/10! ≈ 0,0000003. swaps nhỏ (0–2) rất hiếm, nên với k = 100000 chỉ vài chục lần là bình thường.</p></div></details>
+            <details><summary>"Step" là comps + swaps hay phải tính swap là 3 bước (3 phép gán)?</summary><div class="ans"><p>Slide không quy định chi tiết; lời giải dùng <strong>step = comps + swaps</strong> (mỗi thao tác cơ bản là 1 bước) cho thống nhất với chương 04. Nếu thầy/cô đếm theo phép gán thì swap = 3 bước — hãy ghi rõ quy ước bạn dùng ở đầu bài làm.</p></div></details>
+          </div>
+
+          <!-- Bài 3 -->
+          <div class="exercise" id="bt-lop-3">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 3</span><h3 class="exercise__title" id="bt3" data-toc="Bài 3 · insertionSort">Hoàn thành hàm insertionSort</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Hoàn thành hàm <code>insertionSort</code> cho phép sắp xếp một mảng số nguyên theo thứ tự tăng dần.</p>
+              <ol>
+                <li>In ra màn hình từng bước sắp xếp mảng bằng thuật toán <code>insertionSort</code> bên dưới.</li>
+                <li>Thêm biến <code>comps</code> (so sánh) và <code>shifts</code> (dời) vào hàm <code>insertionSort</code> để đếm số bước so sánh và dời phần tử trong quá trình thực hiện. In ra màn hình giá trị của <code>comps</code> và <code>shifts</code> sau từng vòng và tổng cả quá trình.</li>
+              </ol>
+              <div class="codeblock">
+                <div class="codeblock__bar"><span class="codeblock__name">khung của slide</span></div>
+<pre data-lang="c"><code>void insertionSort(int arr[], int n){
+    int i, key, j;
+    //in
+}
+
+void main(){
+    int n = 5;
+    int arr[10] = {12, 11, 13, 5, 6};
+
+}</code></pre>
+              </div>
+              <p><strong>Output mẫu của slide:</strong></p>
+              <div class="output">Mang ban dau: 12 11 13 5 6
+Buoc 1: 11 12 13 5 6
+Buoc 2: 11 12 13 5 6
+Buoc 3: 5 11 12 13 6
+Buoc 4: 5 6 11 12 13
+Mang sau khi sap xep: 5 6 11 12 13</div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>In mảng ngay sau lệnh <code>arr[j + 1] = key</code> (cuối mỗi vòng <code>i</code>). Để đếm comps chính xác, tách vòng <code>while</code> có điều kiện kép thành <code>while (j &gt;= 0) { comps++; if (arr[j] &lt;= key) break; ... }</code> — như vậy lần so sánh làm vòng dừng cũng được đếm.</p>
+                <p>Slide dùng <code>void main()</code>; lời giải đổi thành <code>int main()</code> + <code>return 0;</code> cho đúng chuẩn C (gcc sẽ cảnh báo <code>void main</code>).</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sort_bai3_insertion.c</span></div>
+<pre data-lang="c" data-check="sort_bai3_insertion.c"><code>#include &lt;stdio.h&gt;
+
+/* In mảng trên một dòng (không xuống dòng) */
+void printArray(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        printf(" %d", arr[i]);
+    }
+}
+
+/* Insertion sort tăng dần.
+   Câu 1: in mảng sau từng bước.
+   Câu 2: đếm comps (so sánh arr[j] &gt; key) và shifts (dời arr[j] sang phải),
+          in giá trị sau từng vòng và tổng cả quá trình. */
+void insertionSort(int arr[], int n, int *comps, int *shifts) {
+    int i, key, j;
+    *comps = 0;
+    *shifts = 0;
+    for (i = 1; i &lt; n; i++) {
+        int c = 0, s = 0;                   // đếm riêng cho vòng i
+        key = arr[i];                       // rút phần tử cần chèn ra
+        j = i - 1;
+        while (j &gt;= 0) {
+            c++;                            // so sánh arr[j] với key
+            if (arr[j] &lt;= key) break;       // đã tìm được chỗ chèn
+            arr[j + 1] = arr[j];            // dời arr[j] sang phải một ô
+            s++;
+            j--;
+        }
+        arr[j + 1] = key;                   // chèn key vào khoảng trống
+        *comps += c;
+        *shifts += s;
+        printf("Buoc %d:", i);
+        printArray(arr, n);
+        printf("   (comps = %d, shifts = %d)\n", c, s);
+    }
+}
+
+int main() {
+    int n = 5;
+    int arr[10] = {12, 11, 13, 5, 6};
+    int comps, shifts;
+
+    printf("Mang ban dau:");
+    printArray(arr, n);
+    printf("\n");
+    insertionSort(arr, n, &amp;comps, &amp;shifts);
+    printf("Mang sau khi sap xep:");
+    printArray(arr, n);
+    printf("\nTong: comps = %d, shifts = %d\n", comps, shifts);
+    return 0;
+}</code></pre></div>
+                <div class="output">Mang ban dau: 12 11 13 5 6
+Buoc 1: 11 12 13 5 6   (comps = 1, shifts = 1)
+Buoc 2: 11 12 13 5 6   (comps = 1, shifts = 0)
+Buoc 3: 5 11 12 13 6   (comps = 3, shifts = 3)
+Buoc 4: 5 6 11 12 13   (comps = 4, shifts = 3)
+Mang sau khi sap xep: 5 6 11 12 13
+Tong: comps = 9, shifts = 7</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 3</p>
+            <details><summary>Bước 2 mảng không đổi — có phải code lỗi?</summary><div class="ans"><p>Không. key = 13 lớn hơn 12 (phần tử cuối phần đã xếp) → 1 so sánh rồi dừng, không dời gì. Slide cũng in <code>Buoc 2</code> giống <code>Buoc 1</code>.</p></div></details>
+            <details><summary>Bước 4 sao comps = 4 mà shifts chỉ 3?</summary><div class="ans"><p>key = 6 so với 13, 12, 11 (đều lớn hơn → 3 lần dời) rồi so với 5: 5 ≤ 6 → dừng. Lần so sánh thứ 4 không dẫn tới dời. Ngược lại ở bước 3, key = 5 nhỏ hơn cả 3 phần tử → vòng dừng vì <code>j = −1</code>, không có lần so sánh "thất bại" → comps = shifts = 3.</p></div></details>
+            <details><summary>Vì sao <code>arr[10]</code> mà <code>n = 5</code>?</summary><div class="ans"><p>Khai báo dư chỗ (sức chứa 10) nhưng chỉ dùng 5 phần tử đầu — đúng kiểu "mảng tĩnh + biến n" của môn. 5 ô còn lại được khởi tạo bằng 0 nhưng không bao giờ được đọc vì mọi vòng lặp đều dừng ở <code>n</code>.</p></div></details>
+            <details><summary>Có cần in "Buoc" kể cả khi không dời phần tử nào?</summary><div class="ans"><p>Có — output mẫu của slide in đủ <code>n − 1 = 4</code> bước. In mỗi vòng <code>i</code> một dòng, không phụ thuộc có dời hay không.</p></div></details>
+          </div>
+
+          <!-- Bài 4 -->
+          <div class="exercise" id="bt-lop-4">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 4</span><h3 class="exercise__title" id="bt4" data-toc="Bài 4 · So sánh 2 thuật toán">So sánh selectionSort và insertionSort</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Cho mảng số nguyên <code>a</code> có kích thước <strong>n = 10</strong> được sinh ngẫu nhiên.</p>
+              <ol type="a">
+                <li>Trong cùng một chương trình, viết hai hàm <code>selectionSort(int arr[], int n, int *comps, int *swaps)</code> và <code>void insertionSort(int arr[], int n, int *comps, int *shifts)</code>, dùng mảng <code>a</code> để tính <strong>số bước tổng trung bình</strong> của selectionSort và insertionSort sau k lần sinh mảng a (k = 100, 1000, 10000, 100000). Em có nhận xét gì về số bước tổng trung bình của hai thuật toán trên?</li>
+                <li>Lập 01 bảng tần số cho <code>swaps</code> và <code>shifts</code>.</li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Mỗi lần sinh <code>a</code>, <strong>sao chép</strong> sang mảng <code>b</code> rồi cho selection chạy trên <code>a</code>, insertion chạy trên <code>b</code> — hai thuật toán phải được so trên <em>cùng dữ liệu</em>, và mảng đã sắp xếp không được dùng lại. shifts có thể từ 0 đến 45, nên mảng tần số cần 46 ô.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sort_bai4_compare.c</span></div>
+<pre data-lang="c" data-check="sort_bai4_compare.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define N 10
+#define MAXPAIRS (N * (N - 1) / 2)      // số cặp tối đa = 45: giới hạn trên của shifts
+
+/* Sinh n số nguyên ngẫu nhiên trong đoạn [min, max] */
+void initializeArray(int arr[], int n, int min, int max) {
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = min + rand() % (max - min + 1);
+    }
+}
+
+/* Chép mảng src sang dst để hai thuật toán chạy trên cùng dữ liệu */
+void copyArray(int dst[], int src[], int n) {
+    for (int i = 0; i &lt; n; i++) dst[i] = src[i];
+}
+
+/* Selection sort có đếm so sánh và hoán đổi */
+void selectionSort(int arr[], int n, int *comps, int *swaps) {
+    *comps = 0;
+    *swaps = 0;
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            (*comps)++;
+            if (arr[j] &lt; arr[minIndex]) minIndex = j;
+        }
+        if (minIndex != i) {
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+            (*swaps)++;
+        }
+    }
+}
+
+/* Insertion sort có đếm so sánh và dời phần tử */
+void insertionSort(int arr[], int n, int *comps, int *shifts) {
+    *comps = 0;
+    *shifts = 0;
+    for (int i = 1; i &lt; n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j &gt;= 0) {
+            (*comps)++;                         // so sánh arr[j] &gt; key
+            if (arr[j] &lt;= key) break;
+            arr[j + 1] = arr[j];                // dời sang phải
+            (*shifts)++;
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+/* Câu a: k lần sinh mảng a, tính số bước tổng trung bình của hai thuật toán.
+   Số bước tổng = comps + swaps (selection), comps + shifts (insertion).
+   freqSwaps, freqShifts: bảng tần số (chỉ dùng cho lần k lớn nhất ở câu b). */
+void experiment(int k, int freqSwaps[], int freqShifts[]) {
+    int a[N], b[N], c1, s1, c2, s2;
+    long long selC = 0, selS = 0, insC = 0, insS = 0;
+
+    for (int v = 0; v &lt;= MAXPAIRS; v++) freqSwaps[v] = freqShifts[v] = 0;
+    for (int t = 0; t &lt; k; t++) {
+        initializeArray(a, N, -1000, 1000);
+        copyArray(b, a, N);
+        selectionSort(a, N, &amp;c1, &amp;s1);
+        insertionSort(b, N, &amp;c2, &amp;s2);
+        selC += c1; selS += s1;
+        insC += c2; insS += s2;
+        freqSwaps[s1]++;
+        freqShifts[s2]++;
+    }
+    printf("k = %6d | selection: comps %.2f, swaps %.2f, tong %.2f | insertion: comps %.2f, shifts %.2f, tong %.2f\n",
+           k, (double)selC / k, (double)selS / k, (double)(selC + selS) / k,
+           (double)insC / k, (double)insS / k, (double)(insC + insS) / k);
+}
+
+int main() {
+    int freqSwaps[MAXPAIRS + 1], freqShifts[MAXPAIRS + 1];
+    int ks[] = {100, 1000, 10000, 100000};
+    srand((unsigned)time(NULL));
+
+    /* Câu a */
+    for (int t = 0; t &lt; 4; t++) {
+        experiment(ks[t], freqSwaps, freqShifts);
+    }
+
+    /* Câu b: bảng tần số của lần k = 100000 (lần chạy cuối) */
+    printf("\nBang tan so (k = 100000)\n");
+    printf("gia tri | swaps | shifts\n");
+    for (int v = 0; v &lt;= MAXPAIRS; v++) {
+        if (freqSwaps[v] == 0 &amp;&amp; freqShifts[v] == 0) continue;   // bỏ dòng toàn 0
+        printf("%7d | %5d | %6d\n", v, freqSwaps[v], freqShifts[v]);
+    }
+    return 0;
+}</code></pre></div>
+                <div class="output">k =    100 | selection: comps 45.00, swaps 7.16, tong 52.16 | insertion: comps 29.23, shifts 22.08, tong 51.31
+k =   1000 | selection: comps 45.00, swaps 7.08, tong 52.09 | insertion: comps 29.69, shifts 22.66, tong 52.35
+k =  10000 | selection: comps 45.00, swaps 7.07, tong 52.07 | insertion: comps 29.69, shifts 22.64, tong 52.33
+k = 100000 | selection: comps 45.00, swaps 7.07, tong 52.07 | insertion: comps 29.54, shifts 22.46, tong 52.01
+
+Bang tan so (k = 100000)
+gia tri | swaps | shifts
+      2 |    32 |      1
+      3 |   269 |      3
+      ...
+      9 |  9858 |    408
+     10 |     0 |    603
+      ...
+     22 |     0 |   6952
+     23 |     0 |   6722
+      ...
+     43 |     0 |      1
+     45 |     0 |      1</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 4</p>
+            <details><summary>Nhận xét: số bước tổng trung bình của hai thuật toán gần bằng nhau (≈ 52) — vậy chúng như nhau?</summary><div class="ans"><p>Tổng gần bằng nhau, nhưng <strong>cơ cấu khác hẳn</strong>: selection = 45 so sánh + 7 hoán đổi; insertion = 29,5 so sánh + 22,5 lần dời. Nhận xét đầy đủ nên nêu:</p><ul><li>Selection so sánh nhiều hơn nhưng di chuyển rất ít; insertion ngược lại.</li><li>Nếu tính chi phí theo phép gán (1 hoán đổi = 3 gán, 1 lần dời = 1 gán), hai bên vẫn xấp xỉ: 7 × 3 = 21 ≈ 22,5.</li><li>Selection ổn định về số bước (comps cố định); insertion phụ thuộc dữ liệu — rất nhanh với mảng gần sắp xếp.</li><li>Khi k tăng, trung bình hội tụ (k = 100 dao động, k ≥ 10000 gần như không đổi).</li></ul></div></details>
+            <details><summary>Bảng tần số: vì sao swaps chỉ từ 2 đến 9 còn shifts trải 1 đến 45?</summary><div class="ans"><p>Swaps của selection bị chặn bởi <code>n − 1 = 9</code>. Shifts của insertion bằng số cặp ngược thứ tự, có thể từ 0 (mảng đã xếp) đến 45 (giảm dần), và tập trung quanh 22–23 (đối xứng, hình chuông).</p></div></details>
+            <details><summary>Chạy k = 100000 có lâu không? Có bị tràn số không?</summary><div class="ans"><p>Không lâu: 100000 × ~100 bước ≈ 10 triệu phép tính, dưới 1 giây. Tổng comps tối đa 4,5 triệu — vẫn vừa <code>int</code>, nhưng lời giải dùng <code>long long</code> cho an toàn khi bạn tăng n.</p></div></details>
+            <details><summary>Quên sao chép mảng thì sao?</summary><div class="ans"><p>Insertion sort sẽ chạy trên mảng <em>đã được selection sort xếp xong</em> → trường hợp tốt nhất: comps = 9, shifts = 0. Kết luận "insertion nhanh gấp 5 lần" là <strong>sai</strong>. Đây là lỗi rất hay gặp trong bài so sánh thuật toán.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 08 Bài tập tổng hợp ========== -->
+        <section id="bai-tap-tong-hop">
+          <h2 data-toc="Bài tập tổng hợp"><span class="sec">08</span>Bài tập tổng hợp (Exercise)</h2>
+          <p>Phần "Exercise" của slide — kết hợp cả ba thuật toán bubble, selection, insertion. Slide không cho output, nên kết quả bên dưới là lời giải đã chạy.</p>
+
+          <!-- Ex 1 -->
+          <div class="exercise exercise--home" id="bt-th-1">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Tổng hợp 1</span><h3 class="exercise__title" id="ex1" data-toc="TH 1 · Đếm bước 3 thuật toán">Đếm số bước trên một mảng cho trước</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Đếm số bước thực hiện của ba thuật toán sắp xếp <code>bubbleSort</code>, <code>selectionSort</code> và <code>insertionSort</code> với mảng <code>{3, 1, 8, 2, 6, 5, 3, 9, 1, 0}</code>.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Viết ba hàm có tham số đếm như bài tại lớp, gọi trên <strong>ba bản sao</strong> của cùng một mảng. Kiểm tra chéo bằng tay: số swaps của bubble phải bằng số shifts của insertion (= số cặp ngược thứ tự của mảng).</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sort_ex1_count.c</span></div>
+<pre data-lang="c" data-check="sort_ex1_count.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+
+#define N 10
+
+/* In mảng trên một dòng */
+void printArray(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+/* Chép mảng src sang dst để ba thuật toán chạy trên cùng dữ liệu */
+void copyArray(int dst[], int src[], int n) {
+    for (int i = 0; i &lt; n; i++) dst[i] = src[i];
+}
+
+/* Bubble sort có cờ dừng sớm. moves = số lần hoán đổi */
+void bubbleSort(int arr[], int n, int *comps, int *moves) {
+    *comps = 0;
+    *moves = 0;
+    for (int i = 0; i &lt; n - 1; i++) {
+        bool swapped = false;
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            (*comps)++;
+            if (arr[j] &gt; arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+                (*moves)++;
+                swapped = true;
+            }
+        }
+        if (!swapped) break;
+    }
+}
+
+/* Selection sort. moves = số lần hoán đổi */
+void selectionSort(int arr[], int n, int *comps, int *moves) {
+    *comps = 0;
+    *moves = 0;
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            (*comps)++;
+            if (arr[j] &lt; arr[minIndex]) minIndex = j;
+        }
+        if (minIndex != i) {
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+            (*moves)++;
+        }
+    }
+}
+
+/* Insertion sort. moves = số lần dời phần tử (shifts) */
+void insertionSort(int arr[], int n, int *comps, int *moves) {
+    *comps = 0;
+    *moves = 0;
+    for (int i = 1; i &lt; n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j &gt;= 0) {
+            (*comps)++;
+            if (arr[j] &lt;= key) break;
+            arr[j + 1] = arr[j];
+            (*moves)++;
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+int main() {
+    int data[N] = {3, 1, 8, 2, 6, 5, 3, 9, 1, 0};
+    int arr[N], comps, moves;
+
+    printf("Mang: ");
+    printArray(data, N);
+
+    copyArray(arr, data, N);
+    bubbleSort(arr, N, &amp;comps, &amp;moves);
+    printf("bubbleSort   : comps = %2d, swaps  = %2d, steps = %2d\n", comps, moves, comps + moves);
+
+    copyArray(arr, data, N);
+    selectionSort(arr, N, &amp;comps, &amp;moves);
+    printf("selectionSort: comps = %2d, swaps  = %2d, steps = %2d\n", comps, moves, comps + moves);
+
+    copyArray(arr, data, N);
+    insertionSort(arr, N, &amp;comps, &amp;moves);
+    printf("insertionSort: comps = %2d, shifts = %2d, steps = %2d\n", comps, moves, comps + moves);
+
+    printf("Ket qua: ");
+    printArray(arr, N);
+    return 0;
+}</code></pre></div>
+                <div class="output">Mang: 3 1 8 2 6 5 3 9 1 0
+bubbleSort   : comps = 45, swaps  = 25, steps = 70
+selectionSort: comps = 45, swaps  =  6, steps = 51
+insertionSort: comps = 32, shifts = 25, steps = 57
+Ket qua: 0 1 1 2 3 3 5 6 8 9</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Tổng hợp 1</p>
+            <details><summary>Bubble sort có cờ dừng sớm mà vẫn 45 comps?</summary><div class="ans"><p>Phần tử <code>0</code> nằm ở cuối mảng. Mỗi lượt bubble sort (trái → phải) chỉ đưa nó lùi về trước <strong>1 ô</strong>, nên cần đủ 9 lượt mới đưa 0 về đầu → không dừng sớm được. Phần tử nhỏ ở cuối là "ca khó" của bubble sort (người ta gọi là "con rùa").</p></div></details>
+            <details><summary>Làm sao đếm tay số cặp ngược thứ tự để kiểm tra 25?</summary><div class="ans"><p>Với mỗi phần tử, đếm số phần tử <strong>phía sau nhỏ hơn hẳn</strong> nó: 3→4 (2,1,0 và 1), 1→1 (0), 8→6, 2→2, 6→4, 5→3, 3→2, 9→2, 1→1, 0→0. Cộng lại 4+1+6+2+4+3+2+2+1+0 = 25.</p></div></details>
+            <details><summary>Kết quả của mình khác (ví dụ insertion comps = 25) — sai ở đâu?</summary><div class="ans"><p>Thường do chỉ đếm comps khi dời. Comps = shifts + số lần vòng while dừng vì gặp phần tử ≤ key. Với mảng này có 7 bước dừng như vậy (2 bước còn lại key chạy về tận đầu: key = 1 ở i = 1 và key = 0 ở cuối) → 25 + 7 = 32.</p></div></details>
+          </div>
+
+          <!-- Ex 2 -->
+          <div class="exercise exercise--home" id="bt-th-2">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Tổng hợp 2</span><h3 class="exercise__title" id="ex2" data-toc="TH 2 · Giảm dần">Chỉnh sửa để sắp xếp giảm dần</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cài đặt thuật toán chỉnh sửa <code>bubbleSort</code>, <code>selectionSort</code> và <code>insertionSort</code> để sắp xếp mảng số nguyên kích thước n = 10 sinh ngẫu nhiên theo thứ tự <strong>giảm dần</strong>. <strong>Trình bày ý tưởng chỉnh sửa dựa trên các thuật toán gốc tương ứng.</strong></p>
+              <details class="reveal-box"><summary>Gợi ý — ý tưởng chỉnh sửa</summary><div class="box">
+                <ul>
+                  <li><strong>Bubble:</strong> đổi khi cặp kề nhau đang <em>tăng</em>: <code>arr[j] &lt; arr[j+1]</code>. Mỗi lượt đẩy phần tử <strong>nhỏ nhất</strong> về cuối.</li>
+                  <li><strong>Selection:</strong> mỗi lượt tìm phần tử <strong>lớn nhất</strong> (<code>maxIndex</code>, so sánh <code>arr[j] &gt; arr[maxIndex]</code>) và đưa về vị trí <code>i</code>.</li>
+                  <li><strong>Insertion:</strong> dời các phần tử <strong>nhỏ hơn</strong> key sang phải: <code>while (j &gt;= 0 &amp;&amp; arr[j] &lt; key)</code>.</li>
+                </ul>
+                <p>Cả ba chỉ cần <strong>đảo chiều một phép so sánh</strong>; cấu trúc vòng lặp, số bước và độ phức tạp giữ nguyên.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sort_ex2_desc.c</span></div>
+<pre data-lang="c" data-check="sort_ex2_desc.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdbool.h&gt;
+#include &lt;time.h&gt;
+
+#define N 10
+
+/* Sinh n số nguyên ngẫu nhiên trong đoạn [min, max] */
+void initializeArray(int arr[], int n, int min, int max) {
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = min + rand() % (max - min + 1);
+    }
+}
+
+/* In mảng trên một dòng */
+void printArray(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+/* Chép mảng src sang dst */
+void copyArray(int dst[], int src[], int n) {
+    for (int i = 0; i &lt; n; i++) dst[i] = src[i];
+}
+
+/* Kiểm tra mảng đã giảm dần chưa */
+bool isDescending(int arr[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        if (arr[i] &lt; arr[i + 1]) return false;
+    }
+    return true;
+}
+
+/* Bubble sort giảm dần: đổi '&gt;' thành '&lt;'.
+   Mỗi lượt đẩy phần tử NHỎ NHẤT của phần chưa xếp về cuối. */
+void bubbleSortDesc(int arr[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        bool swapped = false;
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            if (arr[j] &lt; arr[j + 1]) {          // cặp đang tăng → sai thứ tự giảm dần
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+                swapped = true;
+            }
+        }
+        if (!swapped) break;
+    }
+}
+
+/* Selection sort giảm dần: tìm phần tử LỚN NHẤT (maxIndex) thay vì nhỏ nhất */
+void selectionSortDesc(int arr[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        int maxIndex = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            if (arr[j] &gt; arr[maxIndex]) maxIndex = j;
+        }
+        if (maxIndex != i) {
+            int temp = arr[i];
+            arr[i] = arr[maxIndex];
+            arr[maxIndex] = temp;
+        }
+    }
+}
+
+/* Insertion sort giảm dần: dời các phần tử NHỎ HƠN key sang phải */
+void insertionSortDesc(int arr[], int n) {
+    for (int i = 1; i &lt; n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; arr[j] &lt; key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+/* Chạy cả ba thuật toán trên cùng một mảng data và in kết quả */
+void runAll(int data[], int n) {
+    int arr[N];
+    printf("Mang goc : ");
+    printArray(data, n);
+
+    copyArray(arr, data, n);
+    bubbleSortDesc(arr, n);
+    printf("bubble   : ");
+    printArray(arr, n);
+
+    copyArray(arr, data, n);
+    selectionSortDesc(arr, n);
+    printf("selection: ");
+    printArray(arr, n);
+
+    copyArray(arr, data, n);
+    insertionSortDesc(arr, n);
+    printf("insertion: ");
+    printArray(arr, n);
+    printf("Giam dan: %s\n\n", isDescending(arr, n) ? "co" : "khong");
+}
+
+int main() {
+    int fixed[N] = {3, 1, 8, 2, 6, 5, 3, 9, 1, 0};
+    int data[N];
+
+    runAll(fixed, N);                   // mảng cố định để đối chiếu
+
+    srand((unsigned)time(NULL));
+    initializeArray(data, N, -100, 100);
+    runAll(data, N);                    // mảng ngẫu nhiên n = 10 theo đề
+    return 0;
+}</code></pre></div>
+                <div class="output">Mang goc : 3 1 8 2 6 5 3 9 1 0
+bubble   : 9 8 6 5 3 3 2 1 1 0
+selection: 9 8 6 5 3 3 2 1 1 0
+insertion: 9 8 6 5 3 3 2 1 1 0
+Giam dan: co
+
+Mang goc : 36 4 -55 -32 -65 51 -45 -90 53 -91
+bubble   : 53 51 36 4 -32 -45 -55 -65 -90 -91
+selection: 53 51 36 4 -32 -45 -55 -65 -90 -91
+insertion: 53 51 36 4 -32 -45 -55 -65 -90 -91
+Giam dan: co</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Tổng hợp 2</p>
+            <details><summary>Sắp xếp tăng dần rồi đảo ngược mảng có được tính không?</summary><div class="ans"><p>Kết quả đúng, nhưng đề yêu cầu <strong>chỉnh sửa thuật toán gốc</strong> và trình bày ý tưởng — đảo mảng thì không chỉnh gì cả, dễ bị trừ điểm. Hơn nữa nó tốn thêm n/2 hoán đổi.</p></div></details>
+            <details><summary>Selection giảm dần: tìm min rồi đổi về <em>cuối</em> có được không?</summary><div class="ans"><p>Được — đó là một cách chỉnh hợp lệ khác: lượt i tìm min trong <code>arr[0..n−1−i]</code> và đổi về <code>arr[n−1−i]</code>. Miễn là bạn trình bày rõ ý tưởng.</p></div></details>
+            <details><summary>Viết một hàm chung cho cả tăng và giảm được không?</summary><div class="ans"><p>Được: thêm tham số <code>bool ascending</code> và viết điều kiện <code>ascending ? arr[j] &gt; arr[j+1] : arr[j] &lt; arr[j+1]</code>. Cách tổng quát hơn là truyền <strong>con trỏ hàm so sánh</strong> — chính là cách <code>qsort</code> trong <code>&lt;stdlib.h&gt;</code> làm.</p></div></details>
+          </div>
+
+          <!-- Ex 3 -->
+          <div class="exercise exercise--home" id="bt-th-3">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Tổng hợp 3</span><h3 class="exercise__title" id="ex3" data-toc="TH 3 · Thống kê n = 10..100">Thống kê số bước, n = 10, 20, 50, 100</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Thực hiện thống kê số bước thực hiện với các mảng số nguyên kích cỡ <strong>n = 10, 20, 50, 100</strong> sinh ngẫu nhiên của cả 3 thuật toán. Từ đó rút ra <strong>bảng so sánh</strong> sự giống và khác trong tính hiệu quả của cả 3 thuật toán sắp xếp trên.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Với mỗi n, chạy nhiều lần (lời giải dùng 1000) để lấy trung bình; cả ba chạy trên bản sao của cùng một mảng. Dùng <code>long long</code> cho biến tổng. Kiểm tra: khi n gấp đôi, số bước phải tăng khoảng 4 lần.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sort_ex3_stats.c</span></div>
+<pre data-lang="c" data-check="sort_ex3_stats.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdbool.h&gt;
+#include &lt;time.h&gt;
+
+#define MAXN 100
+#define TRIALS 1000                     // số lần thử cho mỗi kích thước n
+
+/* Sinh n số nguyên ngẫu nhiên trong đoạn [min, max] */
+void initializeArray(int arr[], int n, int min, int max) {
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = min + rand() % (max - min + 1);
+    }
+}
+
+/* Chép mảng src sang dst */
+void copyArray(int dst[], int src[], int n) {
+    for (int i = 0; i &lt; n; i++) dst[i] = src[i];
+}
+
+/* Bubble sort có cờ dừng sớm; moves = số lần hoán đổi */
+void bubbleSort(int arr[], int n, long long *comps, long long *moves) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        bool swapped = false;
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            (*comps)++;
+            if (arr[j] &gt; arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+                (*moves)++;
+                swapped = true;
+            }
+        }
+        if (!swapped) break;
+    }
+}
+
+/* Selection sort; moves = số lần hoán đổi */
+void selectionSort(int arr[], int n, long long *comps, long long *moves) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            (*comps)++;
+            if (arr[j] &lt; arr[minIndex]) minIndex = j;
+        }
+        if (minIndex != i) {
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+            (*moves)++;
+        }
+    }
+}
+
+/* Insertion sort; moves = số lần dời phần tử */
+void insertionSort(int arr[], int n, long long *comps, long long *moves) {
+    for (int i = 1; i &lt; n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j &gt;= 0) {
+            (*comps)++;
+            if (arr[j] &lt;= key) break;
+            arr[j + 1] = arr[j];
+            (*moves)++;
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+int main() {
+    int sizes[] = {10, 20, 50, 100};
+    int data[MAXN], arr[MAXN];
+    srand((unsigned)time(NULL));
+
+    printf("Trung binh sau %d lan (doi cho = swaps voi bubble/selection, shifts voi insertion)\n", TRIALS);
+    printf("  n | thuat toan |   comps | doi cho |   steps\n");
+    for (int t = 0; t &lt; 4; t++) {
+        int n = sizes[t];
+        long long bc = 0, bm = 0, sc = 0, sm = 0, ic = 0, im = 0;
+        for (int r = 0; r &lt; TRIALS; r++) {
+            initializeArray(data, n, -1000, 1000);
+            copyArray(arr, data, n);
+            bubbleSort(arr, n, &amp;bc, &amp;bm);
+            copyArray(arr, data, n);
+            selectionSort(arr, n, &amp;sc, &amp;sm);
+            copyArray(arr, data, n);
+            insertionSort(arr, n, &amp;ic, &amp;im);
+        }
+        printf("%3d | bubble     | %7.1f | %7.1f | %7.1f\n", n,
+               (double)bc / TRIALS, (double)bm / TRIALS, (double)(bc + bm) / TRIALS);
+        printf("    | selection  | %7.1f | %7.1f | %7.1f\n",
+               (double)sc / TRIALS, (double)sm / TRIALS, (double)(sc + sm) / TRIALS);
+        printf("    | insertion  | %7.1f | %7.1f | %7.1f\n",
+               (double)ic / TRIALS, (double)im / TRIALS, (double)(ic + im) / TRIALS);
+    }
+    return 0;
+}</code></pre></div>
+                <div class="output">Trung binh sau 1000 lan (doi cho = swaps voi bubble/selection, shifts voi insertion)
+  n | thuat toan |   comps | doi cho |   steps
+ 10 | bubble     |    42.1 |    22.5 |    64.7
+    | selection  |    45.0 |     7.1 |    52.1
+    | insertion  |    29.6 |    22.5 |    52.1
+ 20 | bubble     |   181.1 |    95.2 |   276.3
+    | selection  |   190.0 |    16.5 |   206.5
+    | insertion  |   111.6 |    95.2 |   206.7
+ 50 | bubble     |  1194.0 |   609.8 |  1803.7
+    | selection  |  1225.0 |    45.4 |  1270.4
+    | insertion  |   655.3 |   609.8 |  1265.0
+100 | bubble     |  4876.9 |  2474.6 |  7351.5
+    | selection  |  4950.0 |    94.9 |  5044.9
+    | insertion  |  2569.5 |  2474.6 |  5044.1</div>
+                <p><strong>Bảng so sánh rút ra:</strong></p>
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th></th><th>Giống nhau</th><th>Khác nhau</th></tr></thead>
+                  <tbody>
+                    <tr><td>Độ phức tạp</td><td>Cả ba O(n²): n gấp đôi → bước ×4</td><td>Insertion & bubble (có cờ) có best case O(n); selection không</td></tr>
+                    <tr><td>So sánh</td><td>Đều ≈ n²/2 hoặc ít hơn</td><td>Insertion ít nhất (≈ n²/4); selection luôn đúng n(n−1)/2</td></tr>
+                    <tr><td>Di chuyển</td><td>Bubble swaps = insertion shifts (số cặp ngược)</td><td>Selection chỉ ≈ n hoán đổi; swap = 3 gán, shift = 1 gán</td></tr>
+                    <tr><td>Bộ nhớ</td><td>O(1), sắp xếp tại chỗ</td><td>—</td></tr>
+                    <tr><td>Tổng bước</td><td>—</td><td>Bubble chậm nhất rõ rệt; selection ≈ insertion</td></tr>
+                  </tbody>
+                </table></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Tổng hợp 3</p>
+            <details><summary>Selection và insertion có tổng bước gần bằng nhau — vậy nên chọn cái nào?</summary><div class="ans"><p>Với mảng ngẫu nhiên, gần như hòa. Chọn <strong>insertion</strong> khi dữ liệu gần sắp xếp hoặc đến dần (best case O(n), ổn định). Chọn <strong>selection</strong> khi mỗi lần ghi/đổi chỗ rất đắt. Trên thực tế insertion được dùng nhiều hơn (bên trong các hàm sort thư viện).</p></div></details>
+            <details><summary>Có cần chạy 1000 lần không, hay 1 lần cho mỗi n là đủ?</summary><div class="ans"><p>Một lần thì số liệu dao động theo dữ liệu (trừ comps của selection). Đề nói "thống kê" → cần trung bình nhiều lần như phương pháp thống kê ở chương 03. 1000 lần là đủ ổn định đến hàng đơn vị.</p></div></details>
+            <details><summary>Mảng n = 100 khai báo thế nào khi n thay đổi?</summary><div class="ans"><p>Khai báo theo kích thước lớn nhất (<code>#define MAXN 100</code>, <code>int data[MAXN]</code>) và truyền <code>n</code> thực tế vào hàm — đúng quy ước mảng tĩnh của môn. Không cần <code>malloc</code>.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 09 Trắc nghiệm ========== -->
+        <section id="trac-nghiem">
+          <h2 data-toc="Trắc nghiệm"><span class="sec">09</span>Trắc nghiệm tự kiểm tra</h2>
+          <p>Bảy câu, mỗi câu có giải thích ngay sau khi chọn.</p>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">01</span>Sau lượt 1 của selection sort (tăng dần) trên <code>5 3 8 1 2</code>, mảng là?</p>
+            <div class="cq__opts"><button class="opt">A. 1 2 3 5 8</button><button class="opt">B. 3 5 1 2 8</button><button class="opt">C. 1 3 8 5 2</button><button class="opt">D. 3 5 8 1 2</button></div>
+            <p class="cq__ex">Min của cả mảng là 1 (chỉ số 3) → đổi với arr[0] = 5 → 1 3 8 5 2. (B là kết quả lượt 1 của bubble sort.)</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">02</span>Selection sort trên mảng <strong>đã sắp xếp</strong> 8 phần tử tốn bao nhiêu phép so sánh?</p>
+            <div class="cq__opts"><button class="opt">A. 7</button><button class="opt">B. 28</button><button class="opt">C. 0</button><button class="opt">D. 64</button></div>
+            <p class="cq__ex">Selection sort luôn so sánh n(n−1)/2 = 28 lần, bất kể dữ liệu. Chỉ số hoán đổi là 0.</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">03</span>Insertion sort trên mảng <strong>đã sắp xếp</strong> n phần tử tốn bao nhiêu phép so sánh?</p>
+            <div class="cq__opts"><button class="opt">A. n − 1</button><button class="opt">B. n(n−1)/2</button><button class="opt">C. 0</button><button class="opt">D. n²/4</button></div>
+            <p class="cq__ex">Mỗi key chỉ so sánh 1 lần với phần tử ngay trước nó rồi dừng → n − 1 so sánh, O(n).</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">04</span>Thuật toán nào có số lần hoán đổi tối đa chỉ là n − 1?</p>
+            <div class="cq__opts"><button class="opt">A. Bubble sort</button><button class="opt">B. Insertion sort</button><button class="opt">C. Cả ba</button><button class="opt">D. Selection sort</button></div>
+            <p class="cq__ex">Selection sort hoán đổi nhiều nhất 1 lần mỗi lượt, có n − 1 lượt.</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">05</span>Insertion sort trên <code>12 11 13 5 6</code>: mảng sau bước 3 (i = 3) là?</p>
+            <div class="cq__opts"><button class="opt">A. 5 6 11 12 13</button><button class="opt">B. 5 11 12 13 6</button><button class="opt">C. 11 12 13 5 6</button><button class="opt">D. 5 11 13 12 6</button></div>
+            <p class="cq__ex">Đúng output mẫu của slide: bước 3 chèn 5 lên đầu → 5 11 12 13 6. Số 6 chưa được xét.</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">06</span>Thuật toán nào <strong>không</strong> ổn định (stable)?</p>
+            <div class="cq__opts"><button class="opt">A. Bubble sort</button><button class="opt">B. Insertion sort</button><button class="opt">C. Selection sort</button><button class="opt">D. Không có cái nào</button></div>
+            <p class="cq__ex">Phép hoán đổi "nhảy xa" của selection sort có thể đưa một phần tử vượt qua phần tử bằng nó (ví dụ 5a 5b 2 → 2 5b 5a).</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">07</span>Vì sao viết <code>while (j &gt;= 0 &amp;&amp; arr[j] &gt; key)</code> mà không đảo thứ tự hai điều kiện?</p>
+            <div class="cq__opts"><button class="opt">A. Để không đọc arr[-1] khi j = −1</button><button class="opt">B. Để chạy nhanh hơn</button><button class="opt">C. Vì C bắt buộc so sánh số nguyên trước</button><button class="opt">D. Không có lý do, đảo cũng được</button></div>
+            <p class="cq__ex">&amp;&amp; đánh giá từ trái sang và dừng khi vế trái sai (short-circuit). j ≥ 0 sai thì arr[j] không bao giờ bị đọc.</p></div>
+
+          <p class="cq-score"><span aria-live="polite">Chưa trả lời câu nào</span></p>
+
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Trắc nghiệm</p>
+            <details><summary>Câu 1: làm sao phân biệt nhanh kết quả lượt 1 của ba thuật toán?</summary><div class="ans"><p>Bubble: số <strong>lớn nhất</strong> ở cuối, phần đầu gần như giữ thứ tự cũ. Selection: số <strong>nhỏ nhất</strong> ở đầu, đúng 2 ô đổi chỗ cho nhau. Insertion: chỉ 2 phần tử đầu được xếp lại, phần sau nguyên vẹn.</p></div></details>
+            <details><summary>Câu 5: đề hỏi "bước 3" mà mình tính i = 2 thì sao?</summary><div class="ans"><p>Theo output của slide, "Buoc k" ứng với vòng <code>i = k</code> (i bắt đầu từ 1). Khi đi thi, nếu đề không rõ, ghi rõ quy ước bạn đang dùng để tránh bị chấm sai.</p></div></details>
+            <details><summary>Ba thuật toán đều O(n²) — chương sau có gì nhanh hơn?</summary><div class="ans"><p>Quick sort (chương 08) trung bình O(n log n): với n = 100, cỡ 700 bước thay vì ~5000. Để hiểu quick sort cần đệ quy (chương 07) và stack (chương 06).</p></div></details>
+          </div>
+        </section>
+
+        <section class="ask" id="hoi-dap" hidden>
+          <h2 data-toc="Hỏi đáp">Hỏi đáp cùng mọi người</h2>
+          <p>Chưa hiểu chỗ nào, hay muốn góp một cách giải khác? Đăng nhập GitHub rồi đặt câu hỏi ở đây. Ai đã hiểu thì trả lời giúp nhau.</p>
+          <div class="giscus"></div>
+        </section>
+
+        <div class="done-box">
+          <p>Đã nắm chắc chương này?</p>
+          <button class="btn btn--secondary done-btn" type="button" data-slug="sap-xep" aria-pressed="false">Đánh dấu đã học xong</button>
+        </div>
+        <nav class="pager lesson-end" aria-label="Chương trước và sau">
+          <a href="bubble-sort.html"><small>← Chương trước</small><span>04 · Bubble sort</span></a>
+          <a class="next" href="stack-queue.html"><small>Chương sau →</small><span>06 · Stack &amp; Queue</span></a>
+        </nav>
+      </article>
+
+      <aside class="lesson__toc" aria-label="Mục lục trang">
+        <div class="sticky">
+          <p class="side-label">Trong chương này</p>
+          <ol></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p style="margin:0">DSA Ôn thi — tài liệu ôn tập do sinh viên tự soạn, bám theo nội dung môn Thực hành CTDL &amp; GT.</p>
+      <nav aria-label="Liên kết cuối trang">
+        <a href="../index.html#chuong">Các chương</a>
+        <a href="../de-thi-thu.html">Đề thi thử</a>
+        <a href="../cheatsheet.html">Cheatsheet</a>
+        <a href="../index.html#big-o">Big O</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/hero.js"></script>
+  <script src="../assets/js/chapter.js"></script>
+</body>
+</html>

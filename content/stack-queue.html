@@ -1,0 +1,791 @@
+<!--
+description: Stack (ngăn xếp, LIFO), Queue (hàng đợi, FIFO) và Circular Queue (hàng đợi vòng) cài bằng mảng trong C: push / pop / peek, put / get / front / rear, isEmpty / isFull, chạy tay từng lệnh, ứng dụng đảo chuỗi, kiểm tra dấu ngoặc, biểu thức hậu tố, hàng đợi đăng ký, bài tập và giải đáp thắc mắc.
+meta: Chương 06 · Tuần 07 | Đọc khoảng 50 phút | 3 bài tại lớp · 6 bài về nhà | Code C đã chạy đúng test case
+jump: stack | Stack — LIFO
+-->
+        <!-- ========== 01 Tóm tắt ========== -->
+        <section id="tom-tat">
+          <h2 data-toc="Tóm tắt 30 giây"><span class="sec">01</span>Tóm tắt 30 giây</h2>
+          <div class="tldr">
+            <ol>
+              <li><span><strong>Stack (ngăn xếp)</strong> — <strong>LIFO</strong>, vào sau ra trước. Một đầu duy nhất là <code>top</code>. Khởi tạo <code>top = −1</code>; <code>push</code>: <code>a[++top] = v</code>; <code>pop</code>: <code>return a[top--]</code>. Đầy khi <code>top == MAX − 1</code>.</span></li>
+              <li><span><strong>Queue (hàng đợi)</strong> — <strong>FIFO</strong>, vào trước ra trước. Thêm ở <code>tail</code>, lấy ở <code>head</code>. Slide khởi tạo <code>head = 0, tail = −1</code>; rỗng khi <code>head &gt; tail</code>, đầy khi <code>tail == MAX − 1</code>.</span></li>
+              <li><span>Queue thường bị <strong>"đầy giả"</strong>: các ô đã <code>get</code> ở đầu mảng không dùng lại được. <strong>Circular queue</strong> sửa bằng <code>tail = (tail + 1) % MAX</code>, <code>head = (head + 1) % MAX</code>.</span></li>
+              <li><span>Queue vòng cần thêm biến <strong><code>count</code></strong> (hoặc chừa 1 ô trống) để phân biệt <em>rỗng</em> với <em>đầy</em>.</span></li>
+              <li><span>Mọi thao tác push / pop / put / get đều <strong>O(1)</strong>. Luôn kiểm tra <code>isFull</code> trước khi thêm và <code>isEmpty</code> trước khi lấy.</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 02 Stack ========== -->
+        <section id="stack">
+          <h2 data-toc="Stack — LIFO"><span class="sec">02</span>Stack — ngăn xếp, vào sau ra trước</h2>
+          <p class="lead">Theo slide: <strong>Stack</strong> là một cấu trúc dữ liệu lưu trữ và quản lý phần tử theo nguyên tắc <strong>LIFO (Last In – First Out)</strong>. Stack có rất nhiều ứng dụng trong lập trình như quản lý hàm gọi, đảo ngược chuỗi ký tự, kiểm tra cú pháp, …</p>
+          <p>Hình dung một chồng đĩa: bạn chỉ đặt thêm đĩa lên <strong>trên cùng</strong>, và cũng chỉ lấy được đĩa <strong>trên cùng</strong>. Đĩa đặt vào sau cùng là đĩa được lấy ra đầu tiên. Không có cách "rút đĩa ở giữa" — đó chính là giới hạn (và cũng là sức mạnh) của stack.</p>
+
+          <h4>Stack ngoài đời và trong phần mềm</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🍽️</span><h4>Chồng đĩa, chồng sách</h4><p>Đĩa rửa xong đặt lên trên cùng, lấy ra cũng từ trên cùng. Cái đĩa ở đáy là cái được dùng muộn nhất.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">↩️</span><h4>Ctrl + Z (Undo)</h4><p>Word, Photoshop, VS Code lưu mỗi thao tác vào một stack. Ctrl + Z <strong>pop</strong> thao tác <em>gần nhất</em> ra để hoàn tác. Ctrl + Y dùng một stack thứ hai để làm lại.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🌐</span><h4>Nút Back của trình duyệt</h4><p>Mỗi trang bạn mở được push vào lịch sử. Bấm Back là pop — quay về trang <em>vừa</em> xem, không phải trang đầu tiên.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📞</span><h4>Call stack khi chạy chương trình</h4><p><code>main</code> gọi <code>f</code>, <code>f</code> gọi <code>g</code>: máy push từng lời gọi lên call stack. <code>g</code> xong thì pop, quay về <code>f</code>. Đệ quy quá sâu → tràn stack (<em>stack overflow</em>) — chương 07.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🧩</span><h4>Trình soạn thảo kiểm tra dấu ngoặc</h4><p>VS Code tô đỏ dấu <code>}</code> thừa nhờ một stack các dấu ngoặc mở — đúng bài tập về nhà 2 của chương này.</p></div>
+          </div>
+
+          <h3 id="stack-thao-tac">Các phép toán trên stack</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Phép toán</th><th>Ý nghĩa (theo slide)</th><th>Cài bằng mảng</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Push</strong></td><td>Thêm một phần tử vào <strong>đỉnh</strong> của stack.</td><td class="mono">top++; a[top] = value;</td></tr>
+                <tr><td><strong>Pop</strong></td><td>Xóa phần tử trên đỉnh và <strong>trả về</strong> giá trị của nó.</td><td class="mono">value = a[top]; top--;</td></tr>
+                <tr><td><strong>Peek</strong> (Top)</td><td>Xem giá trị phần tử trên đỉnh mà <strong>không xóa</strong>.</td><td class="mono">return a[top];</td></tr>
+                <tr><td><strong>IsEmpty</strong></td><td>true nếu stack không có phần tử nào.</td><td class="mono">top == -1</td></tr>
+                <tr><td><strong>IsFull</strong></td><td>true nếu mảng đã hết chỗ (phải có khi cài bằng mảng tĩnh).</td><td class="mono">top == MAX - 1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Vì sao <code>top</code> bắt đầu từ <strong>−1</strong>? Vì <code>top</code> là <em>chỉ số của phần tử trên đỉnh</em>. Khi chưa có phần tử nào thì không có chỉ số hợp lệ nào, nên dùng −1. Push đầu tiên tăng <code>top</code> lên 0 rồi mới ghi vào <code>a[0]</code>. Nhờ vậy, số phần tử luôn là <code>top + 1</code>.</p>
+
+          <h3 id="stack-chay-tay">Chạy tay: đúng hình trên slide</h3>
+          <p>Slide vẽ mảng 7 ô (chỉ số 0–6) đang chứa <code>-5 2 4</code> với <code>top = 2</code>.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lệnh</th><th>Mảng (đáy → đỉnh)</th><th>top</th><th>Giải thích</th></tr></thead>
+              <tbody>
+                <tr><td>(ban đầu)</td><td class="mono">-5 2 4</td><td>2</td><td>Đỉnh là <code>a[2] = 4</code></td></tr>
+                <tr><td>PUSH 3</td><td class="mono">-5 2 4 <span class="hit">3</span></td><td>3</td><td><code>top</code> tăng lên 3, gán <code>a[3] = 3</code></td></tr>
+                <tr><td>POP</td><td class="mono">-5 2 4</td><td>2</td><td>Trả về 3 (vào sau cùng, ra đầu tiên)</td></tr>
+                <tr><td>POP</td><td class="mono">-5 2</td><td>1</td><td>Trả về 4 — đúng hình POP của slide</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ô <code>a[2]</code> sau khi pop <strong>vẫn còn số 4 trong bộ nhớ</strong>, nhưng nó nằm trên <code>top</code> nên coi như không tồn tại; lần push sau sẽ ghi đè. Pop không cần "xóa" ô nhớ, chỉ cần giảm <code>top</code>.</p>
+          <p>Gõ chuỗi lệnh của bạn vào ô bên dưới (ví dụ <code>push 1, push 2, pop, peek</code>) rồi bấm "Chạy lại". Thử push hơn 7 lần để thấy <code>isFull</code>.</p>
+          <div class="stepper" data-stepper="stack" data-params="" data-max="7" data-ops="push -5, push 2, push 4, push 3, pop, pop, peek" data-title="Chạy tay: stack MAX = 7 (xanh = có dữ liệu, ô viền = trống)"></div>
+
+          <h3 id="stack-code">Code C</h3>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">sq_stack_demo.c</span></div>
+<pre data-lang="c" data-src="sq_stack_demo.c"></pre>
+          </div>
+          <div class="output">Stack: -5 2 4 (top = 2)
+Stack: -5 2 4 3 (top = 3)
+pop: 3
+pop: 4
+Stack: -5 2 (top = 1)
+peek: 2
+isEmpty: false</div>
+          <div class="callout callout--warn"><span class="callout__label">Bẫy hay gặp</span><p>Viết <code>a[top++] = value</code> khi <code>top</code> bắt đầu từ −1 — ghi vào <code>a[-1]</code>! Với quy ước của slide (top = chỉ số đỉnh), phải <strong>tăng trước rồi mới ghi</strong>: <code>a[++top] = value</code>. Ngược lại khi pop: <strong>đọc trước rồi mới giảm</strong>: <code>return a[top--]</code>.</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Theo dõi một chuỗi lệnh stack</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Stack rỗng, <code>MAX = 4</code>. Thực hiện: <code>push 5, push 8, pop, push 1, push 7, peek, pop, push 2, push 9, push 6</code>. Các lệnh pop/peek trả về gì? Lệnh nào thất bại? Stack cuối cùng là gì?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p><code>push 5</code> → [5] · <code>push 8</code> → [5 8] · <code>pop</code> trả về <strong>8</strong> → [5] · <code>push 1, push 7</code> → [5 1 7] · <code>peek</code> trả về <strong>7</strong> (không xóa) · <code>pop</code> trả về <strong>7</strong> → [5 1] · <code>push 2, push 9</code> → [5 1 2 9], <code>top = 3 = MAX − 1</code>.</p>
+                <p><code>push 6</code> <strong>thất bại</strong>: stack đầy. Stack cuối: <code>5 1 2 9</code>, <code>top = 3</code>. Kiểm tra lại bằng cách gõ chuỗi lệnh vào ô chạy tay (nhớ là ô đó có MAX = 7 nên push 6 vẫn vào được).</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Stack</p>
+            <details><summary>Có quy ước nào cho <code>top</code> bắt đầu từ 0 không? Dùng cái nào khi thi?</summary><div class="ans"><p>Có: nhiều sách cho <code>top</code> là <em>số phần tử</em> (bắt đầu 0, push là <code>a[top++] = v</code>, đầy khi <code>top == MAX</code>). Cả hai đều đúng, miễn là <strong>nhất quán</strong>. Bài thi của lớp nên dùng quy ước của slide (<code>top = −1</code>, đầy khi <code>top == MAX − 1</code>) để người chấm đọc nhanh.</p></div></details>
+            <details><summary>Pop khi stack rỗng thì sao?</summary><div class="ans"><p>Code sẽ đọc <code>a[-1]</code> — hành vi không xác định, có thể ra số rác hoặc crash. Luôn kiểm tra <code>isEmpty</code> trước (như vòng <code>while (!isEmpty(&amp;s))</code> trong <code>main</code> của slide), hoặc cho <code>pop</code> trả về mã lỗi.</p></div></details>
+            <details><summary>Truyền <code>Stack s</code> hay <code>Stack *s</code> vào hàm?</summary><div class="ans"><p>Phải là <strong>con trỏ</strong> <code>Stack *s</code> cho mọi hàm làm thay đổi stack (<code>init</code>, <code>push</code>, <code>pop</code>). Truyền <code>Stack s</code> thì hàm nhận một <em>bản sao</em> — push vào bản sao, stack thật ở <code>main</code> không đổi. Gọi hàm bằng <code>push(&amp;s, 3)</code>, bên trong dùng <code>s-&gt;top</code>.</p></div></details>
+            <details><summary>Stack cài bằng mảng có nhược điểm gì?</summary><div class="ans"><p>Kích thước cố định <code>MAX</code>: đặt nhỏ thì dễ đầy, đặt lớn thì phí bộ nhớ. Chương 09 (danh sách liên kết) cài stack bằng node cấp phát động — không bao giờ "đầy" cho đến khi hết RAM.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 03 Queue ========== -->
+        <section id="queue">
+          <h2 data-toc="Queue — FIFO"><span class="sec">03</span>Queue — hàng đợi, vào trước ra trước</h2>
+          <p class="lead">Theo slide: <strong>Queue</strong> là một cấu trúc dữ liệu được sử dụng để lưu trữ và quản lý các đối tượng theo cơ chế <strong>"First-In-First-Out" (FIFO)</strong>. Điều này có nghĩa là phần tử đầu tiên được đưa vào queue sẽ là phần tử đầu tiên được lấy ra khỏi queue.</p>
+          <p>Queue thường được dùng để <strong>xử lý các công việc theo thứ tự</strong> và để thực hiện giải thuật <strong>BFS (Breadth-First Search)</strong>. Khác với stack, queue có <strong>hai đầu</strong>: thêm vào ở cuối (<code>tail</code>), lấy ra ở đầu (<code>head</code>).</p>
+
+          <h4>Queue ngoài đời và trong phần mềm</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🧍</span><h4>Xếp hàng ở căng tin, quầy check-in</h4><p>Người đến trước được phục vụ trước, người mới đến đứng cuối hàng. Không ai được chen vào giữa — hình minh họa của slide chính là hàng check-in sân bay.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🖨️</span><h4>Hàng đợi máy in</h4><p>Cả phòng gửi lệnh in tới một máy: các lệnh xếp vào queue, in lần lượt theo thứ tự gửi.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🎧</span><h4>Tổng đài, playlist, tin nhắn</h4><p>"Cuộc gọi của quý khách đang được xếp hàng"; danh sách "phát tiếp theo" trên Spotify/YouTube; tin nhắn Messenger gửi đi theo đúng thứ tự gõ.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗺️</span><h4>BFS — tìm đường ngắn nhất</h4><p>Google Maps, game tìm đường, gợi ý "bạn của bạn" trên Facebook: duyệt theo từng lớp — xét hết hàng xóm gần rồi mới tới xa. Thứ tự "gần trước, xa sau" giữ được nhờ queue.</p></div>
+          </div>
+
+          <h3 id="queue-thao-tac">Các phép toán trên queue</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Phép toán</th><th>Ý nghĩa (theo slide)</th><th>Cài bằng mảng</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Put</strong> (Enqueue)</td><td>Thêm một phần tử vào <strong>cuối</strong> queue; nó trở thành phần tử mới nhất.</td><td class="mono">tail++; a[tail] = value;</td></tr>
+                <tr><td><strong>Get</strong> (Dequeue)</td><td>Xóa phần tử <strong>đầu tiên</strong> khỏi queue và trả về giá trị của nó.</td><td class="mono">value = a[head]; head++;</td></tr>
+                <tr><td><strong>Front</strong></td><td>Xem phần tử đầu tiên mà không xóa.</td><td class="mono">return a[head];</td></tr>
+                <tr><td><strong>IsEmpty</strong></td><td>Kiểm tra queue có rỗng không.</td><td class="mono">head &gt; tail</td></tr>
+                <tr><td><strong>IsFull</strong></td><td>Hết chỗ để put (bài tập 2 của slide).</td><td class="mono">tail == MAX - 1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Slide khởi tạo <code>head = 0</code>, <code>tail = −1</code>: <code>head</code> là chỉ số phần tử đầu, <code>tail</code> là chỉ số phần tử cuối. Số phần tử là <code>tail − head + 1</code> — lúc đầu bằng <code>−1 − 0 + 1 = 0</code>.</p>
+
+          <h3 id="queue-chay-tay">Chạy tay: đúng hình trên slide</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lệnh</th><th>Ô 0–6</th><th>head</th><th>tail</th><th>Giải thích</th></tr></thead>
+              <tbody>
+                <tr><td>(ban đầu)</td><td class="mono">-5 2 4 _ _ _ _</td><td>0</td><td>2</td><td>Đầu hàng là −5, cuối hàng là 4</td></tr>
+                <tr><td>PUT 3</td><td class="mono">-5 2 4 <span class="hit">3</span> _ _ _</td><td>0</td><td>3</td><td>Thêm vào cuối: tail tăng lên 3</td></tr>
+                <tr><td>GET</td><td class="mono">_ 2 4 3 _ _ _</td><td>1</td><td>3</td><td>Trả về −5 (vào đầu tiên, ra đầu tiên), head tăng lên 1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Chú ý: sau GET, <strong>ô 0 bỏ trống vĩnh viễn</strong> — <code>head</code> chỉ tăng, không bao giờ lùi. Chạy tay ô dưới với chuỗi lệnh mặc định: sau 5 lần put và 3 lần get, queue chỉ còn 2 phần tử nhưng put tiếp vẫn báo <strong>đầy</strong>.</p>
+          <div class="stepper" data-stepper="queue" data-params="" data-max="5" data-ops="put 1, put -2, put 3, get, get, put -4, put 5, get, put 6" data-title="Chạy tay: queue thường MAX = 5 — để ý lệnh put cuối cùng"></div>
+
+          <h3 id="queue-code">Code C</h3>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">sq_queue_demo.c</span></div>
+<pre data-lang="c" data-src="sq_queue_demo.c"></pre>
+          </div>
+          <div class="output">Queue: -5 2 4 (head = 0, tail = 2)
+Queue: -5 2 4 3 (head = 0, tail = 3)
+get: -5
+Queue: 2 4 3 (head = 1, tail = 3)
+front: 2</div>
+          <div class="callout callout--exam"><span class="callout__label">Hay ra thi</span><p>"Vì sao cần hàng đợi vòng?" — Vì queue thường bị <strong>đầy giả</strong>: <code>tail</code> chạm <code>MAX − 1</code> là báo đầy, dù các ô phía trước <code>head</code> đã trống. Cách sửa ngây thơ là mỗi lần get thì <strong>dời cả mảng</strong> lên một ô — tốn O(n) mỗi lần get. Queue vòng tái dùng các ô đó với chi phí O(1).</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Queue thường MAX = 5</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Queue rỗng (<code>head = 0, tail = −1</code>), <code>MAX = 5</code>. Thực hiện: <code>put 3, put 6, get, put 9, get, put 1, put 4, put 7</code>. Mỗi get trả về gì? Lệnh cuối có thành công không? Queue có mấy phần tử?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>put 3 (tail 0), put 6 (tail 1), get → <strong>3</strong> (head 1), put 9 (tail 2), get → <strong>6</strong> (head 2), put 1 (tail 3), put 4 (tail 4).</p>
+                <p><code>put 7</code> <strong>thất bại</strong>: <code>tail = 4 = MAX − 1</code>. Queue chỉ có <strong>3 phần tử</strong> (<code>9 1 4</code>) trong khi mảng có 5 ô — hai ô 0 và 1 bị bỏ phí. Đó là "đầy giả". Phần tiếp theo cho thấy queue vòng đặt được số 7 vào ô 0.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Queue</p>
+            <details><summary>Put / Get khác gì Enqueue / Dequeue?</summary><div class="ans"><p>Chỉ là tên gọi. Slide dùng <strong>Put / Get</strong> (và mô tả là "phép Enqueue / Dequeue"). Đi thi dùng tên của slide; nếu đề dùng enqueue/dequeue thì hiểu là cùng một thứ.</p></div></details>
+            <details><summary>Get xong có cần gán <code>a[head] = 0</code> để "xóa" không?</summary><div class="ans"><p>Không cần. Phần tử hợp lệ chỉ nằm trong đoạn <code>[head, tail]</code>; ô ngoài đoạn coi như rác. Gán 0 cũng không sai, nhưng có thể gây hiểu lầm vì 0 cũng là một giá trị hợp lệ.</p></div></details>
+            <details><summary>Khi queue rỗng trở lại, có thể đặt lại <code>head = 0, tail = −1</code> không?</summary><div class="ans"><p>Được — đây là mẹo nhỏ: mỗi khi get làm queue rỗng (<code>head &gt; tail</code>) thì reset về trạng thái ban đầu, tận dụng lại toàn bộ mảng. Nhưng nếu queue không bao giờ rỗng hẳn thì vẫn bị đầy giả, nên giải pháp đúng vẫn là queue vòng.</p></div></details>
+            <details><summary>Stack và queue — khi nào dùng cái nào?</summary><div class="ans"><p>Hỏi "cái <strong>mới nhất</strong> cần xử lý trước?" → stack (undo, quay lui, ngoặc lồng nhau, đệ quy). Hỏi "ai <strong>đến trước</strong> được phục vụ trước?" → queue (xếp hàng, lập lịch, BFS, bộ đệm dữ liệu).</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 04 Circular queue ========== -->
+        <section id="circular-queue">
+          <h2 data-toc="Circular Queue"><span class="sec">04</span>Circular Queue — hàng đợi vòng</h2>
+          <p class="lead">Theo slide: <strong>Circular Queue</strong> là một biến thể của queue, trong đó các phần tử được lưu trữ dưới dạng một <strong>mảng vòng</strong>. Khi phần tử cuối cùng của mảng được đến, phần tử tiếp theo sẽ được đặt ở <strong>đầu mảng</strong>, tạo thành một vòng tròn. Điều này giúp tận dụng lại không gian lưu trữ và cho phép queue có kích thước cố định.</p>
+          <p>Circular Queue có thêm một số phép toán như:</p>
+          <ul>
+            <li><strong>IsFull:</strong> kiểm tra queue có đầy hay không.</li>
+            <li><strong>Rear:</strong> truy cập giá trị của phần tử <strong>cuối cùng</strong> trong queue mà không xóa nó (<code>a[tail]</code>).</li>
+          </ul>
+          <p>Mấu chốt chỉ là phép chia lấy dư: thay vì <code>tail++</code>, viết <code>tail = (tail + 1) % MAX</code>. Khi <code>tail = MAX − 1</code>, lần tăng tiếp theo cho <code>(MAX − 1 + 1) % MAX = 0</code> — quay về đầu mảng. <code>head</code> cũng tăng theo vòng giống hệt.</p>
+
+          <h4>Hàng đợi vòng ngoài đời và trong phần mềm</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">🍣</span><h4>Băng chuyền sushi</h4><p>Số đĩa trên băng chuyền có hạn. Đầu bếp đặt đĩa mới vào chỗ trống vừa được khách lấy — băng chuyền quay vòng, không bao giờ "hết chỗ ở cuối".</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">⌨️</span><h4>Bộ đệm bàn phím</h4><p>Gõ nhanh hơn máy kịp xử lý? Các phím được ghi vào một <em>ring buffer</em> cố định; chương trình đọc ra theo đúng thứ tự gõ.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🎵</span><h4>Phát nhạc / video trực tuyến</h4><p>Dữ liệu tải về ghi vào bộ đệm vòng, trình phát đọc ra phía sau. Hai "con trỏ" đuổi nhau quanh vòng tròn — đúng <code>tail</code> và <code>head</code>.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🖥️</span><h4>Lập lịch CPU round-robin</h4><p>Hệ điều hành cho mỗi tiến trình chạy một lát thời gian rồi đưa về cuối hàng, lần lượt quay vòng — nhờ vậy nhiều app chạy "cùng lúc".</p></div>
+          </div>
+
+          <h3 id="cq-chay-tay">Chạy tay: toàn bộ ví dụ của slide (MAX = 7)</h3>
+          <p>Slide đánh số 14 trạng thái. Đây cũng chính là bộ lệnh của <a href="#bt3">bài tập tại lớp 3</a>.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>#</th><th>Lệnh</th><th>Ô 0 1 2 3 4 5 6</th><th>head</th><th>tail</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Put −5, 2, 4, −3, 1</td><td class="mono">-5 2 4 -3 1 _ _</td><td>0</td><td>4</td></tr>
+                <tr><td>2</td><td>Put 0</td><td class="mono">-5 2 4 -3 1 <span class="hit">0</span> _</td><td>0</td><td>5</td></tr>
+                <tr><td>3</td><td>Put 9 → <strong>đầy</strong></td><td class="mono">-5 2 4 -3 1 0 <span class="hit">9</span></td><td>0</td><td>6</td></tr>
+                <tr><td>4</td><td>Get → −5</td><td class="mono">_ 2 4 -3 1 0 9</td><td>1</td><td>6</td></tr>
+                <tr><td>5</td><td>Get → 2</td><td class="mono">_ _ 4 -3 1 0 9</td><td>2</td><td>6</td></tr>
+                <tr><td>8</td><td>Get → 4, −3, 1</td><td class="mono">_ _ _ _ _ 0 9</td><td>5</td><td>6</td></tr>
+                <tr><td>9</td><td>Put 8 → <strong>quay vòng</strong></td><td class="mono"><span class="hit">8</span> _ _ _ _ 0 9</td><td>5</td><td>0</td></tr>
+                <tr><td>10</td><td>Put 4</td><td class="mono">8 <span class="hit">4</span> _ _ _ 0 9</td><td>5</td><td>1</td></tr>
+                <tr><td>11</td><td>Put −3</td><td class="mono">8 4 <span class="hit">-3</span> _ _ 0 9</td><td>5</td><td>2</td></tr>
+                <tr><td>12</td><td>Get → 0</td><td class="mono">8 4 -3 _ _ _ 9</td><td>6</td><td>2</td></tr>
+                <tr><td>13</td><td>Get → 9 → head <strong>quay vòng</strong></td><td class="mono">8 4 -3 _ _ _ _</td><td>0</td><td>2</td></tr>
+                <tr><td>14</td><td>Get → 8</td><td class="mono">_ 4 -3 _ _ _ _</td><td>1</td><td>2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ở trạng thái 9–12, <code>tail &lt; head</code>: queue "vắt" qua cuối mảng. Thứ tự logic vẫn là từ <code>head</code> đi tới cuối mảng rồi vòng về 0: ở trạng thái 11 là <code>0 9 8 4 -3</code>.</p>
+          <div class="stepper" data-stepper="cqueue" data-params="" data-max="7" data-ops="Put(-5) Put(2) Put(4) Put(-3) Put(1) Put(0) Put(9) Get Get Get Get Get Put(8) Put(4) Put(-3) Get Get Get" data-title="Chạy tay: circular queue MAX = 7 — bộ lệnh của slide"></div>
+
+          <h3 id="cq-day-rong">Rỗng hay đầy? Vì sao cần <code>count</code></h3>
+          <p>Slide viết: <em>"IsFull: khi đầu và cuối trùng nhau, queue được coi là đầy"</em>. Câu này cần đọc cẩn thận. Với quy ước <code>head</code> = ô đầu, <code>tail</code> = ô cuối:</p>
+          <ul>
+            <li>Queue có <strong>1 phần tử</strong>: <code>head == tail</code>.</li>
+            <li>Queue <strong>đầy</strong> (7/7): <code>(tail + 1) % MAX == head</code>.</li>
+            <li>Queue <strong>rỗng</strong> (sau khi get hết): cũng <code>(tail + 1) % MAX == head</code> — ví dụ get hết khi head = tail = 3 thì head thành 4, tail vẫn 3.</li>
+          </ul>
+          <p>Chỉ nhìn <code>head</code> và <code>tail</code> thì <strong>không phân biệt được rỗng và đầy</strong>. Hai cách sửa phổ biến:</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Cách</th><th>isEmpty</th><th>isFull</th><th>Đánh đổi</th></tr></thead>
+              <tbody>
+                <tr><td>Thêm biến <code>count</code> (website dùng)</td><td class="mono">count == 0</td><td class="mono">count == MAX</td><td>Thêm 1 biến; dùng đủ MAX ô</td></tr>
+                <tr><td>Chừa 1 ô trống, tail chỉ ô <em>sau</em> phần tử cuối</td><td class="mono">head == tail</td><td class="mono">(tail+1)%MAX == head</td><td>Chỉ chứa được MAX − 1 phần tử</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="cq-code">Code C</h3>
+          <p>Ví dụ nhỏ với <code>MAX = 4</code> để thấy <code>tail</code> quay vòng ngay.</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">sq_cqueue_demo.c</span></div>
+<pre data-lang="c" data-src="sq_cqueue_demo.c"></pre>
+          </div>
+          <div class="output">Queue: 1 2 3 4 (head = 0, tail = 3, count = 4)
+put 5: Queue is full
+get: 1
+put 5: ok
+Queue: 2 3 4 5 (head = 1, tail = 0, count = 4)
+rear: 5</div>
+          <div class="callout callout--warn"><span class="callout__label">Bẫy hay gặp</span><p>In queue vòng bằng <code>for (i = head; i &lt;= tail; i++)</code> — sai ngay khi queue vắt qua cuối mảng (<code>tail &lt; head</code>): vòng lặp không chạy lần nào. Cách đúng: đi đúng <code>count</code> bước, chỉ số <code>(head + k) % MAX</code>.</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Làm lại bài "đầy giả" bằng queue vòng</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Cùng bộ lệnh như phần Thử nhanh của Queue, <code>MAX = 5</code>, nhưng dùng queue vòng: <code>put 3, put 6, get, put 9, get, put 1, put 4, put 7</code>. Lệnh <code>put 7</code> ghi vào ô nào? head, tail, count cuối cùng bằng bao nhiêu?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>Đến trước <code>put 7</code>: head = 2, tail = 4, count = 3 (giống queue thường).</p>
+                <p><code>put 7</code>: count = 3 &lt; 5 nên chưa đầy. <code>tail = (4 + 1) % 5 = 0</code> → ghi 7 vào <strong>ô 0</strong>. Cuối cùng: <strong>head = 2, tail = 0, count = 4</strong>, queue theo thứ tự là <code>9 1 4 7</code>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Circular Queue</p>
+            <details><summary>Slide 18 ghi "POP −5" trong hàng đợi vòng — có phải queue cũng có pop?</summary><div class="ans"><p>Đó chỉ là cách gọi lẫn trên hình. Thao tác ở slide 18 là <strong>Get</strong> (lấy phần tử đầu hàng), giống các slide 19–26. "Pop" là tên dành cho stack; đi thi nên dùng đúng put/get cho queue.</p></div></details>
+            <details><summary>Có thể viết <code>if (tail == MAX - 1) tail = 0; else tail++;</code> thay cho <code>%</code> không?</summary><div class="ans"><p>Được, kết quả giống hệt, và còn nhanh hơn một chút vì không có phép chia. <code>(tail + 1) % MAX</code> ngắn gọn và là cách viết sách hay dùng, nên nhớ cả hai.</p></div></details>
+            <details><summary>Tại sao khởi tạo <code>tail = −1</code> mà không phải <code>MAX − 1</code>?</summary><div class="ans"><p>Cả hai đều chạy đúng với code <code>(tail + 1) % MAX</code>: <code>(−1 + 1) % 7 = 0</code> và <code>(6 + 1) % 7 = 0</code>. Website giữ <code>−1</code> cho giống slide và giống queue thường ở bài 2. Lưu ý: trong C, <code>%</code> với số âm cho kết quả âm (<code>-1 % 7 == -1</code>), nên khi <strong>lùi</strong> chỉ số phải viết <code>(tail − 1 + MAX) % MAX</code>.</p></div></details>
+            <details><summary>Hàm <code>rear</code> có cần quan tâm vòng tròn không?</summary><div class="ans"><p>Không: <code>tail</code> luôn là chỉ số thật của phần tử cuối, nên <code>rear</code> chỉ là <code>return a[tail]</code>. Chỉ cần kiểm tra queue không rỗng trước khi gọi.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 05 Độ phức tạp ========== -->
+        <section id="do-phuc-tap">
+          <h2 data-toc="Độ phức tạp"><span class="sec">05</span>Độ phức tạp</h2>
+          <p>Slide DSA06 không có phần Big O riêng; bảng dưới đây là phần bổ sung, đếm bước theo cách của chương 03.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Thao tác</th><th>Số bước</th><th>Big O</th><th>Vì sao</th></tr></thead>
+              <tbody>
+                <tr><td>push / pop / peek (stack)</td><td>1 so sánh (isFull/isEmpty) + 1–2 phép gán</td><td><strong>O(1)</strong></td><td>Chỉ chạm vào ô <code>a[top]</code>, không phụ thuộc số phần tử</td></tr>
+                <tr><td>put / get / front (queue thường)</td><td>Như trên</td><td><strong>O(1)</strong></td><td>Chỉ chạm <code>a[tail]</code> hoặc <code>a[head]</code></td></tr>
+                <tr><td>put / get (queue vòng)</td><td>Thêm 1 phép <code>%</code></td><td><strong>O(1)</strong></td><td>Vẫn hằng số bước</td></tr>
+                <tr><td>get kiểu "dời cả mảng lên"</td><td>n − 1 phép gán</td><td>O(n)</td><td>Cách sửa đầy giả kém hiệu quả</td></tr>
+                <tr><td>Tìm / hủy một phần tử ở giữa (bài về nhà 4)</td><td>Tối đa n so sánh + n phép dời</td><td>O(n)</td><td>Stack/queue không được thiết kế để truy cập giữa</td></tr>
+                <tr><td>In toàn bộ (display)</td><td>n</td><td>O(n)</td><td>Phải đi qua mọi phần tử</td></tr>
+                <tr><td>Bộ nhớ</td><td>MAX ô + 1–3 biến chỉ số</td><td>O(MAX)</td><td>Mảng tĩnh cấp sẵn, dù dùng hay không</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout--tip"><span class="callout__label">Mẹo thi</span><p>Stack và queue không làm phép tìm kiếm nhanh hơn mảng. Giá trị của chúng nằm ở chỗ <strong>giới hạn cách truy cập</strong>: chỉ được thêm/lấy ở đầu quy định, nên mọi thao tác chính đều O(1) và code khó viết sai thứ tự hơn.</p></div>
+        </section>
+
+        <!-- ========== 06 Bẫy ========== -->
+        <section id="bay">
+          <h2 data-toc="Bẫy hay gặp"><span class="sec">06</span>Bẫy hay gặp khi thi</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lỗi</th><th>Hậu quả</th><th>Cách đúng</th></tr></thead>
+              <tbody>
+                <tr><td><code>a[top++] = v</code> khi top bắt đầu −1</td><td>Ghi vào <code>a[-1]</code></td><td><code>a[++top] = v</code></td></tr>
+                <tr><td><code>return a[--top]</code></td><td>Trả về phần tử <em>dưới</em> đỉnh, mất phần tử đỉnh</td><td><code>return a[top--]</code></td></tr>
+                <tr><td>Quên kiểm tra isFull / isEmpty</td><td>Ghi tràn mảng / đọc rác</td><td>Kiểm tra trước mỗi push/put và pop/get</td></tr>
+                <tr><td>Truyền <code>Stack s</code> thay vì <code>Stack *s</code></td><td>Hàm sửa bản sao, stack thật không đổi</td><td>Truyền con trỏ, gọi <code>push(&amp;s, v)</code></td></tr>
+                <tr><td>Quên gọi <code>init</code></td><td><code>top</code>/<code>head</code>/<code>tail</code> là giá trị rác</td><td>Gọi <code>init(&amp;s)</code> ngay sau khai báo</td></tr>
+                <tr><td>Queue vòng: <code>tail++</code> quên <code>% MAX</code></td><td>Ghi ra ngoài mảng khi tail = MAX − 1</td><td><code>tail = (tail + 1) % MAX</code></td></tr>
+                <tr><td>Queue vòng: isEmpty là <code>head &gt; tail</code></td><td>Sai khi queue vắt qua cuối mảng</td><td>Dùng <code>count</code></td></tr>
+                <tr><td>In queue vòng bằng <code>for (i = head; i &lt;= tail; i++)</code></td><td>Không in gì khi tail &lt; head</td><td>Đi <code>count</code> bước, chỉ số <code>(head + k) % MAX</code></td></tr>
+                <tr><td>Lùi chỉ số bằng <code>(tail - 1) % MAX</code></td><td>Ra −1 khi tail = 0</td><td><code>(tail - 1 + MAX) % MAX</code></td></tr>
+                <tr><td>Hậu tố: pop <code>a</code> trước rồi mới pop <code>b</code></td><td><code>5 2 -</code> thành 2 − 5 = −3</td><td>Pop <code>b</code> (toán hạng phải) trước</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 07 Bài tập tại lớp ========== -->
+        <section id="bai-tap-lop">
+          <h2 data-toc="Bài tập tại lớp"><span class="sec">07</span>Bài tập tại lớp</h2>
+          <p>Đề giữ nguyên theo slide (phần PRACTICES). Slide cho sẵn khung chương trình và <code>main</code>; bạn cần viết thân các hàm rồi cho biết kết quả. Lời giải đã biên dịch bằng Visual Studio (MSVC, <code>/W4</code>) và chạy đúng. Định dạng của <code>displayStack</code> / <code>displayQueue</code> slide không quy định, đây là một cách in.</p>
+
+          <!-- Bài 1 -->
+          <div class="exercise" id="bt-lop-1">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 1</span><h3 class="exercise__title" id="bt1" data-toc="Bài 1 · Stack">Cài đặt Stack</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cho một cấu trúc dữ liệu <strong>Stack</strong> gồm một mảng số nguyên <code>a</code> có <code>MAX</code> phần tử và biến số nguyên <code>top</code>. Cài đặt stack với các phép toán:</p>
+              <ul>
+                <li><strong>isEmpty:</strong> kiểm tra stack có đang trống?</li>
+                <li><strong>isFull:</strong> kiểm tra stack có đang đầy?</li>
+                <li><strong>push:</strong> thêm một value vào stack.</li>
+                <li><strong>pop:</strong> lấy ra value từ stack.</li>
+              </ul>
+              <p>Cài đặt chương trình như mẫu bên dưới rồi cho biết kết quả. (<code>MAX = 5</code>, <code>num[6] = {1, -2, 3, -4, 5, -6}</code>; khung của slide có <code>typedef struct Stack_type {...} Stack;</code>, <code>void init(Stack *s) { s-&gt;top = -1; }</code> và các nguyên mẫu <code>int isEmpty(Stack* s); int isFull(Stack* s); void push(Stack* s, int value); int pop(Stack* s); void displayStack(Stack* s);</code>.)</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Mỗi hàm chỉ 1–3 dòng, xem bảng ở mục 02. <code>main</code> của slide đã tự kiểm tra <code>isFull</code> trước khi push và <code>isEmpty</code> trước khi pop, nên <code>push</code>/<code>pop</code> không cần kiểm tra lại. Dự đoán trước: phần tử thứ 6 (−6) sẽ không vào được; pop ra theo thứ tự <code>5, -4, 3, -2, 1</code>.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sq_bai1_stack.c</span></div>
+<pre data-lang="c" data-src="sq_bai1_stack.c"></pre></div>
+                <div class="output">MAX = 5
+
+PUSH
+push 1:
+Stack: 1  &lt;- top = 0
+
+push -2:
+Stack: 1 -2  &lt;- top = 1
+
+  … (push 3, -4 tương tự)
+
+push 5:
+Stack: 1 -2 3 -4 5  &lt;- top = 4
+
+push -6:
+Stack is full.
+
+POP
+pop 0: 5
+Stack: 1 -2 3 -4  &lt;- top = 3
+
+pop 1: -4
+Stack: 1 -2 3  &lt;- top = 2
+
+  … (pop 2: 3, pop 3: -2)
+
+pop 4: 1
+Stack: (rong)</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 1</p>
+            <details><summary>Slide viết <code>void main()</code> — có cần đổi không?</summary><div class="ans"><p>Nên đổi thành <code>int main()</code> và <code>return 0;</code>. <code>void main</code> không đúng chuẩn C; Visual Studio vẫn chấp nhận nhưng gcc sẽ cảnh báo. Lời giải đã đổi, phần còn lại của <code>main</code> giữ nguyên.</p></div></details>
+            <details><summary>Vì sao <code>printf("pop %d: %d\n", i, pop(&amp;s))</code> lại an toàn? Thứ tự đánh giá đối số không xác định mà?</summary><div class="ans"><p>Đúng là C không quy định thứ tự đánh giá đối số. Ở đây an toàn vì <code>i</code> và <code>pop(&amp;s)</code> không ảnh hưởng nhau (<code>pop</code> không sửa <code>i</code>). Nếu viết <code>printf("%d %d", pop(&amp;s), pop(&amp;s))</code> thì không biết số nào in trước — tránh viết như vậy.</p></div></details>
+            <details><summary>Dòng "push -6:" in ra nhưng −6 không vào stack — có phải lỗi?</summary><div class="ans"><p>Không. <code>main</code> in "push −6:" trước rồi mới kiểm tra <code>isFull</code>. Stack đã có 5 = MAX phần tử nên in "Stack is full." — đây chính là điều bài muốn bạn quan sát.</p></div></details>
+            <details><summary>Lỗi <code>'Stack': redefinition</code> khi biên dịch?</summary><div class="ans"><p>Thường do vừa có <code>typedef struct Stack_type {...} Stack;</code> vừa khai báo thêm <code>struct Stack</code> ở chỗ khác, hoặc dán khung hai lần. Mỗi file chỉ định nghĩa kiểu <code>Stack</code> một lần, phía trên các hàm.</p></div></details>
+          </div>
+
+          <!-- Bài 2 -->
+          <div class="exercise" id="bt-lop-2">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 2</span><h3 class="exercise__title" id="bt2" data-toc="Bài 2 · Queue">Cài đặt Queue</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cho một cấu trúc dữ liệu <strong>Queue</strong> gồm một mảng số nguyên <code>a</code> có <code>MAX</code> phần tử và hai biến số nguyên <code>head</code> và <code>tail</code>. Cài đặt queue với các phép toán:</p>
+              <ul>
+                <li><strong>isEmpty:</strong> kiểm tra queue có đang trống?</li>
+                <li><strong>isFull:</strong> kiểm tra queue có đang đầy?</li>
+                <li><strong>put:</strong> thêm một value vào queue.</li>
+                <li><strong>get:</strong> lấy ra value từ queue.</li>
+              </ul>
+              <p>Cài đặt chương trình như mẫu rồi cho biết kết quả. (<code>MAX = 5</code>, <code>init</code>: <code>head = 0, tail = -1</code>; <code>main</code> put lần lượt <code>1, -2, 3, -4, 5, -6</code> rồi get cho đến khi rỗng.)</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p><code>isEmpty</code>: <code>head &gt; tail</code>. <code>isFull</code>: <code>tail == MAX - 1</code>. Khác bài 1 ở <strong>thứ tự lấy ra</strong>: queue trả về <code>1, -2, 3, -4, 5</code> — đúng thứ tự đưa vào.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sq_bai2_queue.c</span></div>
+<pre data-lang="c" data-src="sq_bai2_queue.c"></pre></div>
+                <div class="output">MAX = 5
+
+PUT
+put 1:
+Queue: 1  head = 0, tail = 0
+
+  … (put -2, 3, -4)
+
+put 5:
+Queue: 1 -2 3 -4 5  head = 0, tail = 4
+
+put -6:
+Queue is full.
+
+GET
+get 0: 1
+Queue: -2 3 -4 5  head = 1, tail = 4
+
+  … (get 1: -2, get 2: 3, get 3: -4)
+
+get 4: 5
+Queue: (rong)  head = 5, tail = 4</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 2</p>
+            <details><summary>Cuối chương trình head = 5, tail = 4 — queue rỗng mà sao head lớn hơn MAX − 1?</summary><div class="ans"><p>Vì <code>head &gt; tail</code> chính là điều kiện rỗng. <code>head = 5</code> không được dùng để đọc <code>a[5]</code> (vòng <code>while (!isEmpty)</code> đã dừng), nên không tràn mảng. Nhưng giờ <code>isFull</code> vẫn đúng (<code>tail = 4</code>): queue <strong>vừa rỗng vừa "đầy"</strong> — không put thêm được nữa. Bài 3 sửa chuyện này.</p></div></details>
+            <details><summary>Slide ghi chú <code>// push</code> trong <code>main</code> của queue — là push hay put?</summary><div class="ans"><p>Là put; chú thích được chép từ bài 1. Code thật gọi <code>put(&amp;q, num[i])</code>.</p></div></details>
+            <details><summary>Có nên để <code>put</code> tự kiểm tra <code>isFull</code> không?</summary><div class="ans"><p>Với <code>main</code> của slide thì không cần (đã kiểm tra bên ngoài). Khi tự viết chương trình, nên cho <code>put</code> trả về <code>bool</code>/<code>int</code> báo thành công hay không — an toàn hơn nếu ai đó gọi mà quên kiểm tra.</p></div></details>
+          </div>
+
+          <!-- Bài 3 -->
+          <div class="exercise" id="bt-lop-3">
+            <div class="exercise__head"><span class="exercise__tag">Tại lớp 3</span><h3 class="exercise__title" id="bt3" data-toc="Bài 3 · Circular Queue">Cải tiến thành Circular Queue</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Cải tiến chương trình ở Bài 2, bổ sung điều kiện của <code>head</code> và <code>tail</code> và một số chỉnh sửa để hàng đợi Queue trở thành <strong>hàng đợi vòng Circular Queue</strong> rồi thực hiện bộ lệnh sau:</p>
+              <div class="output">MAX = 7
+Queue is empty at the beginning
+Put(-5) Put(2) Put(4) Put(-3) Put(1) Put(0) Put(9)
+Get Get Get Get Get
+Put(8) Put(4) Put(-3)
+Get Get Get</div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Ba thay đổi: (1) thêm <code>count</code> vào struct, <code>init</code> đặt <code>count = 0</code>; (2) <code>isFull</code>/<code>isEmpty</code> dựa vào <code>count</code>; (3) <code>put</code>/<code>get</code> tăng chỉ số bằng <code>% MAX</code> và cập nhật <code>count</code>. Kết quả phải khớp bảng 14 trạng thái ở mục 04: cuối cùng còn <code>4 -3</code>, head = 1, tail = 2.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sq_bai3_cqueue.c</span></div>
+<pre data-lang="c" data-src="sq_bai3_cqueue.c"></pre></div>
+                <div class="output">MAX = 7
+  Queue: (rong)  | head = 0, tail = -1
+Put(-5)
+  Queue: -5  | head = 0, tail = 0
+  … (Put 2, 4, -3, 1, 0)
+Put(9)
+  Queue: -5 2 4 -3 1 0 9  | head = 0, tail = 6
+Get -> -5
+  Queue: 2 4 -3 1 0 9  | head = 1, tail = 6
+  … (Get -> 2, 4, -3)
+Get -> 1
+  Queue: 0 9  | head = 5, tail = 6
+Put(8)
+  Queue: 0 9 8  | head = 5, tail = 0
+Put(4)
+  Queue: 0 9 8 4  | head = 5, tail = 1
+Put(-3)
+  Queue: 0 9 8 4 -3  | head = 5, tail = 2
+Get -> 0
+  Queue: 9 8 4 -3  | head = 6, tail = 2
+Get -> 9
+  Queue: 8 4 -3  | head = 0, tail = 2
+Get -> 8
+  Queue: 4 -3  | head = 1, tail = 2</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Bài 3</p>
+            <details><summary>Không thêm <code>count</code> có làm được không?</summary><div class="ans"><p>Được, theo cách "chừa một ô": cho <code>tail</code> trỏ vào ô <em>sau</em> phần tử cuối, rỗng khi <code>head == tail</code>, đầy khi <code>(tail + 1) % MAX == head</code>. Nhưng khi đó MAX = 7 chỉ chứa được 6 phần tử, lệnh <code>Put(9)</code> của bộ lệnh sẽ báo đầy — kết quả lệch với slide. Vì vậy lời giải dùng <code>count</code>.</p></div></details>
+            <details><summary>Kết quả của mình khác ở dòng Put(8): tail = 7 rồi chương trình crash?</summary><div class="ans"><p>Bạn quên <code>% MAX</code> trong <code>put</code>. <code>tail</code> phải đi từ 6 về <strong>0</strong>, không phải 7 (mảng chỉ có ô 0–6).</p></div></details>
+            <details><summary>Sao "head = 6, tail = 2" lại hợp lệ khi head lớn hơn tail?</summary><div class="ans"><p>Trong queue vòng, <code>head &gt; tail</code> nghĩa là queue đang vắt qua cuối mảng: các phần tử ở ô 6, rồi 0, 1, 2. Số phần tử là <code>count = 4</code>, không tính bằng <code>tail − head + 1</code> được nữa.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 08 Bài tập về nhà ========== -->
+        <section id="bai-tap-ve-nha">
+          <h2 data-toc="Bài tập về nhà"><span class="sec">08</span>Bài tập về nhà</h2>
+          <p>Đề giữ nguyên theo slide (phần HOMEWORKS). Mọi test case của slide đều chạy đúng; test ghi "tự soạn" là do website thêm.</p>
+
+          <!-- HW1 -->
+          <div class="exercise" id="hw1">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 1</span><h3 class="exercise__title" id="hw-1" data-toc="VN 1 · Reverse">Reverse — đảo ngược chuỗi bằng hai cách</h3><span class="exercise__level">Dễ</span></div>
+            <div class="exercise__body">
+              <p>Cài đặt chương trình C cho phép nhập vào một xâu ký tự có độ dài không quá 1000, hãy đảo ngược chuỗi ký tự đó bằng hai cách:</p>
+              <ul>
+                <li><strong>Cách 1:</strong> Dùng kỹ thuật xử lý mảng thông thường.</li>
+                <li><strong>Cách 2:</strong> Dùng cấu trúc dữ liệu Stack.</li>
+              </ul>
+              <p>Hãy đưa ra sự so sánh về hai cách làm trên.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Case</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">abcdef</td><td class="mono">fedcba</td></tr>
+                  <tr><td>2</td><td class="mono">123456</td><td class="mono">654321</td></tr>
+                  <tr><td>3 (thay thế)</td><td class="mono">cautrucdulieu</td><td class="mono">ueiludcurtuac</td></tr>
+                </tbody>
+              </table></div>
+              <p class="small">Test 3 của slide là một chuỗi có chứa tên người nên website thay bằng chuỗi trung tính có cùng tính chất.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Cách 1: hai chỉ số chạy từ hai đầu vào giữa, đổi chỗ <code>str[i]</code> và <code>str[n−1−i]</code>. Cách 2: push từng ký tự vào stack, rồi pop ra ghi đè lại chuỗi — LIFO tự đảo thứ tự. Đọc chuỗi bằng <code>fgets</code> (chuỗi có thể có dấu cách).</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sq_hw1_reverse.c</span></div>
+<pre data-lang="c" data-src="sq_hw1_reverse.c"></pre></div>
+                <div class="output">abcdef
+Cach 1 (mang) : fedcba
+Cach 2 (stack): fedcba</div>
+                <p><strong>So sánh hai cách</strong> (phần đề yêu cầu):</p>
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th></th><th>Cách 1 — mảng</th><th>Cách 2 — stack</th></tr></thead>
+                  <tbody>
+                    <tr><td>Thời gian</td><td>O(n), chỉ n/2 lần đổi chỗ</td><td>O(n), n push + n pop</td></tr>
+                    <tr><td>Bộ nhớ phụ</td><td>O(1) — một biến tạm</td><td>O(n) — cả stack bằng chuỗi</td></tr>
+                    <tr><td>Ưu điểm</td><td>Nhanh, tiết kiệm bộ nhớ</td><td>Ý tưởng tự nhiên, dùng được cả khi dữ liệu đến dần (không biết trước độ dài, không truy cập ngẫu nhiên được)</td></tr>
+                    <tr><td>Nhược điểm</td><td>Cần truy cập được cả hai đầu</td><td>Tốn gấp đôi bộ nhớ, nhiều thao tác hơn</td></tr>
+                  </tbody>
+                </table></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 1</p>
+            <details><summary>Chuỗi đảo xong bị xuống dòng sai chỗ / có ký tự lạ ở đầu?</summary><div class="ans"><p><code>fgets</code> giữ lại ký tự <code>'\n'</code> ở cuối. Không bỏ nó đi thì <code>'\n'</code> bị đảo lên đầu. Dòng <code>str[strcspn(str, "\r\n")] = '\0';</code> cắt bỏ cả <code>\n</code> lẫn <code>\r</code> (file tạo trên Windows).</p></div></details>
+            <details><summary>Khai báo <code>char str[1000]</code> có đủ cho chuỗi 1000 ký tự không?</summary><div class="ans"><p>Không — còn cần 1 ô cho <code>'\0'</code>, và <code>fgets</code> cần thêm chỗ cho <code>'\n'</code>. Lời giải dùng 1001; muốn đọc chắc chắn đủ 1000 ký tự kèm <code>\n</code> thì khai báo 1002.</p></div></details>
+            <details><summary>Vòng đổi chỗ chạy tới <code>n</code> thay vì <code>n / 2</code> thì sao?</summary><div class="ans"><p>Chuỗi bị đảo <strong>hai lần</strong> và trở về y như cũ. Chỉ được đi đến giữa chuỗi.</p></div></details>
+            <details><summary>Visual Studio báo C4996 ở <code>strcpy</code>?</summary><div class="ans"><p>Thêm <code>#define _CRT_SECURE_NO_WARNINGS</code> ở dòng đầu tiên của file, như lời giải.</p></div></details>
+          </div>
+
+          <!-- HW2 -->
+          <div class="exercise" id="hw2">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 2</span><h3 class="exercise__title" id="hw-2" data-toc="VN 2 · Parenthesis">Parenthesis — kiểm tra dấu ngoặc</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Viết chương trình C cho phép học sinh nhập vào một chuỗi lưu trữ dãy các số, phép tính và dấu ngoặc <code>( )</code>, <code>[ ]</code>, <code>{ }</code>, chương trình kiểm tra tính hợp lệ của các dấu ngoặc của dãy phép tính. Nếu dãy phép tính chưa hợp lệ, hãy chỉ ra vị trí lỗi sai và <strong>đề xuất</strong> một phương án phép tính hợp lệ.</p>
+              <p>Biết rằng các dấu ngoặc luôn được nhập vào theo cặp một cách đầy đủ và luôn đứng đúng vị trí.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Case</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">[(2+3)*4}+3</td><td class="mono">Error at 8
+[(2+3)*4]+3</td></tr>
+                  <tr><td>2</td><td class="mono">{-1+2*[3+5*(1-3]:2}-2)</td><td class="mono">Error at 15, 18, 21
+{-1+2*[3+5*(1-3):2]-2}</td></tr>
+                  <tr><td>3</td><td class="mono">(1+2)*3+(4*5)</td><td class="mono">No error.</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p>Vị trí lỗi trong test của slide được <strong>đánh số từ 0</strong>: ở case 1, dấu <code>}</code> là ký tự thứ 9 nhưng ở chỉ số 8.</p>
+                <p>"Đúng vị trí, đủ cặp" nghĩa là chỉ có thể sai <strong>loại</strong> ngoặc. Duyệt chuỗi: gặp ngoặc mở thì push <em>vị trí</em> của nó; gặp ngoặc đóng thì pop ra ngoặc mở tương ứng — nếu loại không khớp thì ghi lỗi tại vị trí ngoặc đóng và sửa nó thành loại đúng.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sq_hw2_paren.c</span></div>
+<pre data-lang="c" data-src="sq_hw2_paren.c"></pre></div>
+                <div class="output">{-1+2*[3+5*(1-3]:2}-2)
+Error at 15, 18, 21
+{-1+2*[3+5*(1-3):2]-2}</div>
+                <p>Chạy tay case 2: stack vị trí sau khi đọc <code>{</code>(0), <code>[</code>(6), <code>(</code>(11) là <code>0 6 11</code>. Gặp <code>]</code> ở 15: pop 11 là <code>(</code> → cần <code>)</code> → lỗi 15. Gặp <code>}</code> ở 18: pop 6 là <code>[</code> → cần <code>]</code> → lỗi 18. Gặp <code>)</code> ở 21: pop 0 là <code>{</code> → cần <code>}</code> → lỗi 21.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 2</p>
+            <details><summary>Vì sao push <em>vị trí</em> chứ không push ký tự ngoặc?</summary><div class="ans"><p>Push vị trí thì vẫn biết được ký tự (<code>expr[pos]</code>), lại có thêm thông tin vị trí — hữu ích nếu muốn báo lỗi ở ngoặc mở hoặc sửa ngoặc mở. Push ký tự cũng làm được bài này vì ta chỉ báo lỗi ở ngoặc đóng.</p></div></details>
+            <details><summary>Sửa ngoặc mở thay vì ngoặc đóng có được không?</summary><div class="ans"><p>Được — đề chỉ yêu cầu "đề xuất <strong>một</strong> phương án hợp lệ". Nhưng output mẫu của slide sửa <strong>ngoặc đóng</strong> và báo vị trí ngoặc đóng, nên làm giống vậy để khớp test.</p></div></details>
+            <details><summary>Nếu chuỗi có ngoặc thiếu cặp, ví dụ <code>(1+2</code>?</summary><div class="ans"><p>Đề loại trừ trường hợp này. Để chương trình chắc chắn hơn: hết chuỗi mà stack chưa rỗng → báo lỗi ở các ngoặc mở còn lại; gặp ngoặc đóng khi stack rỗng → báo lỗi ở ngoặc đóng đó (lời giải đã xử lý trường hợp này).</p></div></details>
+            <details><summary>Dấu <code>:</code> trong case 2 là gì?</summary><div class="ans"><p>Phép chia, theo cách viết ở trường phổ thông. Chương trình chỉ quan tâm dấu ngoặc nên mọi ký tự khác đều bỏ qua.</p></div></details>
+          </div>
+
+          <!-- HW3 -->
+          <div class="exercise" id="hw3">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 3</span><h3 class="exercise__title" id="hw-3" data-toc="VN 3 · Postfix">Reverse Polish Notation — biểu thức hậu tố</h3><span class="exercise__level">Khó</span></div>
+            <div class="exercise__body">
+              <p>Viết chương trình C cho phép người dùng nhập vào một chuỗi ký tự là một dãy phép tính chỉ bao gồm các số có 1 chữ số và phép toán <code>+, -, *, /</code> (không bao gồm dấu ngoặc). Hãy lưu trữ biểu thức đó dưới dạng <strong>hậu tố</strong> rồi tính kết quả của biểu thức.</p>
+              <p><strong>Gợi ý của slide:</strong> Sử dụng stack để lưu trữ số và phép tính theo thứ tự ưu tiên của phép tính.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Case</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="mono">2+3*4-5</td><td class="mono">234*+5-
+Result = 9</td></tr>
+                  <tr><td>2</td><td class="mono">9+8-7*6/2</td><td class="mono">98+76*2/-
+Result = -4</td></tr>
+                  <tr><td>3</td><td class="mono">1*2+3*4-5*6/5*3/9+6/3*5</td><td class="mono">12*34*+56*5/3*9/-63/5*+
+Result = 22</td></tr>
+                </tbody>
+              </table></div>
+              <p><strong>Hậu tố là gì?</strong> Cách viết thông thường <code>2 + 3</code> là <em>trung tố</em> (phép toán ở giữa). <em>Hậu tố</em> đặt phép toán <strong>sau</strong> hai toán hạng: <code>2 3 +</code>. Ưu điểm: không cần ngoặc, không cần nhớ ưu tiên — máy chỉ việc đọc từ trái sang và dùng một stack. Máy tính bỏ túi HP, máy ảo Java (JVM) và nhiều trình biên dịch dùng đúng ý tưởng này.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box">
+                <p><strong>Bước 1 — trung tố → hậu tố</strong> (stack phép toán): gặp số → ghi ngay ra kết quả. Gặp phép toán <code>op</code> → pop ra kết quả mọi phép toán trên đỉnh có ưu tiên <strong>≥</strong> <code>op</code>, rồi push <code>op</code>. Hết chuỗi → pop hết.</p>
+                <p><strong>Bước 2 — tính hậu tố</strong> (stack số): gặp số → push. Gặp phép toán → pop <code>b</code>, pop <code>a</code>, push <code>a op b</code>. Cuối cùng đỉnh stack là kết quả.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sq_hw3_postfix.c</span></div>
+<pre data-lang="c" data-src="sq_hw3_postfix.c"></pre></div>
+                <div class="output">2+3*4-5
+234*+5-
+Result = 9</div>
+                <p>Chạy tay case 1, bước 1:</p>
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th>Đọc</th><th>Stack phép toán</th><th>Hậu tố</th><th>Lý do</th></tr></thead>
+                  <tbody>
+                    <tr><td>2</td><td class="mono"></td><td class="mono">2</td><td>Số → ghi ra</td></tr>
+                    <tr><td>+</td><td class="mono">+</td><td class="mono">2</td><td>Stack rỗng → push</td></tr>
+                    <tr><td>3</td><td class="mono">+</td><td class="mono">23</td><td></td></tr>
+                    <tr><td>*</td><td class="mono">+ *</td><td class="mono">23</td><td><code>+</code> ưu tiên thấp hơn <code>*</code> → giữ lại, push</td></tr>
+                    <tr><td>4</td><td class="mono">+ *</td><td class="mono">234</td><td></td></tr>
+                    <tr><td>-</td><td class="mono">-</td><td class="mono">234*+</td><td>Pop <code>*</code> (2 ≥ 1) rồi <code>+</code> (1 ≥ 1), push <code>-</code></td></tr>
+                    <tr><td>5</td><td class="mono">-</td><td class="mono">234*+5</td><td></td></tr>
+                    <tr><td>(hết)</td><td class="mono"></td><td class="mono">234*+5-</td><td>Pop hết</td></tr>
+                  </tbody>
+                </table></div>
+                <p>Bước 2 trên <code>234*+5-</code>: push 2, 3, 4 → gặp <code>*</code>: 3·4 = 12 → stack <code>2 12</code> → <code>+</code>: 14 → push 5 → <code>-</code>: 14 − 5 = <strong>9</strong>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 3</p>
+            <details><summary>Vì sao điều kiện pop là ưu tiên <strong>≥</strong>, không phải &gt;?</summary><div class="ans"><p>Để các phép cùng mức được tính <strong>từ trái sang phải</strong>. Với <code>9-7-1</code>: dùng ≥ cho <code>97-1-</code> = 1 (đúng). Dùng &gt; cho <code>971--</code> = 9 − (7 − 1) = 3 (sai). Case 2 của slide (<code>9+8-7*6/2</code>) cũng chỉ ra đúng nhờ ≥.</p></div></details>
+            <details><summary>Case 2: <code>7*6/2</code> ra 21 — chia nguyên có làm sai kết quả không?</summary><div class="ans"><p>Tính từ trái sang: (7·6)/2 = 42/2 = 21, chia hết. Case 3 cũng vậy: 5·6/5·3/9 = 30/5 = 6, ·3 = 18, /9 = 2. Test của slide đều chia hết; với dữ liệu khác, <code>/</code> của C sẽ bỏ phần thập phân (7/2 = 3).</p></div></details>
+            <details><summary>Pop <code>a</code> trước hay <code>b</code> trước?</summary><div class="ans"><p>Phần tử trên đỉnh là toán hạng <strong>phải</strong> (được push sau). Pop <code>b</code> trước, rồi <code>a</code>, tính <code>a op b</code>. Đảo lại thì phép <code>-</code> và <code>/</code> sai dấu/sai giá trị.</p></div></details>
+            <details><summary>Nếu đề có dấu ngoặc thì sửa thế nào?</summary><div class="ans"><p>Thêm hai luật: gặp <code>(</code> → push; gặp <code>)</code> → pop ra kết quả cho tới khi gặp <code>(</code> (bỏ cặp ngoặc). Và không bao giờ pop <code>(</code> trong vòng so sánh ưu tiên. Đây là thuật toán Shunting-yard của Dijkstra.</p></div></details>
+          </div>
+
+          <!-- HW4 -->
+          <div class="exercise" id="hw4">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 4</span><h3 class="exercise__title" id="hw-4" data-toc="VN 4 · Registration Queue">Registration Queue — hàng đợi đăng ký sự kiện</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Bạn được giao nhiệm vụ viết chương trình quản lý hàng đợi đăng ký sự kiện cho một tổ chức. Tổ chức này tổ chức nhiều sự kiện trong năm và người dùng có thể đăng ký tham gia sự kiện qua hệ thống.</p>
+              <p><strong>Yêu cầu:</strong></p>
+              <ul>
+                <li>Hệ thống phải hỗ trợ việc đăng ký và hủy đăng ký tham gia sự kiện cho người dùng. Mỗi người dùng được đại diện bởi một số nguyên duy nhất.</li>
+                <li>Hệ thống phải duy trì một hàng đợi chứa danh sách các người dùng đã đăng ký tham gia sự kiện theo thứ tự đăng ký.</li>
+                <li>Người dùng có thể đăng ký và hủy đăng ký tham gia sự kiện bất kỳ lúc nào.</li>
+                <li>Hệ thống phải cung cấp các chức năng: đăng ký người dùng mới vào hàng đợi; hủy đăng ký của một người dùng khỏi hàng đợi; lấy thông tin người dùng đầu hàng đợi (người đăng ký sớm nhất); hiển thị danh sách toàn bộ người dùng đã đăng ký tham gia sự kiện.</li>
+              </ul>
+              <p><strong>Yêu cầu thực hiện:</strong> viết bằng C, dùng cấu trúc dữ liệu Queue để lưu hàng đợi người dùng, triển khai các hàm <code>put()</code>, <code>get()</code>, <code>cancelRegistration()</code>, <code>displayQueue()</code>.</p>
+              <p class="small">Slide không có test case; kịch bản trong <code>main</code> của lời giải là <strong>tự soạn</strong>.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Dùng queue vòng (bài 3) chứa mã người dùng. <code>put</code> từ chối mã đã có (mỗi người là duy nhất). <code>cancelRegistration</code> là thao tác <em>không chuẩn</em> của queue — người hủy có thể đứng giữa hàng: tìm vị trí <code>k</code>, dời những người phía sau lên một chỗ (giống xóa phần tử trong mảng ở chương 01), rồi lùi <code>tail</code>.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sq_hw4_registration.c</span></div>
+<pre data-lang="c" data-src="sq_hw4_registration.c"></pre></div>
+                <div class="output">Dang ky 101: ok
+Dang ky 102: ok
+Dang ky 103: ok
+Dang ky 104: ok
+Dang ky 102: bi tu choi (da dang ky)
+Hang doi (4 nguoi): 101 102 103 104
+Huy 102: ok
+Huy 999: khong tim thay
+Hang doi (3 nguoi): 101 103 104
+Moi vao su kien: 101
+Dang ky 105: ok
+Hang doi (3 nguoi): 103 104 105
+Moi vao su kien: 103
+Moi vao su kien: 104
+Moi vao su kien: 105
+Hang doi (0 nguoi):</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 4</p>
+            <details><summary>Hủy người đứng giữa hàng có "phá luật" FIFO không?</summary><div class="ans"><p>Có, một chút — queue thuần chỉ lấy ở đầu. Nhưng thứ tự những người <strong>còn lại</strong> vẫn giữ nguyên, nên tính công bằng "đến trước phục vụ trước" không bị ảnh hưởng. Đổi lại, hủy tốn O(n) thay vì O(1).</p></div></details>
+            <details><summary>Muốn hủy O(1) thì làm sao?</summary><div class="ans"><p>Đánh dấu "đã hủy" thay vì xóa thật (mảng <code>cancelled[id] = true</code>), và khi <code>get</code> thì bỏ qua người đã hủy. Gọi là <em>xóa lười</em> (lazy deletion). Hoặc dùng danh sách liên kết đôi (chương 09).</p></div></details>
+            <details><summary>Vì sao khi dời phải dùng <code>at(q, j)</code> thay vì <code>j</code>?</summary><div class="ans"><p>Vì đây là queue vòng: người thứ <code>j</code> trong hàng nằm ở ô <code>(head + j) % MAX</code> chứ không phải ô <code>j</code>. Dùng chỉ số logic rồi đổi sang chỉ số thật giúp code dời đúng cả khi hàng vắt qua cuối mảng.</p></div></details>
+          </div>
+
+          <!-- HW5 -->
+          <div class="exercise" id="hw5">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 5</span><h3 class="exercise__title" id="hw-5" data-toc="VN 5 · Cross the bridge">Cross the bridge — qua cầu</h3><span class="exercise__level">Khó</span></div>
+            <div class="exercise__body">
+              <p>Một cầu chỉ chịu được tải trọng tối đa là <code>K</code> (số người). Một nhóm <code>N</code> người cần đi qua cầu trong thời gian tối thiểu. Mỗi người trong nhóm có thời gian đi qua cầu khác nhau được cung cấp trong một mảng số nguyên có độ dài là <code>N</code>. Viết chương trình C lên kế hoạch cho <code>N</code> người qua cầu theo thứ tự sao cho tổng thời gian qua cầu là <strong>nhỏ nhất</strong>.</p>
+              <p><strong>INPUT:</strong> Hàng thứ nhất là trọng tải cầu <code>K</code>, hàng thứ hai là số người <code>N</code>, hàng thứ ba là mảng số nguyên lưu trữ thời gian mỗi người qua cầu tương ứng.</p>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Case</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td>1 (slide)</td><td class="mono">2
+4
+1 2 5 4</td><td class="mono">6
+5-&gt;4-&gt;2-&gt;1
+Tổng: 6</td></tr>
+                  <tr><td>2 (tự soạn)</td><td class="mono">1
+3
+3 1 2</td><td class="mono">6
+3-&gt;2-&gt;1
+Tong: 6</td></tr>
+                  <tr><td>3 (tự soạn)</td><td class="mono">3
+5
+7 2 5 3 4</td><td class="mono">7
+7-&gt;5-&gt;4-&gt;3-&gt;2
+Tong: 7</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý — đọc hiểu đề</summary><div class="box">
+                <p>Đề không nói rõ luật qua cầu. Cách hiểu khớp với output của slide: trên cầu có tối đa <code>K</code> người <strong>cùng lúc</strong>, mỗi người tự đi với tốc độ của mình; ai xuống cầu thì người <strong>đầu hàng</strong> lên thế chỗ. "Tổng thời gian" là lúc người cuối cùng sang tới bờ.</p>
+                <p>Kiểm tra với slide: K = 2, thứ tự 5→4→2→1. t = 0: người 5 và 4 lên. t = 4: người 4 xuống, người 2 lên (xuống lúc 6). t = 5: người 5 xuống, người 1 lên (xuống lúc 6). Hết lúc <strong>6</strong>. ✓</p>
+                <p>Chiến lược: cho người <strong>chậm nhất đi trước</strong> (sắp xếp giảm dần), xếp tất cả vào một queue, rồi mô phỏng.</p>
+              </div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sq_hw5_bridge.c</span></div>
+<pre data-lang="c" data-src="sq_hw5_bridge.c"></pre></div>
+                <div class="output">2
+4
+1 2 5 4
+6
+5-&gt;4-&gt;2-&gt;1
+Tong: 6</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 5</p>
+            <details><summary>Cách "chậm nhất đi trước" có luôn cho thời gian nhỏ nhất không?</summary><div class="ans"><p><strong>Không phải lúc nào cũng vậy.</strong> Đây là cách tham lam (thuật toán LPT), luôn cho kết quả tốt nhưng có thể chưa tối ưu. Ví dụ K = 2, thời gian <code>3 3 2 2 2</code>: LPT cho 7, còn chia nhóm {3, 3} và {2, 2, 2} chỉ mất 6. Bài toán tối ưu tuyệt đối thuộc loại rất khó (phải thử nhiều cách chia). Với N nhỏ có thể vét cạn mọi cách phân người vào K "làn". Đề nằm trong phần Queue nên lời giải ở đây dùng queue + tham lam, và khớp test của slide.</p></div></details>
+            <details><summary>Output của slide in "Tổng" có dấu, sao lời giải in "Tong"?</summary><div class="ans"><p>Cửa sổ console của Windows mặc định không hiển thị đúng chữ tiếng Việt in bằng <code>printf</code> (ra ký tự lạ). Các lời giải trên website in không dấu để chạy giống nhau trên mọi máy. Muốn in có dấu trên Windows: lưu file UTF-8, biên dịch với <code>/utf-8</code> và gọi <code>SetConsoleOutputCP(65001)</code> trong <code>&lt;windows.h&gt;</code>.</p></div></details>
+            <details><summary>Dòng đầu "6" và dòng "Tổng: 6" khác nhau gì?</summary><div class="ans"><p>Slide không giải thích; cả hai đều là thời gian hoàn thành. Lời giải in giống hệt định dạng của slide để khớp test.</p></div></details>
+            <details><summary>Queue nằm ở đâu trong lời giải?</summary><div class="ans"><p>Queue <code>wait</code> là hàng người đứng chờ ở đầu cầu theo thứ tự đã sắp xếp; mỗi khi có chỗ trống, <code>get</code> người đầu hàng. Đó cũng là thứ tự in ra (5→4→2→1).</p></div></details>
+          </div>
+
+          <!-- HW6 -->
+          <div class="exercise" id="hw6">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Về nhà 6</span><h3 class="exercise__title" id="hw-6" data-toc="VN 6 · WIFI">WIFI — thiết kế cấu trúc quản lý truy cập</h3><span class="exercise__level">Mở</span></div>
+            <div class="exercise__body">
+              <p>Hãy đề nghị một cấu trúc dữ liệu để quản lý truy cập internet của một tòa nhà có <code>N</code> tầng, có <code>M</code> điểm truy cập WIFI, mỗi tầng có <code>m_i</code> điểm truy cập (<code>M = m_1 + m_2 + … + m_N</code>). Hãy đề xuất kiểm soát truy cập internet của các thiết bị di động khi di chuyển trong tòa nhà và chặn các truy cập không đúng chức năng.</p>
+              <p class="small">Đây là bài thiết kế mở, slide không có đáp án hay test case. Dưới đây là <strong>một</strong> phương án tự soạn.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Tự hỏi: (1) Mỗi tầng cần lưu gì? → danh sách điểm truy cập, mỗi điểm chứa được một số thiết bị. (2) Khi tầng hết chỗ, thiết bị mới đến xử lý thế nào cho công bằng? → <strong>hàng đợi</strong> FIFO. (3) "Truy cập không đúng chức năng" kiểm tra thế nào? → danh sách thiết bị được phép (whitelist). (4) Thiết bị đổi tầng thì sao? → gỡ khỏi tầng cũ (nhường chỗ cho người đang chờ), gắn vào tầng mới.</p></div></details>
+              <details class="reveal-box"><summary>Một phương án + code minh họa</summary><div class="box">
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th>Thành phần</th><th>Cấu trúc</th><th>Lý do</th></tr></thead>
+                  <tbody>
+                    <tr><td>Tòa nhà</td><td>Mảng <code>N</code> tầng</td><td>Truy cập tầng i trong O(1)</td></tr>
+                    <tr><td>Tầng i</td><td>Mảng <code>m_i</code> điểm truy cập + <strong>queue vòng</strong> chờ kết nối</td><td>Hết chỗ thì xếp hàng, ai đến trước được vào trước</td></tr>
+                    <tr><td>Điểm truy cập</td><td>Mảng thiết bị đang kết nối (giới hạn sức chứa)</td><td>Cân bằng tải: chọn điểm ít thiết bị nhất</td></tr>
+                    <tr><td>Kiểm soát</td><td>Mảng <code>allowed[]</code> (whitelist) và <code>floorOf[]</code></td><td>Chặn thiết bị lạ; biết thiết bị đang ở tầng nào khi nó di chuyển</td></tr>
+                  </tbody>
+                </table></div>
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">sq_hw6_wifi.c</span></div>
+<pre data-lang="c" data-src="sq_hw6_wifi.c"></pre></div>
+                <div class="output">Thiet bi 1: ket noi AP 0 tang 0
+Thiet bi 2: ket noi AP 0 tang 0
+Thiet bi 3: tang 0 day, xep hang cho
+Thiet bi 9: CHAN (khong co trong danh sach cho phep)
+  -&gt; thiet bi 3 (dang cho) duoc ket noi AP 0 tang 0
+Thiet bi 1: ket noi AP 0 tang 1
+Thiet bi 4: ket noi AP 1 tang 1
+Thiet bi 2 roi toa nha</div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Về nhà 6</p>
+            <details><summary>Bài mở thì chấm thế nào?</summary><div class="ans"><p>Thường chấm theo lập luận: chọn cấu trúc nào, <strong>vì sao</strong> (thao tác nào cần nhanh), xử lý các tình huống (hết chỗ, đổi tầng, thiết bị lạ) ra sao. Một bảng như trên kèm vài dòng giải thích là đủ ý; code minh họa là điểm cộng.</p></div></details>
+            <details><summary>"Truy cập không đúng chức năng" có thể hiểu khác không?</summary><div class="ans"><p>Có. Ví dụ: thiết bị của khách chỉ được vào mạng khách; camera chỉ được nói chuyện với máy chủ lưu video; chặn trang web theo giờ. Khi đó thay whitelist bằng bảng quyền theo <em>nhóm</em> thiết bị. Ý chính vẫn là: kiểm tra quyền <strong>trước</strong> khi cấp kết nối.</p></div></details>
+            <details><summary>Vì sao dùng queue cho hàng chờ mà không dùng stack?</summary><div class="ans"><p>Stack sẽ cho thiết bị <em>đến sau cùng</em> vào trước — người chờ lâu nhất lại phải chờ tiếp. Hàng chờ cần công bằng theo thứ tự đến nên là FIFO.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 09 Trắc nghiệm ========== -->
+        <section id="trac-nghiem">
+          <h2 data-toc="Trắc nghiệm"><span class="sec">09</span>Trắc nghiệm tự kiểm tra</h2>
+          <p>Tám câu, mỗi câu có giải thích ngay sau khi chọn.</p>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">01</span>Stack rỗng. Thực hiện <code>push 1, push 2, push 3, pop, push 4, pop, pop</code>. Lần pop cuối trả về?</p>
+            <div class="cq__opts"><button class="opt">A. 1</button><button class="opt">B. 2</button><button class="opt">C. 3</button><button class="opt">D. 4</button></div>
+            <p class="cq__ex">pop lần lượt trả về 3, 4, 2. Stack còn lại [1].</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">02</span>Queue rỗng. Thực hiện <code>put 1, put 2, put 3, get, put 4, get</code>. Lần get thứ hai trả về?</p>
+            <div class="cq__opts"><button class="opt">A. 1</button><button class="opt">B. 4</button><button class="opt">C. 2</button><button class="opt">D. 3</button></div>
+            <p class="cq__ex">FIFO: get lần lượt trả về 1 rồi 2. Queue còn 3 4.</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">03</span>Stack cài bằng mảng <code>a[MAX]</code>, khởi tạo <code>top = −1</code>. Điều kiện đầy là?</p>
+            <div class="cq__opts"><button class="opt">A. top == MAX − 1</button><button class="opt">B. top == MAX</button><button class="opt">C. top &gt; MAX</button><button class="opt">D. top == 0</button></div>
+            <p class="cq__ex">top là chỉ số phần tử đỉnh; ô cuối của mảng có chỉ số MAX − 1.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">04</span>Queue vòng MAX = 5 đang có head = 3, count = 4. Lệnh put tiếp theo ghi vào ô nào?</p>
+            <div class="cq__opts"><button class="opt">A. 3</button><button class="opt">B. 0</button><button class="opt">C. 4</button><button class="opt">D. 2</button></div>
+            <p class="cq__ex">Các phần tử ở ô 3, 4, 0, 1 → tail = 1. Put: tail = (1 + 1) % 5 = 2.</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">05</span>Biểu thức hậu tố của <code>3+4*2</code> là?</p>
+            <div class="cq__opts"><button class="opt">A. 34+2*</button><button class="opt">B. 342*+</button><button class="opt">C. +3*42</button><button class="opt">D. 34*2+</button></div>
+            <p class="cq__ex">* ưu tiên hơn + nên 4*2 tính trước: 3 (4 2 *) + → 342*+. A là hậu tố của (3+4)*2.</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">06</span>Giá trị của biểu thức hậu tố <code>52-3*</code>?</p>
+            <div class="cq__opts"><button class="opt">A. −9</button><button class="opt">B. 1</button><button class="opt">C. 9</button><button class="opt">D. 11</button></div>
+            <p class="cq__ex">5 2 − → 3 (pop b = 2, pop a = 5, a − b). Rồi 3 3 * → 9.</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">07</span>Chức năng nào cài tự nhiên nhất bằng <strong>stack</strong>?</p>
+            <div class="cq__opts"><button class="opt">A. Hoàn tác (Ctrl + Z)</button><button class="opt">B. Hàng đợi máy in</button><button class="opt">C. Duyệt BFS</button><button class="opt">D. Bộ đệm bàn phím</button></div>
+            <p class="cq__ex">Undo cần lấy thao tác gần nhất trước (LIFO). Ba lựa chọn còn lại cần FIFO.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">08</span>Vì sao queue vòng cần thêm biến <code>count</code> (hoặc chừa một ô trống)?</p>
+            <div class="cq__opts"><button class="opt">A. Để put/get chạy O(1)</button><button class="opt">B. Để in queue theo thứ tự</button><button class="opt">C. Vì phép % chậm</button><button class="opt">D. Vì chỉ dựa vào head và tail thì trạng thái rỗng và đầy trông giống nhau</button></div>
+            <p class="cq__ex">Khi rỗng và khi đầy đều có (tail + 1) % MAX == head. count (hoặc ô trống) giúp phân biệt.</p></div>
+
+          <p class="cq-score"><span aria-live="polite">Chưa trả lời câu nào</span></p>
+
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Trắc nghiệm</p>
+            <details><summary>Câu 4: làm sao tìm tail nhanh khi biết head và count?</summary><div class="ans"><p><code>tail = (head + count − 1) % MAX</code>. Ở câu 4: (3 + 4 − 1) % 5 = 1. Ô put tiếp theo là <code>(head + count) % MAX</code> = 2.</p></div></details>
+            <details><summary>Câu 5: có mẹo chuyển trung tố sang hậu tố bằng tay không?</summary><div class="ans"><p>Đặt ngoặc đầy đủ theo ưu tiên: <code>(3 + (4 * 2))</code>. Rồi chuyển mỗi phép toán ra <strong>sau</strong> dấu ngoặc đóng của nó và bỏ ngoặc: <code>3 4 2 * +</code>. Nhanh và ít sai khi làm trên giấy.</p></div></details>
+            <details><summary>Đề hỏi "stack overflow" là gì?</summary><div class="ans"><p>Là push vào stack đã đầy. Với call stack của chương trình, đó là khi gọi hàm (thường là đệ quy) quá sâu — chương trình bị dừng. Chương 07 sẽ gặp lại chuyện này.</p></div></details>
+          </div>
+        </section>

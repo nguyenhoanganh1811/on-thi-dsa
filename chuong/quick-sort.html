@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<!-- File được sinh bởi tools/make-chapter.py từ content/quick-sort.html — sửa nội dung ở content/, rồi chạy lại script. -->
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chương 08 · Quick sort — DSA Ôn thi</title>
+  <meta name="description" content="Quick sort và hàm phân hoạch Partition theo slide DSA08: 5 bước partition với left / right / pivot, quick sort đệ quy, chạy tay từng bước, độ phức tạp O(n log n) và O(n²), so sánh số bước với bubble / selection / insertion sort, bài thực hành, bài về nhà và giải đáp thắc mắc.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Ôn thi">
+  <meta property="og:title" content="Chương 08 · Quick sort — DSA Ôn thi">
+  <meta property="og:description" content="Quick sort và hàm phân hoạch Partition theo slide DSA08: 5 bước partition với left / right / pivot, quick sort đệ quy, chạy tay từng bước, độ phức tạp O(n log n) và O(n²), so sánh số bước với bubble / selection / insertion sort, bài thực hành, bài về nhà và giải đáp thắc mắc.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='9' r='3.5'/%3E%3Ccircle cx='9' cy='22' r='3.5'/%3E%3Ccircle cx='23' cy='22' r='3.5'/%3E%3C/g%3E%3Cpath d='M16 9 9 22M16 9l7 13' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/chapter.css">
+</head>
+<body class="">
+  <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html" aria-label="DSA Ôn thi — trang chủ">
+        <svg class="brand__mark" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M13 6.5 6.5 19M13 6.5 19.5 19" stroke="#fff" stroke-width="1.6" fill="none"/>
+          <circle cx="13" cy="6.5" r="3.6" fill="#fff"/><circle cx="6.5" cy="19" r="3.6" fill="#fff"/><circle cx="19.5" cy="19" r="3.6" fill="#fff"/>
+        </svg>
+        <span><span class="brand__name">DSA Ôn thi</span><span class="brand__sub">Cuối kì · 2026</span></span>
+      </a>
+      <div class="site-header__actions">
+        <a class="btn btn--primary" href="#bai-tap-lop">Làm bài tập</a>
+        <button class="icon-btn" id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Mở menu"><span class="menu-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Danh mục và tìm kiếm">
+    <label class="sr-only" for="menu-search">Tìm chương</label>
+    <input class="menu__search" id="menu-search" type="search" placeholder="Tìm chương, thuật toán… (Ctrl K)" autocomplete="off">
+    <p class="menu__label">Các chương</p>
+    <ul class="menu__list">
+      <li data-keywords="array read search insert delete doc chen xoa"><a href="mang.html"><span class="num">01</span>Mảng</a></li>
+      <li data-keywords="binary search ordered array mang co thu tu linear"><a href="tim-kiem-nhi-phan.html"><span class="num">02</span>Tìm kiếm nhị phân</a></li>
+      <li data-keywords="big o do phuc tap complexity dem buoc"><a href="big-o.html"><span class="num">03</span>Big O</a></li>
+      <li data-keywords="bubble sort noi bot sap xep"><a href="bubble-sort.html"><span class="num">04</span>Bubble sort</a></li>
+      <li data-keywords="selection insertion sort sap xep chon chen"><a href="sap-xep.html"><span class="num">05</span>Thuật toán sắp xếp</a></li>
+      <li data-keywords="stack queue ngan xep hang doi lifo fifo push pop"><a href="stack-queue.html"><span class="num">06</span>Stack &amp; Queue</a></li>
+      <li data-keywords="recursion de quy base case call stack"><a href="de-quy.html"><span class="num">07</span>Đệ quy</a></li>
+      <li data-keywords="quick sort partition pivot phan hoach"><a href="quick-sort.html"><span class="num">08</span>Quick sort</a></li>
+      <li data-keywords="linked list node con tro danh sach lien ket"><a href="danh-sach-lien-ket.html"><span class="num">09</span>Danh sách liên kết</a></li>
+      <li data-keywords="binary tree bst cay nhi phan inorder preorder postorder"><a href="cay-nhi-phan.html"><span class="num">10</span>Cây nhị phân</a></li>
+      <li data-keywords="de thi thu exam bam gio"><a href="../de-thi-thu.html"><span class="num">✎</span>Đề thi thử</a></li>
+      <li data-keywords="cheatsheet tom tat in"><a href="../cheatsheet.html"><span class="num">≡</span>Cheatsheet</a></li>
+    </ul>
+    <p class="menu__empty">Không tìm thấy chương phù hợp.</p>
+    <p class="menu__label">Trong chương này</p>
+    <ul class="menu__list">
+      <li><a href="#partition"><span class="num">→</span>Partition — phân hoạch</a></li>
+      <li><a href="#bai-tap-lop"><span class="num">→</span>Bài tập tại lớp</a></li>
+      <li><a href="#bai-tap-ve-nha"><span class="num">→</span>Bài tập về nhà</a></li>
+      <li><a href="#trac-nghiem"><span class="num">→</span>Trắc nghiệm</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero ch-hero" aria-labelledby="ch-title">
+      <canvas class="hero__canvas hero__canvas--back" aria-hidden="true"></canvas>
+      <canvas class="hero__canvas hero__canvas--front" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <ol class="crumbs" aria-label="Đường dẫn">
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li><a href="../index.html#chuong">Các chương</a></li>
+          <li aria-current="page">Chương 08</li>
+        </ol>
+        <h1 class="ch-title" id="ch-title">Quick <em>sort</em></h1>
+        <div class="ch-meta">
+          <span>Chương 08 · Tuần 09</span>
+          <span>Đọc khoảng 45 phút</span>
+          <span>2 bài thực hành · 2 bài về nhà</span>
+          <span>Code C đã chạy đúng test case</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="lesson" id="noi-dung">
+      <nav class="lesson__nav" aria-label="Các chương">
+        <div class="sticky">
+          <p class="side-label">Các chương</p>
+          <ol>
+            <li><a href="mang.html" data-slug="mang"><span class="num" data-num="01">01</span>Mảng</a></li>
+            <li><a href="tim-kiem-nhi-phan.html" data-slug="tim-kiem-nhi-phan"><span class="num" data-num="02">02</span>Tìm kiếm nhị phân</a></li>
+            <li><a href="big-o.html" data-slug="big-o"><span class="num" data-num="03">03</span>Big O</a></li>
+            <li><a href="bubble-sort.html" data-slug="bubble-sort"><span class="num" data-num="04">04</span>Bubble sort</a></li>
+            <li><a href="sap-xep.html" data-slug="sap-xep"><span class="num" data-num="05">05</span>Thuật toán sắp xếp</a></li>
+            <li><a href="stack-queue.html" data-slug="stack-queue"><span class="num" data-num="06">06</span>Stack &amp; Queue</a></li>
+            <li><a href="de-quy.html" data-slug="de-quy"><span class="num" data-num="07">07</span>Đệ quy</a></li>
+            <li><a href="quick-sort.html" data-slug="quick-sort" aria-current="page"><span class="num" data-num="08">08</span>Quick sort</a></li>
+            <li><a href="danh-sach-lien-ket.html" data-slug="danh-sach-lien-ket"><span class="num" data-num="09">09</span>Danh sách liên kết</a></li>
+            <li><a href="cay-nhi-phan.html" data-slug="cay-nhi-phan"><span class="num" data-num="10">10</span>Cây nhị phân</a></li>
+          </ol>
+        </div>
+      </nav>
+
+      <article class="article">
+        <details class="toc-mobile"><summary>Mục lục trang</summary><ol></ol></details>
+
+        <!-- ========== 01 Tóm tắt ========== -->
+        <section id="tom-tat">
+          <h2 data-toc="Tóm tắt 30 giây"><span class="sec">01</span>Tóm tắt 30 giây</h2>
+          <div class="tldr">
+            <ol>
+              <li><span><strong>Partition</strong> chọn <strong>pivot = phần tử cuối</strong> đoạn, rồi sắp lại để bên trái pivot toàn số <strong>≤ pivot</strong>, bên phải toàn số <strong>≥ pivot</strong>. Pivot nằm đúng vị trí cuối cùng của nó.</span></li>
+              <li><span>5 bước: <code>left</code> đi sang phải tới số ≥ pivot; <code>right</code> đi sang trái tới số ≤ pivot; nếu <code>left &lt; right</code> thì đổi chỗ, lặp lại; khi <code>left ≥ right</code> thì đổi <code>a[left]</code> với pivot.</span></li>
+              <li><span><strong>Quick sort</strong> = partition + gọi <strong>đệ quy</strong> cho mảng con bên trái và bên phải pivot. Base case: mảng con còn <strong>0 hoặc 1</strong> phần tử.</span></li>
+              <li><span>Trung bình và tốt nhất <strong>O(n log n)</strong>; xấu nhất <strong>O(n²)</strong> khi pivot luôn là số nhỏ nhất/lớn nhất — ví dụ mảng <strong>đã sắp xếp</strong> với pivot là phần tử cuối.</span></li>
+              <li><span>Sắp xếp tại chỗ, không ổn định (not stable), bộ nhớ phụ là call stack: O(log n) trung bình, O(n) xấu nhất.</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== 02 Partition ========== -->
+        <section id="partition">
+          <h2 data-toc="Partition — phân hoạch"><span class="sec">02</span>Partition — phân hoạch</h2>
+          <p class="lead">Theo slide: <strong>Partition</strong> là hàm chính yếu của thuật toán Quick Sort với chức năng phân hoạch một mảng đang xét thành hai mảng con sao cho mảng con bên trái gồm những phần tử <strong>bé hơn bằng</strong> phần tử <strong>pivot</strong> và mảng con bên phải gồm những phần tử <strong>lớn hơn bằng</strong> phần tử pivot.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Chỉ số</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+              <tbody>
+                <tr><td>Giá trị</td><td class="mono">0</td><td class="mono">1</td><td class="mono">2</td><td class="mono"><span class="hit">3</span></td><td class="mono">6</td><td class="mono">5</td></tr>
+                <tr><td></td><td colspan="3">← LEFT SUB-ARRAY (≤ 3)</td><td><strong>PIVOT</strong></td><td colspan="2">RIGHT SUB-ARRAY (≥ 3) →</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Hình của slide: sau phân hoạch, pivot 3 đứng giữa. Hai mảng con <strong>chưa cần sắp xếp</strong> (bên phải là <code>6 5</code>, chưa tăng dần) — chỉ cần đúng "phe". Nhưng pivot đã nằm <strong>đúng vị trí cuối cùng</strong>: dù sau đó sắp xếp hai bên thế nào, số 3 vẫn ở ô 3.</p>
+
+          <h4>Phân hoạch ngoài đời</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">📏</span><h4>Chia hàng theo một bạn mốc</h4><p>Thầy chọn một bạn làm mốc: ai thấp hơn đứng bên trái, ai cao hơn đứng bên phải. Chưa ai đứng đúng thứ tự, nhưng bạn mốc thì đã đứng đúng chỗ.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">📚</span><h4>Thủ thư chia sách</h4><p>Lấy một cuốn có mã "M" làm mốc: sách A–L sang kệ trái, N–Z sang kệ phải. Mỗi kệ lại chia tiếp theo một mốc mới — đó là quick sort.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🏅</span><h4>Lọc điểm chuẩn</h4><p>Điểm chuẩn là pivot: hồ sơ đậu một bên, trượt một bên, chỉ cần quét danh sách một lần — không cần xếp hạng toàn bộ.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗂️</span><h4>Tìm trung vị, top-k</h4><p>Muốn biết điểm trung vị hay 10 người cao điểm nhất mà không sắp xếp cả mảng? Thuật toán <em>quickselect</em> chỉ phân hoạch rồi đi tiếp <strong>một</strong> phía — trung bình O(n).</p></div>
+          </div>
+
+          <h3 id="partition-buoc">Các bước (theo slide)</h3>
+          <p>Khung hàm của slide: <code>int partition(int a[], int left, int right)</code>, bên trong <code>int pivot = right; right -= 1;</code> — pivot là <strong>chỉ số</strong> phần tử cuối, <code>right</code> lùi một ô để bắt đầu từ ngay trước pivot.</p>
+          <ol>
+            <li><strong>Bước 1:</strong> Cho biến chỉ số <code>left</code> di chuyển lần lượt từng ô về phía phải cho tới khi gặp giá trị <strong>lớn hơn hoặc bằng pivot</strong> và dừng lại.</li>
+            <li><strong>Bước 2:</strong> Cho biến chỉ số <code>right</code> di chuyển lần lượt từng ô về phía trái cho tới khi gặp giá trị <strong>nhỏ hơn hoặc bằng pivot</strong> và dừng lại.</li>
+            <li><strong>Bước 3:</strong> Nếu <code>left &lt; right</code> thì đổi chỗ hai giá trị mà <code>left</code> và <code>right</code> đang trỏ tới.</li>
+            <li><strong>Bước 4:</strong> Tiếp tục quay về Bước 1 cho tới khi <code>left</code> trùng với <code>right</code> hoặc <code>left</code> nằm bên phải <code>right</code>.</li>
+            <li><strong>Bước 5:</strong> Đổi chỗ giá trị hiện tại <code>left</code> đang trỏ tới và giá trị <strong>pivot</strong> đang trỏ. Trả về <code>left</code> — vị trí mới của pivot.</li>
+          </ol>
+
+          <h3 id="partition-chay-tay">Chạy tay: phân hoạch mảng của Practice 2</h3>
+          <p><code>3 1 2 -4 5 10 6 -4 11 9 -2</code>, pivot = <code>a[10] = -2</code>, bắt đầu <code>left = 0</code>, <code>right = 9</code>.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Vòng</th><th>Bước 1: left dừng</th><th>Bước 2: right dừng</th><th>Bước 3 / 4</th><th>Mảng</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>0 (3 ≥ −2)</td><td>7 (−4 ≤ −2), đã bỏ qua 9, 11</td><td>0 &lt; 7 → đổi, left = 1</td><td class="mono"><span class="hit">-4</span> 1 2 -4 5 10 6 <span class="hit">3</span> 11 9 -2</td></tr>
+                <tr><td>2</td><td>1 (1 ≥ −2)</td><td>3 (−4), đã bỏ qua 3, 6, 10, 5</td><td>1 &lt; 3 → đổi, left = 2</td><td class="mono">-4 <span class="hit">-4</span> 2 <span class="hit">1</span> 5 10 6 3 11 9 -2</td></tr>
+                <tr><td>3</td><td>2 (2 ≥ −2)</td><td>gặp left ở 2</td><td>left ≥ right → thoát</td><td class="mono">-4 -4 2 1 5 10 6 3 11 9 -2</td></tr>
+                <tr><td>Bước 5</td><td colspan="3">Đổi <code>a[2]</code> với pivot <code>a[10]</code>, trả về 2</td><td class="mono">-4 -4 <span class="hit">-2</span> 1 5 10 6 3 11 9 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Kiểm tra: bên trái ô 2 là <code>-4 -4</code> (≤ −2), bên phải là <code>1 5 10 6 3 11 9 2</code> (≥ −2). ✓ Nhập mảng của bạn vào ô dưới để chạy tay từng bước (vàng = pivot, tím = right đang dừng, hồng = vừa đổi chỗ).</p>
+          <div class="stepper" data-stepper="partition" data-params="" data-array="3,1,2,-4,5,10,6,-4,11,9,-2" data-editable="1" data-title="Chạy tay: một lần partition (pivot = phần tử cuối)"></div>
+
+          <h3 id="partition-pseudo">Pseudocode</h3>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">pseudocode</span></div>
+<pre data-lang="pseudo"><code>partition(a, left, right)
+  pivot = right                       // chỉ số phần tử cuối
+  right = right - 1
+  loop
+    while a[left] &lt; a[pivot]           // Bước 1
+      left = left + 1
+    while right &gt; left and a[right] &gt; a[pivot]   // Bước 2
+      right = right - 1
+    if left &gt;= right then break       // Bước 4
+    swap(a[left], a[right])           // Bước 3
+    left = left + 1
+  swap(a[left], a[pivot])             // Bước 5
+  return left</code></pre>
+          </div>
+          <div class="callout callout--warn"><span class="callout__label">Bẫy hay gặp</span><p>Bước 2 viết <code>while (a[right] &gt; a[pivot]) right--;</code> mà không có <code>right &gt; left</code>: nếu pivot là số <strong>nhỏ nhất</strong> đoạn, <code>right</code> chạy qua chỉ số 0 xuống −1 và đọc <code>a[-1]</code>. Bước 1 thì không cần chặn, vì <code>left</code> chắc chắn dừng ở pivot (<code>a[pivot] &lt; a[pivot]</code> sai).</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Phân hoạch 4 7 1 9 3</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Chạy tay partition trên <code>4 7 1 9 3</code> (pivot là 3). Mảng sau khi phân hoạch là gì? Hàm trả về bao nhiêu?</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>Vòng 1: left dừng ở 0 (4 ≥ 3); right từ 3: 9 &gt; 3 bỏ qua, dừng ở 2 (1 ≤ 3). Đổi → <code>1 7 4 9 3</code>, left = 1.</p>
+                <p>Vòng 2: left dừng ở 1 (7 ≥ 3); right từ 2: 4 &gt; 3, lùi về 1 = left → thoát.</p>
+                <p>Bước 5: đổi <code>a[1]</code> với pivot → <strong><code>1 3 4 9 7</code></strong>, trả về <strong>1</strong>.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Partition</p>
+            <details><summary>Vì sao Bước 1 dừng ở giá trị "lớn hơn <strong>hoặc bằng</strong>" pivot, không phải "lớn hơn"?</summary><div class="ans"><p>Nếu chỉ dừng ở số <em>lớn hơn</em>, <code>left</code> sẽ chạy qua cả pivot (vì pivot bằng chính nó) và ra ngoài đoạn. Dừng ở "≥" bảo đảm <code>left</code> luôn dừng muộn nhất tại pivot. Ngoài ra, với mảng nhiều số trùng, các số bằng pivot được chia đều hai bên — quick sort không bị chậm.</p></div></details>
+            <details><summary>Sau khi đổi chỗ ở Bước 3 có cần <code>left++</code> không? Slide không ghi.</summary><div class="ans"><p>Nên có. Nếu không tăng, khi mảng có số <strong>bằng</strong> pivot (ví dụ <code>5 5 5</code>), sau khi đổi, <code>a[left]</code> vẫn bằng pivot nên Bước 1 không di chuyển, <code>a[right]</code> cũng bằng pivot nên Bước 2 không di chuyển → đổi qua đổi lại mãi, vòng lặp vô hạn. Với mảng không trùng thì có hay không đều ra cùng kết quả.</p></div></details>
+            <details><summary><code>pivot</code> là chỉ số hay giá trị?</summary><div class="ans"><p>Trong khung của slide, <code>int pivot = right;</code> là <strong>chỉ số</strong>; giá trị pivot là <code>a[pivot]</code>. Vì pivot nằm cuối đoạn và không bị đổi chỗ cho tới Bước 5, <code>a[pivot]</code> không thay đổi trong suốt vòng lặp.</p></div></details>
+            <details><summary>Chọn pivot khác (phần tử đầu, giữa, ngẫu nhiên) được không?</summary><div class="ans"><p>Được — chỉ cần đổi phần tử đó về cuối đoạn trước, rồi chạy partition y như cũ. Chọn phần tử giữa hoặc ngẫu nhiên giúp tránh trường hợp xấu O(n²) với mảng đã sắp xếp. Bài tập của lớp dùng pivot là phần tử cuối.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 03 Quick sort ========== -->
+        <section id="quick-sort">
+          <h2 data-toc="Thuật toán Quick Sort"><span class="sec">03</span>Thuật toán Quick Sort</h2>
+          <p class="lead">Theo slide: thuật toán <strong>Quick Sort</strong> sắp xếp một mảng theo thứ tự tăng dần dựa trên việc sử dụng hàm phân hoạch Partition để chia mảng thành hai mảng con có tính chất như trên. Sau đó, dùng <strong>kỹ thuật đệ quy</strong> để tiếp tục phân hoạch các mảng con cho tới khi chúng chỉ còn đúng <strong>1 hoặc 0 phần tử</strong>.</p>
+          <p>Đọc theo 4 bước của chương 07: <strong>base case</strong> là mảng con có 0 hoặc 1 phần tử (<code>right − left &lt;= 0</code>) — đã tự sắp xếp. Mỗi lời gọi khác: partition (đặt pivot đúng chỗ), rồi sắp xếp hai bên bằng chính quick sort.</p>
+
+          <h4>Quick sort trong phần mềm thật</h4>
+          <div class="reals">
+            <div class="real"><span class="real__icon" aria-hidden="true">☕</span><h4>Java <code>Arrays.sort</code></h4><p>Với mảng số nguyên/số thực, Java dùng <em>Dual-Pivot Quicksort</em> — quick sort với hai pivot cùng lúc.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">⚙️</span><h4>C++ <code>std::sort</code></h4><p>Dùng <em>introsort</em>: chạy quick sort, nếu đệ quy quá sâu (dấu hiệu sắp rơi vào O(n²)) thì chuyển sang heap sort; đoạn nhỏ thì dùng insertion sort (chương 05).</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🧮</span><h4>Hàm <code>qsort</code> của C</h4><p><code>&lt;stdlib.h&gt;</code> có sẵn <code>qsort</code>, tên lấy từ quick sort. Chuẩn C không bắt buộc thuật toán bên trong — mỗi thư viện cài một kiểu.</p></div>
+            <div class="real"><span class="real__icon" aria-hidden="true">🗄️</span><h4>Cơ sở dữ liệu, bảng tính</h4><p>Lệnh <code>ORDER BY</code>, nút "Sort A→Z" trong Excel/Google Sheets: dữ liệu nằm gọn trong RAM thường được sắp bằng các biến thể của quick sort vì nhanh và không cần mảng phụ.</p></div>
+          </div>
+
+          <h3 id="qs-chay-tay">Chạy tay: Practice 2</h3>
+          <p>Mỗi dòng là một lần gọi partition trên một mảng con có ít nhất 2 phần tử.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lần</th><th>Mảng con [chỉ số]</th><th>Pivot</th><th>Sau partition</th><th>Gọi đệ quy tiếp</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>[0..10]</td><td>−2</td><td class="mono">-4 -4 <span class="hit">-2</span> 1 5 10 6 3 11 9 2</td><td>[0..1] và [3..10]</td></tr>
+                <tr><td>2</td><td>[0..1] <code>-4 -4</code></td><td>−4</td><td class="mono">-4 <span class="hit">-4</span></td><td>[0..0], [2..1] — base case</td></tr>
+                <tr><td>3</td><td>[3..10] <code>1 5 10 6 3 11 9 2</code></td><td>2</td><td class="mono">1 <span class="hit">2</span> 10 6 3 11 9 5</td><td>[3..3] base, [5..10]</td></tr>
+                <tr><td>4</td><td>[5..10] <code>10 6 3 11 9 5</code></td><td>5</td><td class="mono">3 <span class="hit">5</span> 10 11 9 6</td><td>[5..5] base, [7..10]</td></tr>
+                <tr><td>5</td><td>[7..10] <code>10 11 9 6</code></td><td>6</td><td class="mono"><span class="hit">6</span> 11 9 10</td><td>[7..6] base, [8..10]</td></tr>
+                <tr><td>6</td><td>[8..10] <code>11 9 10</code></td><td>10</td><td class="mono">9 <span class="hit">10</span> 11</td><td>[8..8], [10..10] base</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Kết quả: <code>-4 -4 -2 1 2 3 5 6 9 10 11</code> sau <strong>6 lần partition</strong>. Bấm "Tự chạy" ở ô dưới để xem cả quá trình (xanh = đã đúng chỗ, mờ = ngoài mảng con đang xét).</p>
+          <div class="stepper" data-stepper="quick" data-params="" data-array="3,1,2,-4,5,10,6,-4,11,9,-2" data-editable="1" data-title="Chạy tay: quick sort đệ quy (vàng = pivot)"></div>
+
+          <h3 id="qs-pseudo">Pseudocode</h3>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">pseudocode</span></div>
+<pre data-lang="pseudo"><code>quickSort(a, left, right)
+  if right - left &lt;= 0 then return    // BASE CASE: 0 hoặc 1 phần tử
+  p = partition(a, left, right)       // pivot về đúng chỗ p
+  quickSort(a, left, p - 1)           // mảng con bên trái
+  quickSort(a, p + 1, right)          // mảng con bên phải</code></pre>
+          </div>
+
+          <h3 id="qs-code">Code C</h3>
+          <p>Đây cũng là lời giải Practice 2 câu 1: in mảng con sau mỗi lần partition, cuối cùng in mảng đã sắp xếp.</p>
+          <div class="codeblock">
+            <div class="codeblock__bar"><span class="codeblock__name">qs_lop2_quicksort.c</span></div>
+<pre data-lang="c" data-check="qs_lop2_quicksort.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+
+#define SIZE 100
+
+/* Đổi chỗ hai số nguyên */
+void swap(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
+/* In đoạn a[from..to] trên một dòng */
+void printRange(int a[], int from, int to) {
+    for (int i = from; i &lt;= to; i++) printf(i &gt; from ? " %d" : "%d", a[i]);
+    printf("\n");
+}
+
+/* Hàm partition của Practice 1 (pivot = phần tử cuối đoạn) */
+int partition(int a[], int left, int right) {
+    int pivot = right;
+    right -= 1;
+    while (1) {
+        while (a[left] &lt; a[pivot]) left++;
+        while (right &gt; left &amp;&amp; a[right] &gt; a[pivot]) right--;
+        if (left &gt;= right) break;
+        swap(&amp;a[left], &amp;a[right]);
+        left++;
+    }
+    swap(&amp;a[left], &amp;a[pivot]);
+    return left;
+}
+
+/* Practice 2: quick sort đệ quy.
+   BASE CASE: đoạn có 0 hoặc 1 phần tử (right - left &lt;= 0) -&gt; không làm gì.
+   Còn lại: phân hoạch, in mảng con vừa phân hoạch, rồi sắp xếp hai mảng con hai bên pivot. */
+void quickSort(int a[], int left, int right) {
+    if (right - left &lt;= 0)
+        return;
+    int pivotIndex = partition(a, left, right);
+    printRange(a, left, right);                // mảng con quickSort đang thao tác
+    quickSort(a, left, pivotIndex - 1);        // mảng con bên trái pivot
+    quickSort(a, pivotIndex + 1, right);       // mảng con bên phải pivot
+}
+
+int main() {
+    int a[SIZE], n;
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) scanf("%d", &amp;a[i]);
+    quickSort(a, 0, n - 1);
+    printf("\nMang sau khi sap xep:\n");
+    printRange(a, 0, n - 1);
+    return 0;
+}</code></pre>
+          </div>
+          <p class="small">Input: <code>11</code> rồi <code>3 1 2 -4 5 10 6 -4 11 9 -2</code>. Output:</p>
+          <div class="output">-4 -4 -2 1 5 10 6 3 11 9 2
+-4 -4
+1 2 10 6 3 11 9 5
+3 5 10 11 9 6
+6 11 9 10
+9 10 11
+
+Mang sau khi sap xep:
+-4 -4 -2 1 2 3 5 6 9 10 11</div>
+          <div class="callout callout--info"><span class="callout__label">Đối chiếu với output của slide</span><p>Output mẫu của slide giống hệt từ dòng 2 trở đi, chỉ khác <strong>dòng đầu</strong>: slide in <code>-4 -4 -2 <strong>3</strong> 5 10 6 <strong>1</strong> 11 9 2</code>, còn code theo 5 bước ở trên in <code>-4 -4 -2 <strong>1</strong> 5 10 6 <strong>3</strong> 11 9 2</code>. Cả hai đều là phân hoạch hợp lệ (bên trái ≤ −2, bên phải ≥ −2). Dòng của slide là kết quả của một cách phân hoạch khác — <strong>Lomuto</strong>, chỉ dùng một biến quét — xem <a href="#bt2">Practice 2</a>, phần giải đáp thắc mắc. Đi thi, làm theo đúng 5 bước của slide và trình bày rõ từng bước là an toàn nhất.</p></div>
+
+          <div class="exercise">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--quick">Thử nhanh</span><h4 class="exercise__title">Quick sort trên mảng đã sắp xếp</h4><span class="exercise__level">5 phút</span></div>
+            <div class="exercise__body">
+              <p>Chạy quick sort (pivot là phần tử cuối) trên <code>1 2 3 4 5</code>. Gọi partition bao nhiêu lần? Mỗi lần, mảng con bên trái và bên phải có bao nhiêu phần tử? Kiểm tra bằng ô chạy tay ở trên.</p>
+              <details class="reveal-box"><summary>Xem đáp án</summary><div class="box">
+                <p>Pivot luôn là số <strong>lớn nhất</strong> của đoạn nên ở nguyên chỗ: bên trái n − 1 phần tử, bên phải 0 phần tử. Các đoạn: [0..4] → [0..3] → [0..2] → [0..1] → <strong>4 lần partition</strong> (n − 1).</p>
+                <p>Số so sánh: 5 + 4 + 3 + 2 = 14 ≈ n²/2 — đúng trường hợp xấu O(n²). Mảng càng "đẹp" thì quick sort (pivot cuối) càng chậm!</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Quick Sort</p>
+            <details><summary>Vì sao gọi đệ quy với <code>p − 1</code> và <code>p + 1</code>, không phải <code>p</code>?</summary><div class="ans"><p>Pivot ở ô <code>p</code> đã đúng vị trí cuối cùng, không cần xét nữa. Nếu gọi lại với <code>p</code> (ví dụ <code>quickSort(a, left, p)</code>) thì khi pivot là số lớn nhất, đoạn không nhỏ đi → đệ quy vô hạn.</p></div></details>
+            <details><summary>Base case viết <code>if (left &gt;= right) return;</code> có giống không?</summary><div class="ans"><p>Giống: <code>right − left &lt;= 0</code> ⇔ <code>left &gt;= right</code>. Trường hợp <code>left &gt; right</code> (mảng con rỗng) xảy ra khi pivot nằm ở đầu hoặc cuối đoạn, ví dụ <code>quickSort(a, 7, 6)</code> ở lần 5 bảng trên.</p></div></details>
+            <details><summary>Gọi <code>quickSort(a, 0, n)</code> thay vì <code>n − 1</code>?</summary><div class="ans"><p>Sai: <code>right</code> là chỉ số phần tử cuối, nên phải là <code>n − 1</code>. Với <code>n</code>, pivot là <code>a[n]</code> — ô ngoài mảng chứa rác, kết quả sai hoặc crash.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 04 Độ phức tạp ========== -->
+        <section id="do-phuc-tap">
+          <h2 data-toc="Độ phức tạp"><span class="sec">04</span>Độ phức tạp</h2>
+          <p>Slide không có phần Big O cho quick sort; phần này bổ sung bằng cách đếm bước như chương 03.</p>
+          <ul>
+            <li><strong>Một lần partition</strong> trên đoạn k phần tử: <code>left</code> và <code>right</code> cùng đi qua đoạn đúng một lượt → khoảng <strong>k</strong> phép so sánh, tối đa k/2 lần đổi chỗ → O(k).</li>
+            <li><strong>Trường hợp tốt</strong> — pivot rơi gần giữa: mỗi tầng đệ quy chia đôi các đoạn. Có khoảng <strong>log₂ n</strong> tầng, mỗi tầng tổng cộng ~n so sánh → <strong>O(n log n)</strong>. Với n = 1000: ~10 000 bước thay vì ~500 000 của bubble sort.</li>
+            <li><strong>Trường hợp xấu</strong> — pivot luôn là min/max (mảng đã sắp xếp hoặc sắp xếp ngược, pivot cuối): mỗi lần chỉ bớt được 1 phần tử → n + (n−1) + … + 2 ≈ n²/2 → <strong>O(n²)</strong>.</li>
+            <li><strong>Trung bình</strong> (dữ liệu ngẫu nhiên): <strong>O(n log n)</strong>, hằng số nhỏ nên thực tế thường nhanh hơn các thuật toán O(n log n) khác.</li>
+          </ul>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Thuật toán</th><th>Tốt nhất</th><th>Trung bình</th><th>Xấu nhất</th><th>Bộ nhớ phụ</th><th>Ổn định</th></tr></thead>
+              <tbody>
+                <tr><td>Bubble sort (có cờ dừng)</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Có</td></tr>
+                <tr><td>Selection sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Không</td></tr>
+                <tr><td>Insertion sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Có</td></tr>
+                <tr><td><strong>Quick sort</strong> (pivot cuối)</td><td><strong>O(n log n)</strong></td><td><strong>O(n log n)</strong></td><td>O(n²)</td><td>O(log n) – O(n) call stack</td><td>Không</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Số liệu đo thật trong <a href="#hw2">bài về nhà 2</a>: với dữ liệu lộn xộn (bộ c, n = 20) quick sort cần 105 bước, còn bubble sort 278. Nhưng với dữ liệu gần như đã sắp xếp (bộ d), quick sort cần 149 bước trong khi insertion sort chỉ 35.</p>
+          <div class="callout callout--exam"><span class="callout__label">Hay ra thi</span><p>"Khi nào quick sort chậm nhất?" — khi pivot luôn là phần tử nhỏ nhất hoặc lớn nhất của đoạn; với pivot là phần tử cuối, đó là mảng <strong>đã sắp xếp tăng dần</strong> hoặc <strong>giảm dần</strong>. Cách khắc phục: chọn pivot ngẫu nhiên hoặc trung vị của ba phần tử (đầu, giữa, cuối).</p></div>
+        </section>
+
+        <!-- ========== 05 Bẫy ========== -->
+        <section id="bay">
+          <h2 data-toc="Bẫy hay gặp"><span class="sec">05</span>Bẫy hay gặp khi thi</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Lỗi</th><th>Hậu quả</th><th>Cách đúng</th></tr></thead>
+              <tbody>
+                <tr><td>Bước 2 thiếu điều kiện <code>right &gt; left</code></td><td>Đọc <code>a[-1]</code> khi pivot nhỏ nhất</td><td><code>while (right &gt; left &amp;&amp; a[right] &gt; a[pivot])</code></td></tr>
+                <tr><td>Bước 1/2 dùng <code>&lt;=</code> / <code>&gt;=</code></td><td><code>left</code> chạy qua pivot ra ngoài đoạn</td><td>Dùng <code>&lt;</code> và <code>&gt;</code> (dừng ở số bằng pivot)</td></tr>
+                <tr><td>Không <code>left++</code> sau khi đổi chỗ</td><td>Lặp vô hạn khi có số bằng pivot</td><td>Tăng <code>left</code> sau Bước 3</td></tr>
+                <tr><td>Quên Bước 5</td><td>Pivot không về giữa, giá trị trả về sai</td><td><code>swap(&amp;a[left], &amp;a[pivot]); return left;</code></td></tr>
+                <tr><td>Gọi đệ quy <code>quickSort(a, left, p)</code></td><td>Đệ quy vô hạn</td><td><code>p − 1</code> và <code>p + 1</code></td></tr>
+                <tr><td>Gọi ban đầu <code>quickSort(a, 0, n)</code></td><td>Lấy rác <code>a[n]</code> làm pivot</td><td><code>quickSort(a, 0, n − 1)</code></td></tr>
+                <tr><td>Nghĩ quick sort luôn nhanh</td><td>Mảng đã sắp xếp → O(n²), call stack sâu n</td><td>Nhớ trường hợp xấu; đổi cách chọn pivot</td></tr>
+                <tr><td>Đếm <code>counts</code> bằng biến cục bộ trong hàm đệ quy</td><td>Mỗi lời gọi một biến riêng, ra 1</td><td>Truyền con trỏ <code>int *counts</code> hoặc dùng biến toàn cục</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 06 Thực hành ========== -->
+        <section id="bai-tap-lop">
+          <h2 data-toc="Bài thực hành"><span class="sec">06</span>Bài thực hành (Practice)</h2>
+          <p>Đề giữ nguyên theo slide. Lời giải đã biên dịch bằng Visual Studio (MSVC, <code>/W4</code>) và chạy đúng.</p>
+
+          <!-- Practice 1 -->
+          <div class="exercise" id="bt-lop-1">
+            <div class="exercise__head"><span class="exercise__tag">Practice 1</span><h3 class="exercise__title" id="bt1" data-toc="Practice 1 · partition">Hoàn thiện hàm partition</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Cho hàm viết bằng ngôn ngữ C:</p>
+              <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">khung của slide</span></div>
+<pre data-lang="pseudo"><code>int partition(int a[], int left, int right){
+    int pivot = right;
+    right -= 1;
+    ...
+}</code></pre></div>
+              <p>với chức năng phân hoạch mảng <code>a</code> sao cho tất cả phần tử bên trái nhỏ hơn hoặc bằng <code>a[pivot]</code> và tất cả phần tử bên phải lớn hơn hoặc bằng <code>a[pivot]</code> và trả về giá trị <code>left</code> hiện tại.</p>
+              <p><strong>Yêu cầu:</strong></p>
+              <ol>
+                <li>Hoàn thiện hàm <code>partition</code>.</li>
+                <li>Cài đặt chương trình C để thử nghiệm với các mảng số nguyên <code>a</code> sau đây: (a) <code>1 3 7 8 5</code>; (b) <code>0 2 3 9 5 6 8 4</code>; (c) <code>8 7 6 5 4 3 2 1</code>.</li>
+                <li>Với trường hợp 2.c thì ta cần gọi hàm <code>partition</code> thêm bao nhiêu lần thì mảng ở trạng thái tăng dần? Trình bày dưới dạng trạng thái của các mảng sau mỗi lần gọi hàm <code>partition</code>.</li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Câu 1: dịch 5 bước ở mục 02 sang C. Câu 3: sau lần partition đầu, gọi tiếp partition cho các mảng con có ít nhất 2 phần tử theo đúng thứ tự quick sort (trái trước, phải sau), in cả mảng sau mỗi lần.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải đầy đủ</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">qs_lop1_partition.c</span></div>
+<pre data-lang="c" data-check="qs_lop1_partition.c"><code>#include &lt;stdio.h&gt;
+
+#define SIZE 100
+
+/* Đổi chỗ hai số nguyên */
+void swap(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
+/* In đoạn a[from..to] trên một dòng */
+void printRange(int a[], int from, int to) {
+    for (int i = from; i &lt;= to; i++) printf("%d ", a[i]);
+    printf("\n");
+}
+
+/* Practice 1: phân hoạch a[left..right] với pivot là phần tử cuối a[right].
+   Sau khi chạy: mọi phần tử bên trái vị trí trả về &lt;= pivot, bên phải &gt;= pivot. */
+int partition(int a[], int left, int right) {
+    int pivot = right;                         // chỉ số của pivot (khung của slide)
+    right -= 1;
+    while (1) {
+        /* Bước 1: left đi sang phải tới khi gặp giá trị &gt;= pivot */
+        while (a[left] &lt; a[pivot]) left++;
+        /* Bước 2: right đi sang trái tới khi gặp giá trị &lt;= pivot
+           (right &gt; left: không cho right chạy ra ngoài đoạn khi pivot nhỏ nhất) */
+        while (right &gt; left &amp;&amp; a[right] &gt; a[pivot]) right--;
+        /* Bước 4: dừng khi left trùng right hoặc nằm bên phải right */
+        if (left &gt;= right) break;
+        /* Bước 3: left &lt; right -&gt; đổi chỗ hai giá trị, rồi đi tiếp */
+        swap(&amp;a[left], &amp;a[right]);
+        left++;
+    }
+    /* Bước 5: đưa pivot về đúng vị trí left */
+    swap(&amp;a[left], &amp;a[pivot]);
+    return left;
+}
+
+/* Câu 3: quick sort có in trạng thái cả mảng sau MỖI lần gọi partition */
+void quickSortTrace(int a[], int n, int left, int right, int *calls) {
+    if (right - left &lt;= 0) return;             // đoạn 0 hoặc 1 phần tử: đã đúng thứ tự
+    int p = partition(a, left, right);
+    (*calls)++;
+    printf("  Lan %d (doan [%d..%d], pivot = %d): ", *calls, left, right, a[p]);
+    printRange(a, 0, n - 1);
+    quickSortTrace(a, n, left, p - 1, calls);
+    quickSortTrace(a, n, p + 1, right, calls);
+}
+
+int main() {
+    int tests[3][SIZE] = {{1, 3, 7, 8, 5}, {0, 2, 3, 9, 5, 6, 8, 4}, {8, 7, 6, 5, 4, 3, 2, 1}};
+    int sizes[3] = {5, 8, 8};
+    char names[3] = {'a', 'b', 'c'};
+
+    /* Câu 2: thử partition một lần trên từng mảng */
+    for (int t = 0; t &lt; 3; t++) {
+        printf("%c. ", names[t]);
+        printRange(tests[t], 0, sizes[t] - 1);
+        int p = partition(tests[t], 0, sizes[t] - 1);
+        printf("   -&gt; ");
+        printRange(tests[t], 0, sizes[t] - 1);
+        printf("   tra ve left = %d\n", p);
+    }
+
+    /* Câu 3: mảng c sau lần partition đầu, gọi tiếp cho tới khi tăng dần */
+    int c[SIZE] = {8, 7, 6, 5, 4, 3, 2, 1};
+    int calls = 0;
+    printf("Cau 3 - mang c:\n");
+    quickSortTrace(c, 8, 0, 7, &amp;calls);
+    printf("Tong so lan goi partition: %d (them %d lan sau lan dau)\n", calls, calls - 1);
+    return 0;
+}</code></pre></div>
+                <div class="output">a. 1 3 7 8 5
+   -&gt; 1 3 5 8 7
+   tra ve left = 2
+b. 0 2 3 9 5 6 8 4
+   -&gt; 0 2 3 4 5 6 8 9
+   tra ve left = 3
+c. 8 7 6 5 4 3 2 1
+   -&gt; 1 7 6 5 4 3 2 8
+   tra ve left = 0
+Cau 3 - mang c:
+  Lan 1 (doan [0..7], pivot = 1): 1 7 6 5 4 3 2 8
+  Lan 2 (doan [1..7], pivot = 8): 1 7 6 5 4 3 2 8
+  Lan 3 (doan [1..6], pivot = 2): 1 2 6 5 4 3 7 8
+  Lan 4 (doan [2..6], pivot = 7): 1 2 6 5 4 3 7 8
+  Lan 5 (doan [2..5], pivot = 3): 1 2 3 5 4 6 7 8
+  Lan 6 (doan [3..5], pivot = 6): 1 2 3 5 4 6 7 8
+  Lan 7 (doan [3..4], pivot = 4): 1 2 3 4 5 6 7 8
+Tong so lan goi partition: 7 (them 6 lan sau lan dau)</div>
+                <p><strong>Trả lời câu 3:</strong> cần gọi partition <strong>thêm 6 lần</strong> (tổng 7 lần) — các trạng thái như trên. Pivot lần lượt là 1, 8, 2, 7, 3, 6, 4: luôn là số nhỏ nhất hoặc lớn nhất của đoạn, nên mỗi lần chỉ "chốt" được một phần tử — mảng giảm dần là trường hợp xấu của quick sort.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Practice 1</p>
+            <details><summary>Mảng (b) phân hoạch một lần đã tăng dần — có phải hàm sai?</summary><div class="ans"><p>Không, chỉ là trùng hợp: pivot 4 đổi chỗ với 9, và các số còn lại vốn đã đúng thứ tự. Partition chỉ bảo đảm hai "phe", không bảo đảm sắp xếp.</p></div></details>
+            <details><summary>Câu 3 có người trả lời "thêm 7 lần"?</summary><div class="ans"><p>Tùy cách đếm: tổng cộng là 7 lần, trong đó lần đầu là câu 2.c, nên <strong>thêm</strong> 6 lần. Khi trình bày, ghi rõ cả hai con số để tránh hiểu nhầm. Nếu bạn dùng cách phân hoạch khác (ví dụ Lomuto) thì số lần vẫn là 7 với mảng này vì pivot luôn là min/max.</p></div></details>
+            <details><summary>Có cần tách hàm <code>swap</code> không?</summary><div class="ans"><p>Không bắt buộc, nhưng tách ra làm partition ngắn và dễ đọc. Nhớ truyền <strong>địa chỉ</strong>: <code>swap(&amp;a[left], &amp;a[right])</code>.</p></div></details>
+          </div>
+
+          <!-- Practice 2 -->
+          <div class="exercise" id="bt-lop-2">
+            <div class="exercise__head"><span class="exercise__tag">Practice 2</span><h3 class="exercise__title" id="bt2" data-toc="Practice 2 · quickSort">Hàm quickSort đệ quy</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <ol>
+                <li>Viết hàm <code>quickSort(int a[], int left, int right)</code> để sắp xếp một mảng số nguyên <code>a</code> có kích thước <code>n</code> theo thứ tự tăng dần, sử dụng hàm <code>partition</code> ở Bài 1 và dùng kỹ thuật đệ quy. In ra mảng và các mảng con mà hàm quickSort đang thao tác trong quá trình sắp xếp.</li>
+                <li>Phân tích hàm đệ quy <code>quickSort</code> theo quy trình 4 bước.</li>
+              </ol>
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Input</th><th>Output (slide)</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">11
+3 1 2 -4 5 10 6 -4 11 9 -2</td><td class="mono">-4 -4 -2 3 5 10 6 1 11 9 2
+-4 -4
+1 2 10 6 3 11 9 5
+3 5 10 11 9 6
+6 11 9 10
+9 10 11
+
+Mang sau khi sap xep:
+-4 -4 -2 1 2 3 5 6 9 10 11</td></tr>
+                </tbody>
+              </table></div>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Base case: đoạn có 0 hoặc 1 phần tử. Sau mỗi lần partition, in đoạn <code>a[left..right]</code> (chỉ đoạn đang thao tác, không in cả mảng) — so với output mẫu để kiểm tra.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <p><strong>Câu 1:</strong> chính là chương trình <code>qs_lop2_quicksort.c</code> ở <a href="#qs-code">mục 03</a>; output khớp slide từ dòng 2 trở đi (xem hộp "Đối chiếu" ở đó). Bản dưới đây dùng partition kiểu Lomuto, vẫn trong khung của slide, cho output <strong>khớp từng dòng</strong>:</p>
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">qs_lop2_lomuto.c</span></div>
+<pre data-lang="c" data-check="qs_lop2_lomuto.c"><code>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+
+#define SIZE 100
+
+/* Đổi chỗ hai số nguyên */
+void swap(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
+/* In đoạn a[from..to] trên một dòng */
+void printRange(int a[], int from, int to) {
+    for (int i = from; i &lt;= to; i++) printf(i &gt; from ? " %d" : "%d", a[i]);
+    printf("\n");
+}
+
+/* Partition kiểu Lomuto, viết trong đúng khung của slide (pivot = right; right -= 1; trả về left).
+   left là vị trí tiếp theo dành cho phần tử &lt;= pivot; j quét từ trái sang phải một lượt. */
+int partition(int a[], int left, int right) {
+    int pivot = right;
+    right -= 1;
+    for (int j = left; j &lt;= right; j++) {
+        if (a[j] &lt;= a[pivot]) {                // phần tử thuộc mảng con bên trái
+            swap(&amp;a[left], &amp;a[j]);
+            left++;
+        }
+    }
+    swap(&amp;a[left], &amp;a[pivot]);                 // pivot về giữa hai mảng con
+    return left;
+}
+
+/* Practice 2: quick sort đệ quy.
+   BASE CASE: đoạn có 0 hoặc 1 phần tử (right - left &lt;= 0) -&gt; không làm gì.
+   Còn lại: phân hoạch, in mảng con vừa phân hoạch, rồi sắp xếp hai mảng con hai bên pivot. */
+void quickSort(int a[], int left, int right) {
+    if (right - left &lt;= 0)
+        return;
+    int pivotIndex = partition(a, left, right);
+    printRange(a, left, right);                // mảng con quickSort đang thao tác
+    quickSort(a, left, pivotIndex - 1);        // mảng con bên trái pivot
+    quickSort(a, pivotIndex + 1, right);       // mảng con bên phải pivot
+}
+
+int main() {
+    int a[SIZE], n;
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) scanf("%d", &amp;a[i]);
+    quickSort(a, 0, n - 1);
+    printf("\nMang sau khi sap xep:\n");
+    printRange(a, 0, n - 1);
+    return 0;
+}</code></pre></div>
+                <div class="output">-4 -4 -2 3 5 10 6 1 11 9 2
+-4 -4
+1 2 10 6 3 11 9 5
+3 5 10 11 9 6
+6 11 9 10
+9 10 11
+
+Mang sau khi sap xep:
+-4 -4 -2 1 2 3 5 6 9 10 11</div>
+                <p><strong>Câu 2 — phân tích 4 bước:</strong></p>
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th>Bước</th><th>Trả lời</th></tr></thead>
+                  <tbody>
+                    <tr><td>01. Base case</td><td><code>right − left &lt;= 0</code>: mảng con có 0 hoặc 1 phần tử</td></tr>
+                    <tr><td>02. Kết quả</td><td>Không làm gì — mảng con 0/1 phần tử đã tăng dần</td></tr>
+                    <tr><td>03. Trước base case</td><td>Mảng con 2 phần tử, ví dụ <code>-4 -4</code> hay <code>[x, y]</code>: partition đặt pivot đúng chỗ, hai lời gọi đệ quy đều rơi vào base case → 2 phần tử đã tăng dần</td></tr>
+                    <tr><td>04. Trước nữa</td><td>Mảng con 3 phần tử, ví dụ <code>11 9 10</code>: partition → <code>9 10 11</code>, pivot 10 ở giữa; hai bên là mảng con 1 phần tử (base case) → đã tăng dần</td></tr>
+                    <tr><td>→ Kết luận</td><td>Nếu quickSort sắp đúng mọi mảng ngắn hơn k, thì với mảng k phần tử: pivot đúng chỗ, hai bên được sắp đúng → cả mảng tăng dần</td></tr>
+                  </tbody>
+                </table></div>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Practice 2</p>
+            <details><summary>Code của mình in dòng đầu <code>-4 -4 -2 1 5 10 6 3 11 9 2</code>, khác slide — có bị trừ điểm không?</summary><div class="ans"><p>Đó là kết quả <strong>đúng</strong> của 5 bước partition mà slide mô tả (xem bảng chạy tay ở mục 02). Output mẫu của slide được tạo bằng cách phân hoạch Lomuto. Nếu bài được chấm tự động theo từng dòng, dùng bản Lomuto ở trên; nếu chấm theo thuật toán, bản 5 bước là đúng đề. Nên hỏi trợ giảng lớp bạn chấm theo cách nào.</p></div></details>
+            <details><summary>Lomuto khác cách 5 bước thế nào?</summary><div class="ans"><p>Lomuto chỉ có <strong>một</strong> biến <code>j</code> quét từ trái sang; gặp số ≤ pivot thì đổi nó về vị trí <code>left</code> rồi tăng <code>left</code>. Cách 5 bước (Hoare/Wengrow) có hai biến đi từ hai đầu vào giữa. Cả hai đều O(n) mỗi lần, đều đặt pivot đúng chỗ; cách hai con trỏ thường đổi chỗ ít hơn và xử lý số trùng tốt hơn.</p></div></details>
+            <details><summary>Sao không in mảng con 1 phần tử (ví dụ <code>1</code>)?</summary><div class="ans"><p>Vì quickSort chỉ gọi partition (và in) khi đoạn có từ 2 phần tử; đoạn 1 phần tử rơi vào base case và <code>return</code> ngay. Output của slide cũng không có dòng 1 phần tử.</p></div></details>
+            <details><summary>In mảng con bằng <code>printf("%d ", ...)</code> bị thừa dấu cách cuối dòng?</summary><div class="ans"><p>Phần lớn trình chấm bỏ qua khoảng trắng cuối dòng. Lời giải in số đầu không có dấu cách phía trước, các số sau có (<code>i &gt; from ? " %d" : "%d"</code>) để output sạch tuyệt đối.</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 07 Bài tập về nhà ========== -->
+        <section id="bai-tap-ve-nha">
+          <h2 data-toc="Bài tập về nhà"><span class="sec">07</span>Bài tập về nhà</h2>
+          <p>Đề giữ nguyên theo slide. Slide không có output mẫu cho phần này; quy ước đếm bước ghi rõ trong lời giải.</p>
+
+          <!-- HW1 -->
+          <div class="exercise" id="hw1">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 1</span><h3 class="exercise__title" id="hw-1" data-toc="HW 1 · Đếm partition">Đếm số lần gọi partition</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p><strong>1.1</strong> Dựa vào hàm <code>partition()</code> và <code>quickSort()</code> ở Practice 1 và Practice 2, đếm số lần gọi hàm partition (<strong>counts</strong>) của thuật toán <code>quickSort()</code>.</p>
+              <p><strong>1.2</strong> Lập <strong>bảng tần số</strong> và <strong>tính số trung bình</strong> của counts khi thực hiện thí nghiệm với k lần (k = 10, 100, 1000, 10000) sinh mảng số nguyên ngẫu nhiên kích thước n = 10.</p>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Thêm tham số <code>int *counts</code> cho partition và quickSort, tăng <code>(*counts)++</code> ở đầu partition. Bảng tần số: mảng <code>freq[c]</code> đếm số lần thí nghiệm có counts = c (giống bảng tần số swaps ở chương 05). Với n = 10, counts chỉ có thể từ 4 đến 9 — tự nghĩ vì sao trước khi chạy.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">qs_hw1_counts.c</span></div>
+<pre data-lang="c" data-check="qs_hw1_counts.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+#define SIZE 100
+#define N 10                                   // kích thước mảng ngẫu nhiên của đề
+#define MAXCOUNT 20                            // counts luôn &lt; n nên mảng tần số 20 ô là đủ
+
+/* Đổi chỗ hai số nguyên */
+void swap(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
+/* Sinh n số nguyên ngẫu nhiên trong đoạn [min, max] */
+void initializeArray(int a[], int n, int min, int max) {
+    for (int i = 0; i &lt; n; i++) a[i] = min + rand() % (max - min + 1);
+}
+
+/* Partition của Practice 1, có thêm biến đếm số lần được gọi */
+int partition(int a[], int left, int right, int *counts) {
+    (*counts)++;
+    int pivot = right;
+    right -= 1;
+    while (1) {
+        while (a[left] &lt; a[pivot]) left++;
+        while (right &gt; left &amp;&amp; a[right] &gt; a[pivot]) right--;
+        if (left &gt;= right) break;
+        swap(&amp;a[left], &amp;a[right]);
+        left++;
+    }
+    swap(&amp;a[left], &amp;a[pivot]);
+    return left;
+}
+
+/* Quick sort của Practice 2 (không in), truyền counts xuống partition */
+void quickSort(int a[], int left, int right, int *counts) {
+    if (right - left &lt;= 0) return;
+    int p = partition(a, left, right, counts);
+    quickSort(a, left, p - 1, counts);
+    quickSort(a, p + 1, right, counts);
+}
+
+/* 1.2: chạy k lần với mảng ngẫu nhiên n = 10, lập bảng tần số và tính trung bình counts */
+void experiment(int k) {
+    int freq[MAXCOUNT] = {0};
+    long long total = 0;
+    int a[SIZE];
+    for (int t = 0; t &lt; k; t++) {
+        initializeArray(a, N, 0, 99);
+        int counts = 0;
+        quickSort(a, 0, N - 1, &amp;counts);
+        freq[counts]++;
+        total += counts;
+    }
+    printf("k = %d: counts trung binh = %.3f\n", k, (double)total / k);
+    printf("  counts | so lan | ti le\n");
+    for (int c = 0; c &lt; MAXCOUNT; c++)
+        if (freq[c] &gt; 0) printf("  %6d | %6d | %5.1f%%\n", c, freq[c], 100.0 * freq[c] / k);
+}
+
+int main() {
+    srand((unsigned)time(NULL));
+
+    /* 1.1: đếm counts trên mảng của Practice 2 */
+    int a[SIZE] = {3, 1, 2, -4, 5, 10, 6, -4, 11, 9, -2};
+    int counts = 0;
+    quickSort(a, 0, 10, &amp;counts);
+    printf("Mang Practice 2 (n = 11): counts = %d\n\n", counts);
+
+    int ks[4] = {10, 100, 1000, 10000};
+    for (int i = 0; i &lt; 4; i++) experiment(ks[i]);
+    return 0;
+}</code></pre></div>
+                <div class="output">Mang Practice 2 (n = 11): counts = 6
+
+k = 10: counts trung binh = 6.200
+  counts | so lan | ti le
+       5 |      1 |  10.0%
+       6 |      6 |  60.0%
+       7 |      3 |  30.0%
+k = 100: counts trung binh = 6.330
+  …
+k = 10000: counts trung binh = 6.315
+  counts | so lan | ti le
+       5 |   1003 |  10.0%
+       6 |   5143 |  51.4%
+       7 |   3554 |  35.5%
+       8 |    298 |   3.0%
+       9 |      2 |   0.0%</div>
+                <p>Một lần chạy mẫu — số ngẫu nhiên khác nhau mỗi lần chạy, nhưng với k lớn, trung bình luôn quanh <strong>6,3</strong>. Nhận xét: k càng lớn, bảng tần số càng ổn định; counts = 9 (trường hợp xấu nhất, n − 1) rất hiếm.</p>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 1</p>
+            <details><summary>Vì sao counts với n = 10 luôn nằm giữa 4 và 9?</summary><div class="ans"><p>Mỗi lần partition chốt đúng một pivot; các phần tử còn lại được "chốt" khi rơi vào đoạn 1 phần tử (base case). Nhiều nhất là n − 1 = 9 lần (pivot luôn min/max). Ít nhất khi các đoạn được chia đều nhất có thể; với n = 10 là 4 lần (chưa tính các mảng có số trùng nhiều).</p></div></details>
+            <details><summary>Nên đếm lời gọi <code>quickSort</code> hay <code>partition</code>?</summary><div class="ans"><p>Đề hỏi <strong>partition</strong>. Số lời gọi quickSort lớn hơn vì tính cả các lời gọi rơi vào base case (mỗi partition sinh 2 lời gọi quickSort con → tổng quickSort = 2·counts + 1).</p></div></details>
+            <details><summary>Trung bình in ra 6 thay vì 6.311?</summary><div class="ans"><p>Bạn chia hai số nguyên: <code>total / k</code>. Ép kiểu: <code>(double)total / k</code>.</p></div></details>
+          </div>
+
+          <!-- HW2 -->
+          <div class="exercise" id="hw2">
+            <div class="exercise__head"><span class="exercise__tag exercise__tag--home">Homework 2</span><h3 class="exercise__title" id="hw-2" data-toc="HW 2 · So sánh 4 thuật toán">So sánh 4 thuật toán sắp xếp</h3><span class="exercise__level">Trung bình</span></div>
+            <div class="exercise__body">
+              <p>Với 4 thuật toán sắp xếp đã học: Bubble Sort, Selection Sort, Insertion Sort, Quick Sort. Hãy đánh giá mức độ hiệu quả dựa trên số bước thực hiện riêng biệt của từng hàm cho các trường hợp dữ liệu sau đây:</p>
+              <ol type="a">
+                <li>(n = 5) <code>3 2 9 7 5</code></li>
+                <li>(n = 10) <code>10 9 8 7 6 5 4 3 2 1</code></li>
+                <li>(n = 20) <code>4 3 2 6 5 -3 5 7 -3 1 -3 5 7 9 7 -5 3 2 1 2</code></li>
+                <li>(n = 20) <code>1 2 3 4 5 6 7 8 9 10 12 11 17 14 15 16 13 18 19 20</code></li>
+              </ol>
+              <details class="reveal-box"><summary>Gợi ý</summary><div class="box"><p>Dùng lại các hàm đếm của chương 05 (bài tổng hợp 1). Cho quick sort đếm so sánh trong hai vòng while của partition và đếm số lần đổi chỗ (kể cả Bước 5). Quy ước: <strong>steps = so sánh + di chuyển</strong>, giống chương 05. Chạy cả 4 thuật toán trên <strong>bản sao</strong> của cùng một mảng.</p></div></details>
+              <details class="reveal-box"><summary>Lời giải</summary><div class="box">
+                <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__name">qs_hw2_compare.c</span></div>
+<pre data-lang="c" data-check="qs_hw2_compare.c"><code>#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+
+#define SIZE 100
+
+/* Quy ước đếm giống chương 05: steps = comps (so sánh hai phần tử) + moves
+   (hoán đổi với bubble / selection / quick, dời với insertion). */
+
+/* Chép mảng src sang dst để ba thuật toán chạy trên cùng dữ liệu */
+void copyArray(int dst[], int src[], int n) {
+    for (int i = 0; i &lt; n; i++) dst[i] = src[i];
+}
+
+/* Bubble sort có cờ dừng sớm. moves = số lần hoán đổi */
+void bubbleSort(int arr[], int n, int *comps, int *moves) {
+    *comps = 0;
+    *moves = 0;
+    for (int i = 0; i &lt; n - 1; i++) {
+        bool swapped = false;
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            (*comps)++;
+            if (arr[j] &gt; arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+                (*moves)++;
+                swapped = true;
+            }
+        }
+        if (!swapped) break;
+    }
+}
+
+/* Selection sort. moves = số lần hoán đổi */
+void selectionSort(int arr[], int n, int *comps, int *moves) {
+    *comps = 0;
+    *moves = 0;
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            (*comps)++;
+            if (arr[j] &lt; arr[minIndex]) minIndex = j;
+        }
+        if (minIndex != i) {
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+            (*moves)++;
+        }
+    }
+}
+
+/* Insertion sort. moves = số lần dời phần tử (shifts) */
+void insertionSort(int arr[], int n, int *comps, int *moves) {
+    *comps = 0;
+    *moves = 0;
+    for (int i = 1; i &lt; n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j &gt;= 0) {
+            (*comps)++;
+            if (arr[j] &lt;= key) break;
+            arr[j + 1] = arr[j];
+            (*moves)++;
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+/* Partition của Practice 1, đếm so sánh và hoán đổi (không đếm đổi một ô với chính nó) */
+int partition(int a[], int left, int right, int *comps, int *moves) {
+    int pivot = right;
+    right -= 1;
+    while (1) {
+        while ((*comps)++, a[left] &lt; a[pivot]) left++;
+        while (right &gt; left &amp;&amp; ((*comps)++, a[right] &gt; a[pivot])) right--;
+        if (left &gt;= right) break;
+        int temp = a[left]; a[left] = a[right]; a[right] = temp;
+        (*moves)++;
+        left++;
+    }
+    if (left != pivot) {
+        int temp = a[left]; a[left] = a[pivot]; a[pivot] = temp;
+        (*moves)++;
+    }
+    return left;
+}
+
+/* Quick sort của Practice 2, cộng dồn comps và moves */
+void quickSortCount(int a[], int left, int right, int *comps, int *moves) {
+    if (right - left &lt;= 0) return;
+    int p = partition(a, left, right, comps, moves);
+    quickSortCount(a, left, p - 1, comps, moves);
+    quickSortCount(a, p + 1, right, comps, moves);
+}
+
+/* Chạy cả 4 thuật toán trên cùng một bộ dữ liệu và in một bảng */
+void runAll(const char *name, int data[], int n) {
+    int arr[SIZE], comps, moves;
+    printf("%s (n = %d)\n", name, n);
+    printf("  thuat toan | comps | moves | steps\n");
+
+    copyArray(arr, data, n);
+    bubbleSort(arr, n, &amp;comps, &amp;moves);
+    printf("  bubble     | %5d | %5d | %5d\n", comps, moves, comps + moves);
+
+    copyArray(arr, data, n);
+    selectionSort(arr, n, &amp;comps, &amp;moves);
+    printf("  selection  | %5d | %5d | %5d\n", comps, moves, comps + moves);
+
+    copyArray(arr, data, n);
+    insertionSort(arr, n, &amp;comps, &amp;moves);
+    printf("  insertion  | %5d | %5d | %5d\n", comps, moves, comps + moves);
+
+    copyArray(arr, data, n);
+    comps = 0;
+    moves = 0;
+    quickSortCount(arr, 0, n - 1, &amp;comps, &amp;moves);
+    printf("  quick      | %5d | %5d | %5d\n", comps, moves, comps + moves);
+}
+
+int main() {
+    int a[] = {3, 2, 9, 7, 5};
+    int b[] = {10, 9, 8, 7, 6, 5, 4, 3, 2, 1};
+    int c[] = {4, 3, 2, 6, 5, -3, 5, 7, -3, 1, -3, 5, 7, 9, 7, -5, 3, 2, 1, 2};
+    int d[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 11, 17, 14, 15, 16, 13, 18, 19, 20};
+    runAll("a. ngau nhien nho", a, 5);
+    runAll("b. giam dan", b, 10);
+    runAll("c. nhieu so trung", c, 20);
+    runAll("d. gan nhu da tang dan", d, 20);
+    return 0;
+}</code></pre></div>
+                <div class="tbl-wrap"><table class="tbl">
+                  <thead><tr><th>Bộ dữ liệu</th><th>Bubble</th><th>Selection</th><th>Insertion</th><th>Quick</th></tr></thead>
+                  <tbody>
+                    <tr><td>a. ngẫu nhiên nhỏ, n = 5</td><td>13</td><td>12</td><td>11</td><td><strong>9</strong></td></tr>
+                    <tr><td>b. giảm dần, n = 10</td><td>90</td><td><strong>50</strong></td><td>90</td><td>54</td></tr>
+                    <tr><td>c. nhiều số trùng, n = 20</td><td>278</td><td>209</td><td>203</td><td><strong>105</strong></td></tr>
+                    <tr><td>d. gần như tăng dần, n = 20</td><td>93</td><td>192</td><td><strong>35</strong></td><td>149</td></tr>
+                  </tbody>
+                </table></div>
+                <p class="small">Số trong bảng là <code>steps = comps + moves</code>; chương trình in chi tiết từng cột.</p>
+                <p><strong>Đánh giá:</strong></p>
+                <ul>
+                  <li><strong>Dữ liệu lộn xộn (a, c):</strong> quick sort ít bước nhất, càng rõ khi n lớn (c: 105 so với 200–280).</li>
+                  <li><strong>Giảm dần (b):</strong> bubble và insertion tệ nhất (45 so sánh + 45 di chuyển). Selection chỉ 5 lần đổi chỗ nên thắng; quick sort rơi vào trường hợp xấu (pivot luôn là min/max) nhưng vẫn ít đổi chỗ.</li>
+                  <li><strong>Gần như tăng dần (d):</strong> insertion sort thắng tuyệt đối (35), bubble có cờ dừng sớm cũng khá (93). Quick sort với pivot cuối gần như luôn chọn phải số lớn nhất → 147 so sánh. Selection luôn 190 so sánh dù dữ liệu thế nào.</li>
+                  <li>Kết luận: không có thuật toán "tốt nhất cho mọi trường hợp" — đó là lý do thư viện thật kết hợp quick sort + insertion sort.</li>
+                </ul>
+              </div></details>
+            </div>
+          </div>
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Homework 2</p>
+            <details><summary>Số liệu của mình khác bảng một chút — sai à?</summary><div class="ans"><p>Rất có thể chỉ do <strong>quy ước đếm</strong>: có đếm phép so sánh cuối làm vòng while dừng không, có đếm đổi một ô với chính nó không, bubble có cờ dừng sớm không. Đề không quy định, nên ghi rõ quy ước của bạn trong bài. Xu hướng so sánh giữa các thuật toán mới là điều quan trọng.</p></div></details>
+            <details><summary>Vì sao bộ (b) quick sort chỉ có 5 lần đổi chỗ dù là trường hợp xấu?</summary><div class="ans"><p>Trường hợp xấu là về <strong>so sánh</strong> (49 ≈ n²/2). Với mảng giảm dần, mỗi lần partition chỉ cần rất ít lần đổi chỗ, nên tổng di chuyển nhỏ. Big O của quick sort được tính theo số so sánh.</p></div></details>
+            <details><summary>Có nên dùng thời gian chạy (giây) thay vì đếm bước?</summary><div class="ans"><p>Với n = 5–20, thời gian chạy chỉ vài micro giây và bị nhiễu bởi máy, nên đếm bước chính xác và công bằng hơn — đúng tinh thần chương 03. Đo thời gian chỉ có ý nghĩa với n lớn (hàng chục nghìn trở lên).</p></div></details>
+          </div>
+        </section>
+
+        <!-- ========== 08 Trắc nghiệm ========== -->
+        <section id="trac-nghiem">
+          <h2 data-toc="Trắc nghiệm"><span class="sec">08</span>Trắc nghiệm tự kiểm tra</h2>
+          <p>Bảy câu, mỗi câu có giải thích ngay sau khi chọn.</p>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">01</span>Partition (5 bước, pivot cuối) trên <code>4 7 1 9 3</code> cho kết quả?</p>
+            <div class="cq__opts"><button class="opt">A. 1 3 4 7 9</button><button class="opt">B. 1 3 4 9 7</button><button class="opt">C. 3 7 1 9 4</button><button class="opt">D. 1 7 4 9 3</button></div>
+            <p class="cq__ex">Đổi 4 ↔ 1, sau đó left dừng ở 7, right gặp left → đổi 7 với pivot 3 → 1 3 4 9 7. A là mảng đã sắp xếp — partition không làm việc đó.</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">02</span>Sau khi <code>partition</code> trả về p, khẳng định nào <strong>luôn</strong> đúng?</p>
+            <div class="cq__opts"><button class="opt">A. a[0..p−1] đã tăng dần</button><button class="opt">B. p là chỉ số giữa đoạn</button><button class="opt">C. a[p] đã ở đúng vị trí của nó trong mảng sắp xếp</button><button class="opt">D. a[p] là số nhỏ nhất</button></div>
+            <p class="cq__ex">Mọi số bên trái ≤ a[p] ≤ mọi số bên phải, nên a[p] không bao giờ phải di chuyển nữa.</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">03</span>Base case của quickSort là?</p>
+            <div class="cq__opts"><button class="opt">A. Mảng con có 0 hoặc 1 phần tử</button><button class="opt">B. Mảng con có 2 phần tử</button><button class="opt">C. left == pivot</button><button class="opt">D. Mảng đã tăng dần</button></div>
+            <p class="cq__ex">Đúng như slide: phân hoạch cho tới khi mảng con chỉ còn đúng 1 hoặc 0 phần tử.</p></div>
+
+          <div class="cq" data-answer="3"><p class="cq__q"><span class="n">04</span>Quick sort (pivot là phần tử cuối) chậm nhất với dữ liệu nào?</p>
+            <div class="cq__opts"><button class="opt">A. Ngẫu nhiên</button><button class="opt">B. Toàn số khác nhau</button><button class="opt">C. Có vài số trùng</button><button class="opt">D. Đã sắp xếp tăng dần</button></div>
+            <p class="cq__ex">Pivot luôn là số lớn nhất → mỗi lần chỉ bớt 1 phần tử → O(n²).</p></div>
+
+          <div class="cq" data-answer="1"><p class="cq__q"><span class="n">05</span>Độ phức tạp trung bình của quick sort?</p>
+            <div class="cq__opts"><button class="opt">A. O(n)</button><button class="opt">B. O(n log n)</button><button class="opt">C. O(n²)</button><button class="opt">D. O(log n)</button></div>
+            <p class="cq__ex">Khoảng log₂ n tầng đệ quy, mỗi tầng tổng cộng ~n so sánh.</p></div>
+
+          <div class="cq" data-answer="2"><p class="cq__q"><span class="n">06</span>Quick sort trên <code>1 2 3 4 5</code> (pivot cuối) gọi partition bao nhiêu lần?</p>
+            <div class="cq__opts"><button class="opt">A. 2</button><button class="opt">B. 3</button><button class="opt">C. 4</button><button class="opt">D. 5</button></div>
+            <p class="cq__ex">Các đoạn [0..4], [0..3], [0..2], [0..1] → n − 1 = 4 lần.</p></div>
+
+          <div class="cq" data-answer="0"><p class="cq__q"><span class="n">07</span>Nếu Bước 2 thiếu điều kiện <code>right &gt; left</code>, lỗi xảy ra khi nào?</p>
+            <div class="cq__opts"><button class="opt">A. Khi pivot là số nhỏ nhất của đoạn đầu mảng</button><button class="opt">B. Khi pivot là số lớn nhất</button><button class="opt">C. Khi mảng có 2 phần tử bằng nhau</button><button class="opt">D. Không bao giờ</button></div>
+            <p class="cq__ex">Không có số nào ≤ pivot để right dừng, nên right lùi quá chỉ số 0 và đọc a[−1].</p></div>
+
+          <p class="cq-score"><span aria-live="polite">Chưa trả lời câu nào</span></p>
+
+          <div class="faq">
+            <p class="faq__head">Giải đáp thắc mắc — Trắc nghiệm</p>
+            <details><summary>Câu 7: nếu đoạn không bắt đầu từ chỉ số 0 thì sao?</summary><div class="ans"><p>Khi đó <code>right</code> có thể lùi sang mảng con bên trái (đã xử lý) và dừng ở một số ≤ pivot ở đó — không crash, nhưng vẫn đọc ra ngoài đoạn đang xét. Hàm vẫn cho kết quả đúng nhờ điều kiện <code>left &gt;= right</code>, nhưng đó là may mắn, không phải thiết kế. Thêm <code>right &gt; left</code> là cách an toàn.</p></div></details>
+            <details><summary>Quick sort có ổn định (stable) không?</summary><div class="ans"><p><strong>Không.</strong> Phép đổi chỗ "nhảy xa" có thể đưa một phần tử vượt qua phần tử bằng nó, giống selection sort.</p></div></details>
+            <details><summary>Chương sau học gì?</summary><div class="ans"><p>Chương 09 — danh sách liên kết: dữ liệu không nằm liền nhau trong bộ nhớ mà nối bằng con trỏ. Cài stack/queue bằng linked list sẽ không còn giới hạn MAX như chương 06.</p></div></details>
+          </div>
+        </section>
+
+        <section class="ask" id="hoi-dap" hidden>
+          <h2 data-toc="Hỏi đáp">Hỏi đáp cùng mọi người</h2>
+          <p>Chưa hiểu chỗ nào, hay muốn góp một cách giải khác? Đăng nhập GitHub rồi đặt câu hỏi ở đây. Ai đã hiểu thì trả lời giúp nhau.</p>
+          <div class="giscus"></div>
+        </section>
+
+        <div class="done-box">
+          <p>Đã nắm chắc chương này?</p>
+          <button class="btn btn--secondary done-btn" type="button" data-slug="quick-sort" aria-pressed="false">Đánh dấu đã học xong</button>
+        </div>
+        <nav class="pager lesson-end" aria-label="Chương trước và sau">
+          <a href="de-quy.html"><small>← Chương trước</small><span>07 · Đệ quy</span></a>
+          <a class="next" href="danh-sach-lien-ket.html"><small>Chương sau →</small><span>09 · Danh sách liên kết</span></a>
+        </nav>
+      </article>
+
+      <aside class="lesson__toc" aria-label="Mục lục trang">
+        <div class="sticky">
+          <p class="side-label">Trong chương này</p>
+          <ol></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p style="margin:0">DSA Ôn thi — tài liệu ôn tập do sinh viên tự soạn, bám theo nội dung môn Thực hành CTDL &amp; GT.</p>
+      <nav aria-label="Liên kết cuối trang">
+        <a href="../index.html#chuong">Các chương</a>
+        <a href="../de-thi-thu.html">Đề thi thử</a>
+        <a href="../cheatsheet.html">Cheatsheet</a>
+        <a href="../index.html#big-o">Big O</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/hero.js"></script>
+  <script src="../assets/js/chapter.js"></script>
+</body>
+</html>
