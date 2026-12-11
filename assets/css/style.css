@@ -178,10 +178,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .hero__title svg { width: 100%; height: auto; overflow: visible; }
 .hero__title text {
-  fill: #fff; font-family: var(--font-sans); font-weight: 400; letter-spacing: -.035em;
+  fill: #fff; font-family: "Playfair Display", var(--font-display); font-style: italic; font-weight: 400; letter-spacing: -.01em;
 }
-.hero__title .l1 { font-size: 132px; }
-.hero__title .l2 { font-size: 104px; }
+.hero__title .l1 { font-size: 142px; }
+.hero__title .l2 { font-size: 112px; }
 
 .hero__content { position: relative; z-index: 3; padding: 0 var(--pad) clamp(40px, 6vh, 72px); }
 .hero__lede {
@@ -211,7 +211,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .chapter__arrow { display: none; }
 }
 @media (min-width: 1024px) {
-  .hero__title { top: 37%; width: min(54vw, 960px); }
+  .hero__title { top: 37%; width: min(58vw, 1000px); }
   .hero__content { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; align-items: end; gap: var(--pad); }
   .hero__lede { margin: 0; padding-bottom: 7px; }
   .hero__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
