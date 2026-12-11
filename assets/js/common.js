@@ -72,7 +72,7 @@
   /* ---------- Hỏi đáp (Giscus, chạy trên GitHub Discussions) ----------
      Lấy 4 giá trị dưới từ https://giscus.app sau khi repo đã bật Discussions.
      Để trống repoId → khung hỏi đáp bị gỡ khỏi trang (ví dụ khi mở bằng file://). */
-  const GISCUS = { repo: '', repoId: '', category: 'Hỏi đáp', categoryId: '' };
+  const GISCUS = { repo: 'nguyenhoanganh1811/on-thi-dsa', repoId: 'R_kgDOWPREkA', category: 'General', categoryId: 'DIC_kwDOWPREkM4DNNIN' };
   const ask = $('#hoi-dap');
   if (ask) {
     if (!GISCUS.repoId || location.protocol === 'file:') ask.remove();
